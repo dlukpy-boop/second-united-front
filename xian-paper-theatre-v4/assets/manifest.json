@@ -1,0 +1,512 @@
+{
+  "logo_xian": {
+    "file": "assets/logo_xian.webp",
+    "w": 880,
+    "h": 314,
+    "src": "title_xian_magenta.webp"
+  },
+  "duo_opening": {
+    "file": "assets/duo_opening.webp",
+    "w": 452,
+    "h": 620,
+    "src": "duo_zhang_chiang.png"
+  },
+  "photo_return": {
+    "file": "assets/photo_return.webp",
+    "w": 283,
+    "h": 178,
+    "src": "photo_return_nanjing.jpg"
+  },
+  "photo_decree": {
+    "file": "assets/photo_decree.webp",
+    "w": 960,
+    "h": 624,
+    "src": "photo_chiang_decree.jpg"
+  },
+  "photo_students": {
+    "file": "assets/photo_students.webp",
+    "w": 960,
+    "h": 632,
+    "src": "photo_dec9_students.jpg"
+  },
+  "bg_01_luoyang": {
+    "file": "assets/bg_01_luoyang.webp",
+    "w": 1440,
+    "h": 810,
+    "src": "01_洛陽賀壽宴會廳_紙板劇場.webp"
+  },
+  "bg_02_xian_off": {
+    "file": "assets/bg_02_xian_off.webp",
+    "w": 1440,
+    "h": 810,
+    "src": "02_西安軍事辦公室_紙板劇場.webp"
+  },
+  "bg_03_study": {
+    "file": "assets/bg_03_study.webp",
+    "w": 1440,
+    "h": 810,
+    "src": "03_張楊密議書房_紙板劇場.webp"
+  },
+  "bg_04_street": {
+    "file": "assets/bg_04_street.webp",
+    "w": 1440,
+    "h": 810,
+    "src": "04_西安街道_紙板劇場.webp"
+  },
+  "bg_05_huaqing_d": {
+    "file": "assets/bg_05_huaqing_d.webp",
+    "w": 1440,
+    "h": 810,
+    "src": "05_華清池五間廳_日景_紙板劇場.webp"
+  },
+  "bg_06_huaqing_n": {
+    "file": "assets/bg_06_huaqing_n.webp",
+    "w": 1440,
+    "h": 810,
+    "src": "06_華清池五間廳_夜景_紙板劇場.webp"
+  },
+  "bg_07_lishan": {
+    "file": "assets/bg_07_lishan.webp",
+    "w": 1440,
+    "h": 810,
+    "src": "07_驪山冬夜_紙板劇場.webp"
+  },
+  "bg_08_nanjing": {
+    "file": "assets/bg_08_nanjing.webp",
+    "w": 1440,
+    "h": 810,
+    "src": "08_南京國民政府辦公室_紙板劇場.webp"
+  },
+  "bg_09_cave": {
+    "file": "assets/bg_09_cave.webp",
+    "w": 1440,
+    "h": 810,
+    "src": "09_陝北保安窯洞_紙板劇場.webp"
+  },
+  "bg_10_parlor": {
+    "file": "assets/bg_10_parlor.webp",
+    "w": 1440,
+    "h": 810,
+    "src": "10_西安談判會客室_紙板劇場.webp"
+  },
+  "prop_banquet_tbl": {
+    "file": "assets/prop_banquet_tbl.webp",
+    "w": 720,
+    "h": 360,
+    "src": "03_洛陽賀壽桌.png"
+  },
+  "prop_peach_a": {
+    "file": "assets/prop_peach_a.webp",
+    "w": 360,
+    "h": 240,
+    "src": "01_賀壽壽桃_A.png"
+  },
+  "prop_giftbox": {
+    "file": "assets/prop_giftbox.webp",
+    "w": 320,
+    "h": 213,
+    "src": "02_賀壽禮盒.png"
+  },
+  "prop_shou_sign": {
+    "file": "assets/prop_shou_sign.webp",
+    "w": 340,
+    "h": 327,
+    "src": "03_賀壽牌.png"
+  },
+  "prop_desk": {
+    "file": "assets/prop_desk.webp",
+    "w": 680,
+    "h": 340,
+    "src": "01_民國辦公桌.png"
+  },
+  "prop_lamp": {
+    "file": "assets/prop_lamp.webp",
+    "w": 241,
+    "h": 260,
+    "src": "01_民國辦公枱燈.png"
+  },
+  "prop_chair": {
+    "file": "assets/prop_chair.webp",
+    "w": 318,
+    "h": 380,
+    "src": "02_民國木製扶手椅.png"
+  },
+  "prop_phone": {
+    "file": "assets/prop_phone.webp",
+    "w": 260,
+    "h": 173,
+    "src": "05_民國電話.png"
+  },
+  "prop_telegram": {
+    "file": "assets/prop_telegram.webp",
+    "w": 258,
+    "h": 280,
+    "src": "06_民國電報.png"
+  },
+  "prop_docs": {
+    "file": "assets/prop_docs.webp",
+    "w": 300,
+    "h": 200,
+    "src": "07_軍政文件.png"
+  },
+  "prop_map": {
+    "file": "assets/prop_map.webp",
+    "w": 440,
+    "h": 293,
+    "src": "04_軍事地圖.png"
+  },
+  "prop_long_tbl": {
+    "file": "assets/prop_long_tbl.webp",
+    "w": 860,
+    "h": 286,
+    "src": "04_軍政談判長桌.png"
+  },
+  "prop_cave_tbl": {
+    "file": "assets/prop_cave_tbl.webp",
+    "w": 640,
+    "h": 360,
+    "src": "05_陝北窯洞木桌.png"
+  },
+  "prop_cave_bench": {
+    "file": "assets/prop_cave_bench.webp",
+    "w": 520,
+    "h": 173,
+    "src": "06_陝北木長凳.png"
+  },
+  "prop_kerosene": {
+    "file": "assets/prop_kerosene.webp",
+    "w": 160,
+    "h": 240,
+    "src": "02_陝北煤油燈.png"
+  },
+  "prop_slippers": {
+    "file": "assets/prop_slippers.webp",
+    "w": 280,
+    "h": 186,
+    "src": "03_民國布拖鞋.png"
+  },
+  "prop_rocks": {
+    "file": "assets/prop_rocks.webp",
+    "w": 760,
+    "h": 380,
+    "src": "04_驪山岩石.png"
+  },
+  "prop_dentures": {
+    "file": "assets/prop_dentures.webp",
+    "w": 360,
+    "h": 240,
+    "src": "活動假牙_1930年代.png"
+  },
+  "prop_red_silk": {
+    "file": "assets/prop_red_silk.webp",
+    "w": 360,
+    "h": 240,
+    "src": "紅色絲綢包裹_1930年代.png"
+  },
+  "cks_angry_full": {
+    "file": "assets/cks_angry_full.webp",
+    "w": 453,
+    "h": 680,
+    "src": "05_暴怒全身.png"
+  },
+  "cks_angry_full2": {
+    "file": "assets/cks_angry_full2.webp",
+    "w": 453,
+    "h": 680,
+    "src": "11_暴怒全身版本二.png"
+  },
+  "cks_forehead": {
+    "file": "assets/cks_forehead.webp",
+    "w": 453,
+    "h": 680,
+    "src": "10_扶額全身.png"
+  },
+  "cks_smug": {
+    "file": "assets/cks_smug.webp",
+    "w": 453,
+    "h": 680,
+    "src": "09_得意全身.png"
+  },
+  "cks_panic": {
+    "file": "assets/cks_panic.webp",
+    "w": 453,
+    "h": 680,
+    "src": "蔣介石_1936_西安事變_驚慌站立.png"
+  },
+  "cks_run": {
+    "file": "assets/cks_run.webp",
+    "w": 453,
+    "h": 680,
+    "src": "蔣介石_1936_西安事變_狼狽奔跑.png"
+  },
+  "cks_fur": {
+    "file": "assets/cks_fur.webp",
+    "w": 453,
+    "h": 680,
+    "src": "蔣介石_1936_西安事變_狐皮大衣.png"
+  },
+  "cks_refuse_food": {
+    "file": "assets/cks_refuse_food.webp",
+    "w": 453,
+    "h": 680,
+    "src": "蔣介石_1936_西安事變_拒絕進食.png"
+  },
+  "cks_point_mouth": {
+    "file": "assets/cks_point_mouth.webp",
+    "w": 453,
+    "h": 680,
+    "src": "蔣介石_1936_西安事變_指着嘴巴.png"
+  },
+  "cks_found_teeth": {
+    "file": "assets/cks_found_teeth.webp",
+    "w": 453,
+    "h": 680,
+    "src": "蔣介石_1936_西安事變_尋回假牙.png"
+  },
+  "cks_tired_sit": {
+    "file": "assets/cks_tired_sit.webp",
+    "w": 453,
+    "h": 680,
+    "src": "蔣介石_1936_西安事變_疲倦坐下.png"
+  },
+  "zxl_walk": {
+    "file": "assets/zxl_walk.webp",
+    "w": 371,
+    "h": 680,
+    "src": "02_01_全身_向右行走.png"
+  },
+  "zxl_salute": {
+    "file": "assets/zxl_salute.webp",
+    "w": 299,
+    "h": 680,
+    "src": "02_02_全身_敬禮.png"
+  },
+  "zxl_gift": {
+    "file": "assets/zxl_gift.webp",
+    "w": 244,
+    "h": 680,
+    "src": "02_03_全身_手持賀禮.png"
+  },
+  "zxl_bow": {
+    "file": "assets/zxl_bow.webp",
+    "w": 214,
+    "h": 679,
+    "src": "02_04_全身_垂頭.png"
+  },
+  "zxl_explain": {
+    "file": "assets/zxl_explain.webp",
+    "w": 252,
+    "h": 680,
+    "src": "04_04_全身_解釋.png"
+  },
+  "zxl_think": {
+    "file": "assets/zxl_think.webp",
+    "w": 222,
+    "h": 680,
+    "src": "04_03_全身_沉思.png"
+  },
+  "zxl_listen": {
+    "file": "assets/zxl_listen.webp",
+    "w": 312,
+    "h": 680,
+    "src": "04_06_全身_聆聽.png"
+  },
+  "zxl_forehead": {
+    "file": "assets/zxl_forehead.webp",
+    "w": 299,
+    "h": 680,
+    "src": "04_08_全身_扶額.png"
+  },
+  "zxl_tears": {
+    "file": "assets/zxl_tears.webp",
+    "w": 265,
+    "h": 680,
+    "src": "04_09_全身_拭淚.png"
+  },
+  "zxl_point": {
+    "file": "assets/zxl_point.webp",
+    "w": 294,
+    "h": 680,
+    "src": "04_05_全身_指向.png"
+  },
+  "zxl_awkward": {
+    "file": "assets/zxl_awkward.webp",
+    "w": 520,
+    "h": 467,
+    "src": "01_02_半身_尷尬.png"
+  },
+  "zxl_plead": {
+    "file": "assets/zxl_plead.webp",
+    "w": 520,
+    "h": 514,
+    "src": "01_03_半身_懇求.png"
+  },
+  "zxl_firm": {
+    "file": "assets/zxl_firm.webp",
+    "w": 498,
+    "h": 520,
+    "src": "01_06_半身_堅定.png"
+  },
+  "yhc_stand": {
+    "file": "assets/yhc_stand.webp",
+    "w": 453,
+    "h": 680,
+    "src": "07_全身_背手站立.png"
+  },
+  "yhc_pace": {
+    "file": "assets/yhc_pace.webp",
+    "w": 453,
+    "h": 680,
+    "src": "08_全身_沉思踱步.png"
+  },
+  "yhc_march": {
+    "file": "assets/yhc_march.webp",
+    "w": 453,
+    "h": 680,
+    "src": "10_全身_堅定前行.png"
+  },
+  "yhc_whisper": {
+    "file": "assets/yhc_whisper.webp",
+    "w": 453,
+    "h": 680,
+    "src": "12_全身_密語.png"
+  },
+  "yhc_serious": {
+    "file": "assets/yhc_serious.webp",
+    "w": 520,
+    "h": 501,
+    "src": "04_半身_嚴肅.png"
+  },
+  "zel_pocket": {
+    "file": "assets/zel_pocket.webp",
+    "w": 453,
+    "h": 680,
+    "src": "01_全身_插袋行走.png"
+  },
+  "zel_coat": {
+    "file": "assets/zel_coat.webp",
+    "w": 453,
+    "h": 680,
+    "src": "02_全身_持外套.png"
+  },
+  "zel_backhand": {
+    "file": "assets/zel_backhand.webp",
+    "w": 453,
+    "h": 680,
+    "src": "05_全身_背手.png"
+  },
+  "zel_forward": {
+    "file": "assets/zel_forward.webp",
+    "w": 453,
+    "h": 680,
+    "src": "07_全身_前行.png"
+  },
+  "zel_smile": {
+    "file": "assets/zel_smile.webp",
+    "w": 346,
+    "h": 520,
+    "src": "03_半身_微笑.png"
+  },
+  "mao_read": {
+    "file": "assets/mao_read.webp",
+    "w": 580,
+    "h": 435,
+    "src": "Mao_Zedong_1936_reading_telegram.png"
+  },
+  "mao_explain": {
+    "file": "assets/mao_explain.webp",
+    "w": 453,
+    "h": 680,
+    "src": "Mao_Zedong_1936_standing_explaining.png"
+  },
+  "mao_discuss": {
+    "file": "assets/mao_discuss.webp",
+    "w": 426,
+    "h": 640,
+    "src": "Mao_Zedong_1936_seated_discussion.png"
+  },
+  "sml_stride": {
+    "file": "assets/sml_stride.webp",
+    "w": 453,
+    "h": 680,
+    "src": "01_全身_堅定前行.png"
+  },
+  "sml_phone": {
+    "file": "assets/sml_phone.webp",
+    "w": 453,
+    "h": 680,
+    "src": "02_全身_電話.png"
+  },
+  "sml_anxious": {
+    "file": "assets/sml_anxious.webp",
+    "w": 520,
+    "h": 496,
+    "src": "05_半身_焦慮.png"
+  },
+  "szw_files": {
+    "file": "assets/szw_files.webp",
+    "w": 453,
+    "h": 680,
+    "src": "03_全身_持文件疾行.png"
+  },
+  "szw_cane": {
+    "file": "assets/szw_cane.webp",
+    "w": 453,
+    "h": 680,
+    "src": "01_全身_持杖行走.png"
+  },
+  "szw_mediate": {
+    "file": "assets/szw_mediate.webp",
+    "w": 520,
+    "h": 390,
+    "src": "04_半身_勸說調停.png"
+  },
+  "hyq_map": {
+    "file": "assets/hyq_map.webp",
+    "w": 621,
+    "h": 680,
+    "src": "07_全身_軍事地圖.png"
+  },
+  "hyq_cmd": {
+    "file": "assets/hyq_cmd.webp",
+    "w": 453,
+    "h": 680,
+    "src": "02_全身_指揮.png"
+  },
+  "crowd_students": {
+    "file": "assets/crowd_students.webp",
+    "w": 920,
+    "h": 613,
+    "src": "愛國學生_1936_集體遊行.png"
+  },
+  "crowd_ne_run": {
+    "file": "assets/crowd_ne_run.webp",
+    "w": 740,
+    "h": 493,
+    "src": "東北軍_1936_三人奔跑.png"
+  },
+  "crowd_ne_salute": {
+    "file": "assets/crowd_ne_salute.webp",
+    "w": 900,
+    "h": 450,
+    "src": "東北軍_1936_七人敬禮.png"
+  },
+  "crowd_17_guard": {
+    "file": "assets/crowd_17_guard.webp",
+    "w": 860,
+    "h": 573,
+    "src": "第十七路軍_1936_六人警戒_修正版.png"
+  },
+  "crowd_central": {
+    "file": "assets/crowd_central.webp",
+    "w": 880,
+    "h": 488,
+    "src": "中央軍_1936_列隊行進_最終版.png"
+  },
+  "adjutant_food": {
+    "file": "assets/adjutant_food.webp",
+    "w": 440,
+    "h": 660,
+    "src": "軍隊副官_1936_西安事變_端送早餐.png"
+  }
+}

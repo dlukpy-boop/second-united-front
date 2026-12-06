@@ -1,0 +1,1215 @@
+/* ==========================================================================
+   《西安事變》互動立體紙板劇場 (1936.10–12)
+   法式電影美術 × 復古立體剪紙劇場 × 紀實轉場
+   ========================================================================== */
+
+:root {
+  --paper-ivory: #f7f0e2;
+  --paper-cream: #efe3cc;
+  --paper-aged: #e5d5b7;
+  --ink: #1b1816;
+  --ink-soft: #433d36;
+  --cobalt: #22548a;
+  --crimson: #c2232a;
+  --crimson-deep: #94191f;
+  --magenta-logo: #ec297b;
+  --ochre: #e3af49;
+  --teal: #2e786d;
+  --prussian: #15233b;
+
+  --font-serif: "LXGW WenKai TC", "Noto Serif CJK HK", "Noto Serif CJK TC", "Songti TC", Georgia, serif;
+  --font-sans: "Noto Sans CJK HK", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "Noto Sans Mono CJK TC", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overflow: clip;
+  background: #12151c;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.viewport-shell {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  background: radial-gradient(ellipse at 50% 45%, #232a38 0%, #12161e 76%, #0a0c11 100%);
+}
+
+/* Strict 16:9 1600x900 Stage — Mobile & Projector Anti-Squish Lock */
+.stage-16x9 {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1600px;
+  min-width: 1600px;
+  height: 900px;
+  min-height: 900px;
+  flex-shrink: 0;
+  overflow: hidden;
+  overflow: clip;
+  background: #1c2432;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(247, 240, 226, 0.16);
+  transform-origin: center center;
+  transform: translate(-50%, -50%) scale(0.5);
+}
+
+/* Subtle Tactile French Cotton Paper Grain Overlay */
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 65;
+  opacity: 0.17;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   OUTER FRENCH CANVAS BACKDROP (Behind Theatre Box & Opening Poster)
+   ========================================================================== */
+.french-outer-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(227, 175, 73, 0.14), transparent 50%),
+    linear-gradient(150deg, #1b2d47 0%, #162235 55%, #1d181a 100%);
+  transition: background 0.9s ease;
+}
+
+.french-outer-bg.mood-poster {
+  background: #1f5590;
+}
+
+.french-outer-bg.mood-warm {
+  background:
+    radial-gradient(circle at 75% 20%, rgba(235, 195, 118, 0.28), transparent 55%),
+    linear-gradient(160deg, #2b2421 0%, #1c1a1d 100%);
+}
+
+.french-outer-bg.mood-doc {
+  background: #131416;
+}
+
+/* Opening Gouache Split (Preserving Beloved V2 Aesthetic!) */
+.opening-gouache {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+  transition: opacity 0.75s ease;
+}
+
+.opening-gouache.visible { opacity: 1; }
+
+.opening-gouache .og-sky {
+  position: absolute; top: 0; left: 0; width: 57%; height: 50%;
+  background: radial-gradient(circle at 25% 35%, rgba(255,255,255,0.22), transparent 60%), linear-gradient(168deg, #86b4d2 0%, #6395bc 100%);
+}
+
+.opening-gouache .og-cobalt {
+  position: absolute; bottom: 0; left: 0; width: 57%; height: 50%;
+  background: linear-gradient(180deg, #205896 0%, #163f70 100%);
+}
+
+.opening-gouache .og-crimson {
+  position: absolute; top: -30px; right: -40px; width: 61%; height: 112%;
+  background: radial-gradient(circle at 72% 32%, rgba(240,92,70,0.24), transparent 56%), linear-gradient(156deg, #cf262d 0%, #a3181f 100%);
+  clip-path: polygon(9% 0%, 100% 0%, 100% 100%, 18% 100%);
+  box-shadow: -16px 0 36px rgba(10, 12, 20, 0.34);
+}
+
+/* Subtle Hanging French SVG Ornament (Visible on Opening & Softened during Play) */
+.hanging-ornament {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  width: 74px;
+  height: 330px;
+  z-index: 56;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.pendulum-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: gentlePendulum 6.8s ease-in-out infinite;
+}
+
+.slow-rotate {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinSlow 36s linear infinite;
+}
+
+@keyframes gentlePendulum {
+  0%, 100% { transform: rotate(-3.2deg); }
+  50% { transform: rotate(3.4deg); }
+}
+
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   TOP-LEFT MINIMAL SCENE TAG & TOP-RIGHT VINTAGE PARTY EMBLEM MEDALLION
+   ========================================================================== */
+.top-scene-tag {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  z-index: 72;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(247, 240, 226, 0.94);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 5px 15px;
+  box-shadow: 3px 4px 0 rgba(14, 16, 22, 0.42);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  transition: opacity 0.35s ease;
+}
+
+.top-scene-tag .tag-pill {
+  background: var(--crimson);
+  color: var(--paper-ivory);
+  padding: 2px 8px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.top-scene-tag .tag-pill.anecdote {
+  background: #b05c12;
+}
+
+.top-scene-tag .tag-pill.doc {
+  background: var(--ink);
+  color: var(--ochre);
+}
+
+/* Tiny Refined Vintage Party Emblem + Year Medallion (User Request!) */
+.ccp-medallion-wrap {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.ccp-medallion-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(247, 240, 226, 0.94);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 14px 4px 5px;
+  cursor: pointer;
+  box-shadow: 3px 4px 0 rgba(14, 16, 22, 0.44);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.ccp-medallion-btn:hover {
+  background: #fff9ec;
+  transform: translateY(-1px);
+}
+
+.ccp-emblem-disc {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d42b32 0%, #9b181f 100%);
+  border: 2px solid #e7bc62;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(27, 24, 22, 0.4);
+  flex-shrink: 0;
+}
+
+.ccp-year-txt {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--crimson-deep);
+  letter-spacing: 0.06em;
+}
+
+.ccp-sub-txt {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* Paper-Cutout CCP Parallel History Card */
+.ccp-card {
+  width: 390px;
+  background: #faf3e4;
+  border: 2.5px solid var(--ink);
+  padding: 15px 18px;
+  box-shadow:
+    inset 0 0 0 3px #faf3e4,
+    inset 0 0 0 4.5px rgba(27, 24, 22, 0.22),
+    7px 8px 0 rgba(12, 14, 20, 0.48);
+  opacity: 0;
+  transform: translateY(-10px) scale(0.95);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccp-medallion-wrap.open .ccp-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ccp-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--crimson);
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+}
+
+.ccp-card h4 {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.ccp-card p {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.56;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   WATERCOLOR EXAM KEYWORD HIGHLIGHT (溫書重點水彩筆刷感)
+   ========================================================================== */
+.kw {
+  display: inline;
+  padding: 0 5px;
+  font-weight: 900;
+  color: var(--ink);
+  background: linear-gradient(104deg, rgba(242, 194, 78, 0) 1%, rgba(242, 194, 78, 0.72) 3%, rgba(242, 194, 78, 0.56) 94%, rgba(242, 194, 78, 0.84) 98%, rgba(242, 194, 78, 0) 99.5%);
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.kw-red {
+  display: inline;
+  padding: 0 4px 1px 4px;
+  font-weight: 900;
+  color: #821218;
+  background: linear-gradient(104deg, rgba(236, 41, 123, 0) 1%, rgba(236, 41, 123, 0.18) 3%, rgba(236, 41, 123, 0.14) 95%, rgba(236, 41, 123, 0) 99%);
+  border-bottom: 2px solid var(--crimson);
+}
+
+/* ==========================================================================
+   OPENING POSTER LAYER (Beat 00 — Preserving V2 French Poster + Original Logo!)
+   ========================================================================== */
+.opening-layer {
+  position: absolute;
+  inset: 0 0 62px 0;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.opening-layer.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.op-duo {
+  position: absolute;
+  left: 155px;
+  bottom: 24px;
+  width: 495px;
+  filter: drop-shadow(0 18px 26px rgba(10, 12, 20, 0.45));
+}
+
+.op-title-zone {
+  position: absolute;
+  left: 690px;
+  top: 195px;
+  width: 790px;
+}
+
+.op-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: var(--paper-ivory);
+  background: var(--ink);
+  padding: 6px 16px;
+  margin-bottom: 12px;
+  box-shadow: 4px 4px 0 var(--ochre);
+}
+
+.op-logo-wrap {
+  position: relative;
+  display: inline-block;
+  padding: 16px 18px;
+}
+
+.op-logo-img {
+  width: 650px;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 3;
+  transform: rotate(-1.5deg);
+  filter: drop-shadow(5px 7px 0 rgba(20, 16, 18, 0.72)) drop-shadow(0 16px 32px rgba(10, 12, 20, 0.42));
+}
+
+.op-logo-svg {
+  position: absolute;
+  inset: -30px -44px -26px -40px;
+  width: calc(100% + 84px);
+  height: calc(100% + 56px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.flow-line {
+  stroke-dasharray: 14 10;
+  animation: lineFlow 5.6s linear infinite;
+}
+
+@keyframes lineFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -120; }
+}
+
+.op-sub {
+  margin-top: 18px;
+  display: inline-block;
+  background: var(--paper-ivory);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  padding: 9px 24px;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  box-shadow: 5px 6px 0 var(--ink);
+}
+
+.op-meta-strip {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(247, 240, 226, 0.92);
+}
+
+.op-chip {
+  background: rgba(20, 24, 34, 0.56);
+  border: 1px solid rgba(247, 240, 226, 0.35);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   DUAL-MODE 3D PAPER-CUTOUT THEATRE BOX (#theatre-workspace)
+   mode-theatre: Theatre expands to 92% of stage!
+   mode-explain: Theatre smoothly scales left (58%) + Archival Panel slides in right!
+   ========================================================================== */
+.theatre-workspace {
+  position: absolute;
+  inset: 0 0 62px 0;
+  z-index: 25;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.theatre-workspace.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.theatre-proscenium {
+  position: absolute;
+  /* Default: FULL THEATRE MODE (maximizes paper theatre for dramatic acting!) */
+  left: 60px;
+  top: 58px;
+  width: 1480px;
+  height: 760px;
+  background: #141820;
+  border: 5px solid var(--paper-ivory);
+  outline: 3px solid var(--ink);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 3px var(--ink);
+  overflow: hidden;
+  transition:
+    left 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* EXPLAIN MODE: Theatre shifts smoothly to left so right Archival Panel opens cleanly! */
+.theatre-workspace.mode-explain .theatre-proscenium {
+  left: 38px;
+  top: 76px;
+  width: 928px;
+  height: 550px;
+}
+
+/* Inner 3D Diorama Camera Container (Supports gentle Zoom-In & Pan!) */
+.diorama-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Layer 0: Paper-Cutout Backdrop */
+.diorama-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.8s ease;
+}
+
+/* Lighting & Atmosphere Layer inside Theatre */
+.diorama-lighting {
+  position: absolute;
+  inset: 0;
+  z-index: 48;
+  pointer-events: none;
+  transition: background 0.8s ease, opacity 0.8s ease;
+}
+
+/* Subtle Vignette for Paper Theatre Depth */
+.diorama-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 49;
+  pointer-events: none;
+  box-shadow: inset 0 0 90px rgba(10, 12, 18, 0.42);
+}
+
+/* Layered Paper-Cutout Actors, Furniture & Props */
+.layer-entity {
+  position: absolute;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.layer-entity img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 10px 14px rgba(14, 12, 10, 0.44));
+}
+
+.layer-entity.is-furniture img {
+  filter: drop-shadow(0 14px 18px rgba(12, 10, 8, 0.52));
+}
+
+.layer-entity.is-prop img {
+  filter: drop-shadow(0 6px 10px rgba(12, 10, 8, 0.45));
+}
+
+.layer-entity.flip-x img {
+  transform: scaleX(-1);
+}
+
+/* Restrained Cardboard Standee Subtle Living Breath (NO tacky cartoons!) */
+.standee-live {
+  animation: cardboardIdle 4.4s ease-in-out infinite;
+}
+
+@keyframes cardboardIdle {
+  0%, 100% { transform: rotate(-0.55deg); }
+  50% { transform: rotate(0.65deg); }
+}
+
+/* Paper-Cutout Character Dialogue Bubble inside Theatre (剪紙 feel!) */
+.paper-speech {
+  position: absolute;
+  z-index: 52;
+  max-width: 410px;
+  background: #fdf8eb;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 12px 18px 13px 18px;
+  box-shadow:
+    inset 0 0 0 3px #fdf8eb,
+    inset 0 0 0 4.2px rgba(27, 24, 22, 0.28),
+    5px 6px 0 rgba(16, 14, 12, 0.44);
+  transform-origin: center bottom;
+  pointer-events: none;
+}
+
+.paper-speech::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 18px;
+  width: 44px;
+  height: 13px;
+  background: rgba(227, 175, 73, 0.72);
+  border: 1px solid rgba(120, 92, 34, 0.35);
+  transform: rotate(-3deg);
+}
+
+.paper-speech .ps-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.paper-speech .ps-speaker {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  background: var(--cobalt);
+  color: var(--paper-ivory);
+  padding: 2px 9px;
+}
+
+.paper-speech .ps-speaker.red { background: var(--crimson); }
+.paper-speech .ps-speaker.teal { background: var(--teal); }
+.paper-speech .ps-speaker.plum { background: #5a4375; }
+.paper-speech .ps-speaker.ochre { background: #8f5616; }
+
+.paper-speech .ps-kind {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+
+.paper-speech p {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.44;
+  color: var(--ink);
+}
+
+/* Paper-Cutout Minimal Theatre Subtitle Ribbon (Bottom of Proscenium!) */
+.paper-caption-ribbon {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 54;
+  max-width: 94%;
+  width: max-content;
+  background: rgba(249, 243, 230, 0.96);
+  border: 2.5px solid var(--ink);
+  padding: 9px 22px;
+  box-shadow:
+    inset 0 0 0 3px #f9f3e6,
+    inset 0 0 0 4.2px rgba(27, 24, 22, 0.22),
+    5px 6px 0 rgba(12, 14, 18, 0.48);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.paper-caption-ribbon .cr-date {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 900;
+  background: var(--ink);
+  color: var(--ochre);
+  padding: 3px 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.paper-caption-ribbon .cr-text {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink);
+  white-space: normal;
+}
+
+/* Adapt caption ribbon & speech bubbles cleanly when theatre shrinks in Explain Mode */
+.theatre-workspace.mode-explain .paper-caption-ribbon {
+  bottom: 12px;
+  max-width: 95%;
+  padding: 7px 14px;
+  gap: 10px;
+}
+
+.theatre-workspace.mode-explain .paper-caption-ribbon .cr-date {
+  font-size: 13px;
+  padding: 2px 8px;
+}
+
+.theatre-workspace.mode-explain .paper-caption-ribbon .cr-text {
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+.theatre-workspace.mode-explain .paper-speech {
+  max-width: 340px;
+  padding: 9px 14px 10px 14px;
+}
+
+.theatre-workspace.mode-explain .paper-speech p {
+  font-size: 17px;
+  line-height: 1.38;
+}
+
+/* Interactive Sub-Beat Action Pill inside Theatre (e.g. 假牙逸聞 / 切換動作!) */
+.theatre-sub-controls {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  z-index: 55;
+  display: flex;
+  gap: 8px;
+}
+
+.sub-pill-btn {
+  background: rgba(247, 240, 226, 0.94);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 6px 14px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(14, 16, 22, 0.42);
+  transition: all 0.16s ease;
+}
+
+.sub-pill-btn:hover { background: var(--ochre); }
+.sub-pill-btn.active { background: var(--crimson); color: var(--paper-ivory); }
+
+/* ==========================================================================
+   RIGHT ARCHIVAL EXPLANATION PANEL (Slides in smoothly during mode-explain!)
+   ========================================================================== */
+.explain-panel {
+  position: absolute;
+  right: 38px;
+  top: 76px;
+  width: 570px;
+  height: 730px;
+  background:
+    repeating-linear-gradient(180deg, rgba(130, 110, 82, 0.05) 0px, rgba(130, 110, 82, 0.05) 1px, transparent 1px, transparent 34px),
+    linear-gradient(175deg, #f9f2e1 0%, #efe2c7 100%);
+  border: 3px solid var(--ink);
+  padding: 24px 28px;
+  box-shadow:
+    inset 0 0 0 5px #f9f2e1,
+    inset 0 0 0 6.5px rgba(27, 24, 22, 0.24),
+    10px 12px 0 rgba(10, 12, 18, 0.46);
+  opacity: 0;
+  transform: translateX(60px);
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.theatre-workspace.mode-explain .explain-panel {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* Under-Theatre Note Strip in Explain Mode */
+.explain-under-note {
+  position: absolute;
+  left: 38px;
+  top: 644px;
+  width: 928px;
+  height: 162px;
+  background: rgba(247, 240, 226, 0.95);
+  border: 2.5px solid var(--ink);
+  padding: 16px 22px;
+  box-shadow: 7px 8px 0 rgba(10, 12, 18, 0.42);
+  opacity: 0;
+  transform: translateY(30px);
+  pointer-events: none;
+  transition: opacity 0.5s ease 0.15s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.theatre-workspace.mode-explain .explain-under-note {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ex-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--crimson);
+  letter-spacing: 0.14em;
+}
+
+.ex-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  padding-bottom: 10px;
+  line-height: 1.25;
+}
+
+.ex-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.ex-bullets li {
+  position: relative;
+  padding-left: 22px;
+  font-family: var(--font-sans);
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.54;
+  color: var(--ink);
+}
+
+.ex-bullets li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 13px;
+  color: var(--crimson);
+}
+
+.ex-box-warn {
+  background: rgba(194, 35, 42, 0.1);
+  border-left: 4px solid var(--crimson);
+  padding: 11px 14px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.56;
+  color: #6b1116;
+}
+
+.warn-stamp {
+  display: inline-block;
+  background: var(--crimson);
+  color: var(--paper-ivory);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 1px 8px;
+  margin-right: 7px;
+  vertical-align: 1px;
+}
+
+.ex-action-btn {
+  align-self: flex-start;
+  background: var(--paper-cream);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 8px 16px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.ex-action-btn:hover { background: var(--ochre); transform: translate(-1px, -1px); }
+
+/* ==========================================================================
+   DOCUMENTARY MODE (Beats 14–16: Airplane Landing -> Real B&W Photo -> Time-Lapse!)
+   Stops Paper-Cutout Theatre completely to contrast Zhang Xueliang's fate!
+   ========================================================================== */
+.doc-layer {
+  position: absolute;
+  inset: 0 0 62px 0;
+  z-index: 32;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+  overflow: hidden;
+  background: #141518;
+}
+
+.doc-layer.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Real B&W Historical Photograph Full-Bleed Documentary Backdrop */
+.doc-photo-bg {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.12) brightness(0.46);
+  transition: transform 7s ease-out, filter 1.2s ease, opacity 0.8s ease;
+}
+
+.doc-photo-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, rgba(16, 17, 20, 0.15) 0%, rgba(10, 11, 14, 0.82) 100%);
+}
+
+/* Vintage Paper Airplane Flight Transition Overlay (西安 ➔ 降落南京!) */
+.flight-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 38;
+  background: radial-gradient(circle at 50% 45%, #233349 0%, #131c2b 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.flight-stage.flying {
+  opacity: 1;
+}
+
+.doc-content-wrap {
+  position: relative;
+  z-index: 35;
+  width: 100%;
+  height: 100%;
+  padding: 76px 76px 26px 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.doc-newspaper {
+  background: rgba(242, 232, 212, 0.95);
+  border: 3px solid var(--ink);
+  padding: 20px 26px;
+  box-shadow: inset 0 0 0 4px #f2e8d4, inset 0 0 0 5.5px rgba(27, 24, 22, 0.35), 10px 12px 0 rgba(0, 0, 0, 0.55);
+}
+
+.doc-media-slot {
+  border: 2px dashed rgba(247, 240, 226, 0.45);
+  background: rgba(16, 19, 25, 0.62);
+  padding: 14px 18px;
+  color: rgba(247, 240, 226, 0.86);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* Time-Lapse Year Counter (1936 -> 1990) */
+.timelapse-year {
+  font-family: var(--font-mono);
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ochre);
+  text-shadow: 4px 5px 0 rgba(0, 0, 0, 0.72);
+  letter-spacing: 0.06em;
+}
+
+.timelapse-nodes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.tl-node {
+  background: rgba(247, 240, 226, 0.94);
+  border: 2.5px solid var(--ink);
+  padding: 14px 16px;
+  box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.48);
+  opacity: 0.36;
+  transform: translateY(10px);
+  transition: all 0.45s ease;
+}
+
+.tl-node.lit {
+  opacity: 1;
+  transform: translateY(0);
+  border-color: var(--crimson);
+}
+
+.tl-node .ny {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--crimson);
+  margin-bottom: 4px;
+}
+
+.tl-node h4 { font-size: 19px; font-weight: 900; margin-bottom: 4px; }
+.tl-node p { font-family: var(--font-sans); font-size: 14.5px; font-weight: 600; color: var(--ink-soft); line-height: 1.45; }
+
+/* ==========================================================================
+   YUAN01-STYLE MINIMAL FLOATING BOTTOM DOCK + 16-BEAT CHAPTER DRAWER
+   ========================================================================== */
+.floating-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  height: 46px;
+  width: 980px;
+  background: rgba(18, 23, 33, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(247, 240, 226, 0.24);
+  border-radius: 12px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 86;
+  color: var(--paper-ivory);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.dock-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--paper-ivory);
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dock-arrow:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+.dock-arrow:disabled { opacity: 0.3; cursor: default; }
+
+.dock-menu-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper-ivory);
+  border: 1px solid rgba(247, 240, 226, 0.24);
+  border-radius: 7px;
+  padding: 5px 12px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dock-menu-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+.dock-mode-toggle {
+  background: rgba(227, 175, 73, 0.2);
+  color: #f6d587;
+  border: 1px solid rgba(227, 175, 73, 0.45);
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dock-mode-toggle:hover { background: rgba(227, 175, 73, 0.35); }
+
+.dock-slider-wrap {
+  flex: 1;
+  position: relative;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.dock-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(247, 240, 226, 0.26);
+  border-radius: 999px;
+  position: relative;
+  cursor: pointer;
+}
+
+.dock-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e3af49 0%, #ec297b 100%);
+  border-radius: 999px;
+  width: 0%;
+  transition: width 0.35s ease;
+}
+
+.dock-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #f4e4bf;
+  background: #1c2432;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  transition: left 0.35s ease;
+  pointer-events: none;
+}
+
+.dock-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+.dock-counter {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: rgba(247, 240, 226, 0.88);
+  min-width: 56px;
+  text-align: center;
+}
+
+.chapter-drawer {
+  position: absolute;
+  left: 50%;
+  bottom: 66px;
+  transform: translateX(-50%) translateY(10px);
+  width: 720px;
+  background: rgba(18, 23, 33, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(247, 240, 226, 0.24);
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  z-index: 92;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.68);
+}
+
+.chapter-drawer.open {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.cd-item {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(247, 240, 226, 0.88);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 7px 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cd-item:hover { background: rgba(255, 255, 255, 0.14); }
+.cd-item.active { background: rgba(236, 41, 123, 0.28); border-color: #ec297b; color: #fff; }
+
+/* Modal */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 14, 22, 0.78);
+  backdrop-filter: blur(5px);
+  z-index: 98;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.modal-card {
+  width: 840px;
+  max-height: 740px;
+  background: var(--paper-ivory);
+  border: 3px solid var(--ink);
+  padding: 26px 32px;
+  box-shadow: inset 0 0 0 5px var(--paper-ivory), inset 0 0 0 6.5px rgba(27, 24, 22, 0.26), 16px 16px 0 rgba(0, 0, 0, 0.56);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: var(--crimson);
+  color: #fff;
+  border: 2px solid var(--ink);
+  padding: 4px 13px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
