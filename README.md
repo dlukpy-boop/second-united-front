@@ -13,6 +13,7 @@
 
 | 檔案 | 來源（Google Drive `map/`） |
 | --- | --- |
+| `PROJECT_SPEC.md` | `PROJECT_SPEC.md`（專案設計總綱 v2.0：前序課程、五大美術參考、自製插圖與影音資產庫索引） |
 | `xian-paper-theatre-v4/` | `XiAn_Paper_Theatre_V4.zip` |
 | `xian-incident-v2.html` | `西安事變_電影級互動劇場_v2.0.html` |
 | `gis-map-v2.html` | `民國共用GIS歷史地圖_v2.0.html` |
