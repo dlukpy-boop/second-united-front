@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>西安事變（1936.10–12）｜法式電影美術 × 立體紙板劇場互動教學</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="lib/gsap.min.js"></script>
+</head>
+<body>
+  <div class="viewport-shell">
+    <main class="stage-16x9" id="stage" aria-label="西安事變 16:9 互動立體紙板劇場">
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <!-- Outer French Canvas & Opening Gouache Backdrop -->
+      <div class="french-outer-bg mood-poster" id="outer-bg"></div>
+      <div class="opening-gouache visible" id="opening-gouache" aria-hidden="true">
+        <div class="og-sky"></div>
+        <div class="og-cobalt"></div>
+        <div class="og-crimson"></div>
+      </div>
+
+      <!-- Subtle Hanging French Vintage Ornament (Left Edge) -->
+      <svg class="hanging-ornament" id="hanging-ornament" viewBox="0 0 74 330" fill="none" aria-hidden="true">
+        <g class="pendulum-sway">
+          <line x1="36" y1="0" x2="36" y2="62" stroke="#f7f0e2" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.82"/>
+          <g transform="translate(8, 66)">
+            <rect x="0" y="0" width="56" height="74" rx="3" fill="#f7f0e2" stroke="#1b1816" stroke-width="2"/>
+            <rect x="4" y="4" width="48" height="66" rx="1.5" fill="none" stroke="#c2232a" stroke-width="1.1" stroke-dasharray="3 2"/>
+            <circle cx="28" cy="11" r="2.8" fill="#1b1816"/>
+            <text x="28" y="34" text-anchor="middle" fill="#c2232a" font-family="monospace" font-size="9.5" font-weight="900">民國廿五</text>
+            <text x="28" y="54" text-anchor="middle" fill="#1b1816" font-family="Georgia,serif" font-size="18" font-weight="900">1936</text>
+            <text x="28" y="65" text-anchor="middle" fill="#433d36" font-family="monospace" font-size="7.5" font-weight="700">XI'AN</text>
+          </g>
+          <line x1="36" y1="140" x2="36" y2="206" stroke="#f7f0e2" stroke-width="1.2" opacity="0.78"/>
+          <g transform="translate(36, 228)">
+            <g class="slow-rotate">
+              <polygon points="0,-18 4,-5 17,-8 6,2 16,12 4,8 0,20 -4,8 -16,12 -6,2 -17,-8 -4,-5" fill="#e3af49" stroke="#1b1816" stroke-width="1.6"/>
+              <circle cx="0" cy="0" r="4" fill="#c2232a" stroke="#1b1816" stroke-width="1.2"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- TOP-LEFT SCENE CATEGORY & TITLE TAG -->
+      <div class="top-scene-tag" id="top-scene-tag">
+        <span class="tag-pill" id="top-tag-pill">序幕</span>
+        <span id="top-tag-text">1936.10 — 12 西安事變</span>
+      </div>
+
+      <!-- TOP-RIGHT TINY VINTAGE PARTY EMBLEM + YEAR MEDALLION -->
+      <div class="ccp-medallion-wrap" id="ccp-wrap">
+        <button class="ccp-medallion-btn" id="ccp-btn" type="button" title="點擊查看同期中國共產黨動向">
+          <span class="ccp-emblem-disc" aria-hidden="true">
+            <!-- Refined Vintage Brass-Gold Emblem SVG -->
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+              <path d="M13.5 4.5 C17.8 5.2, 20.4 9.5, 19.2 14 C18.2 17.6, 14.5 19.8, 10.7 19 C9.5 18.7, 8.4 18.1, 7.6 17.3 L9.3 15.6 C10.3 16.4, 11.7 16.8, 13.1 16.5 C15.4 16, 17 13.8, 16.7 11.4 C16.4 9.2, 14.8 7.5, 12.6 7.1 L13.5 4.5 Z" fill="#f4cf72"/>
+              <path d="M6.4 9.2 L9.4 6.2 L11.5 8.3 L10 9.8 L16.8 16.6 L15 18.4 L8.2 11.6 L6.7 13.1 L4.6 11 L6.4 9.2 Z" fill="#f4cf72"/>
+              <circle cx="6.2" cy="18.2" r="1.7" fill="#f4cf72"/>
+            </svg>
+          </span>
+          <span class="ccp-year-txt" id="ccp-year">1936.10</span>
+          <span class="ccp-sub-txt">中共動向</span>
+        </button>
+        <div class="ccp-card" id="ccp-card">
+          <div class="ccp-card-kicker" id="ccp-card-kicker">同期中共動態 • 1936 年 10 月</div>
+          <h4 id="ccp-card-title">紅軍三大主力會師甘肅會寧</h4>
+          <p id="ccp-card-body">1936 年 10 月，紅軍長征宣告結束，主力駐守陝北延安與保安一帶。中共已發表《八一宣言》，呼籲停止內戰、建立抗日民族統一戰線。</p>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           LAYER A: OPENING V2 FRENCH CINEMA POSTER (Beat 0)
+           ================================================================= -->
+      <section class="opening-layer active" id="opening-layer" aria-label="西安事變電影海報開場">
+        <img class="op-duo" src="assets/duo_opening.webp" alt="張學良與蔣介石並肩披風歷史照立牌" />
+
+        <div class="op-title-zone">
+          <div class="op-kicker">ACT V • 1936.10 — 12 • L'INCIDENT DE XI'AN</div>
+          <div class="op-logo-wrap">
+            <svg class="op-logo-svg" viewBox="0 0 740 300" fill="none" aria-hidden="true">
+              <path class="flow-line" d="M22 246 C155 274, 470 270, 712 228" stroke="#e3af49" stroke-width="3" stroke-linecap="round"/>
+              <path class="flow-line" d="M52 24 C200 4, 495 10, 690 42" stroke="#f7f0e2" stroke-width="1.8" stroke-linecap="round" opacity="0.82"/>
+              <g transform="translate(702, 48)">
+                <g class="slow-rotate">
+                  <polygon points="0,-18 4,-5 17,-8 6,2 16,12 4,8 0,20 -4,8 -16,12 -6,2 -17,-8 -4,-5" fill="#e3af49" stroke="#1b1816" stroke-width="1.5"/>
+                </g>
+              </g>
+            </svg>
+            <img class="op-logo-img" src="assets/logo_xian.webp" alt="西安事變 手刻電影海報題字" />
+          </div>
+          <div><div class="op-sub">復古立體剪紙劇場 × 歷史紀實互動教材</div></div>
+          <div class="op-meta-strip">
+            <span class="op-chip">10 座立體紙板場景</span>
+            <span class="op-chip">手工上色真人比例立牌</span>
+            <span class="op-chip">按空白鍵或點擊 › 開演</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           LAYER B: DUAL-MODE 3D PAPER-CUTOUT THEATRE WORKSPACE (Beats 1–12)
+           ================================================================= -->
+      <section class="theatre-workspace" id="theatre-workspace" aria-label="立體紙板劇場演出區">
+        <div class="theatre-proscenium" id="theatre-proscenium">
+          <div class="diorama-camera" id="diorama-camera">
+            <img class="diorama-bg" id="diorama-bg" alt="紙板劇場場景背景" />
+            <div id="diorama-entities"></div>
+            <div class="diorama-lighting" id="diorama-lighting"></div>
+            <div class="diorama-vignette"></div>
+          </div>
+
+          <!-- Interactive Sub-Beat Pose / Action Pills (Inside Theatre) -->
+          <div class="theatre-sub-controls" id="theatre-sub-controls"></div>
+
+          <!-- Paper-Cutout Speech Bubbles Container -->
+          <div id="diorama-bubbles"></div>
+
+          <!-- Minimal Paper-Cutout Subtitle Ribbon -->
+          <div class="paper-caption-ribbon" id="paper-caption-ribbon">
+            <span class="cr-date" id="cr-date">10.22</span>
+            <span class="cr-text" id="cr-text"></span>
+          </div>
+        </div>
+
+        <!-- Under-Theatre Context Strip (Visible in Explain Mode) -->
+        <div class="explain-under-note" id="explain-under-note"></div>
+
+        <!-- Right French Archival Explanation Panel (Slides in during Explain Mode) -->
+        <aside class="explain-panel" id="explain-panel"></aside>
+      </section>
+
+      <!-- =================================================================
+           LAYER C: DOCUMENTARY MODE (Beats 13–15: Flight -> Real B&W Photo -> Fate)
+           ================================================================= -->
+      <section class="doc-layer" id="doc-layer" aria-label="歷史紀實模式">
+        <!-- Vintage Paper Airplane Flight Overlay (西安 ➔ 降落南京) -->
+        <div class="flight-stage" id="flight-stage">
+          <svg width="1320" height="620" viewBox="0 0 1320 620" fill="none">
+            <!-- Subtle parchment grid & China route line -->
+            <path d="M210 330 Q 660 155, 1085 375" stroke="#e3af49" stroke-width="3.5" stroke-dasharray="10 10" fill="none" opacity="0.82"/>
+            <!-- Xi'an Marker -->
+            <circle cx="210" cy="330" r="10" fill="#c2232a" stroke="#f7f0e2" stroke-width="3"/>
+            <text x="210" y="376" text-anchor="middle" fill="#f7f0e2" font-size="26" font-weight="900">西安（1936.12.25 起飛）</text>
+            <!-- Nanjing Marker -->
+            <circle cx="1085" cy="375" r="11" fill="#e3af49" stroke="#f7f0e2" stroke-width="3"/>
+            <text x="1085" y="422" text-anchor="middle" fill="#f7f0e2" font-size="26" font-weight="900">南京（返抵首都）</text>
+            <!-- Hand-cut Paper Twin-Engine Vintage Airplane -->
+            <g id="paper-plane" transform="translate(210, 330)">
+              <path d="M-38 -8 L12 -10 L36 0 L12 10 L-38 8 L-48 16 L-54 14 L-44 0 L-54 -14 L-48 -16 Z" fill="#f7f0e2" stroke="#1b1816" stroke-width="2.5"/>
+              <path d="M-8 -44 L8 -44 L14 44 L-8 44 Z" fill="#efe3cc" stroke="#1b1816" stroke-width="2.5"/>
+              <circle cx="10" cy="-18" r="4" fill="#c2232a"/>
+              <circle cx="10" cy="18" r="4" fill="#c2232a"/>
+            </g>
+            <text x="660" y="540" text-anchor="middle" fill="rgba(247,240,226,0.78)" font-size="20" letter-spacing="4">紙板劇場謝幕・轉入真實歷史紀實影像</text>
+          </svg>
+        </div>
+
+        <img class="doc-photo-bg" id="doc-photo-bg" src="assets/photo_return.webp" alt="1936年12月25日蔣介石與宋美齡返抵南京真實歷史照片" />
+        <div class="doc-photo-vignette"></div>
+        <div class="doc-content-wrap" id="doc-content-wrap"></div>
+      </section>
+
+      <!-- =================================================================
+           YUAN01-STYLE FLOATING BOTTOM DOCK + 16-BEAT CHAPTER DRAWER
+           ================================================================= -->
+      <div class="chapter-drawer" id="chapter-drawer"></div>
+
+      <nav class="floating-dock" aria-label="教師劇情進度控制列">
+        <button class="dock-arrow" id="btn-prev" type="button" aria-label="上一場">‹</button>
+        <button class="dock-menu-btn" id="btn-menu" type="button">序幕開場 ▾</button>
+        <button class="dock-mode-toggle" id="btn-mode-toggle" type="button" style="display:none;">切換解說欄</button>
+
+        <div class="dock-slider-wrap">
+          <div class="dock-track" id="dock-track">
+            <div class="dock-fill" id="dock-fill"></div>
+            <div class="dock-thumb" id="dock-thumb">
+              <img src="assets/zxl_plead.webp" alt="張學良進度滑塊" />
+            </div>
+          </div>
+        </div>
+
+        <div class="dock-counter" id="dock-counter">01 / 16</div>
+        <button class="dock-arrow" id="btn-next" type="button" aria-label="下一場">›</button>
+      </nav>
+
+      <!-- ARCHIVAL PRIMARY SOURCE MODAL -->
+      <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <button class="modal-close" id="modal-close" type="button">關閉 ESC ✕</button>
+          <div id="modal-inner"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="theatre.js"></script>
+</body>
+</html>
