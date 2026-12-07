@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="西安事變與國共再度合作（1931–1937）互動歷史劇場與紀實視覺教材" />
+  <title>西安事變與國共再度合作</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Serif+TC:wght@200;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="lib/gsap.min.js"></script>
+</head>
+<body>
+  <div class="viewport-shell">
+    <main class="stage-16x9 mood-dark" id="stage" role="application" aria-label="西安事變與國共再度合作">
+      <!-- Tactile Cotton Paper Grain -->
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <!-- Minimal Top Bar: Left Chapter/Slide Indicator + Right Custom Context Emblems -->
+      <header class="stage-topbar" id="stage-topbar">
+        <div class="topbar-left" id="topbar-left">
+          <span class="topbar-chapter" id="topbar-chapter">序幕</span>
+          <span class="topbar-sep" id="topbar-sep" aria-hidden="true">·</span>
+          <span class="topbar-slide" id="topbar-slide">西安事變與國共再度合作</span>
+        </div>
+
+        <div class="topbar-right" id="topbar-right">
+          <!-- Custom Vintage Emblem Button: 日本侵華 -->
+          <button type="button" class="context-emblem-btn emblem-jp" id="btn-ctx-jp" hidden aria-expanded="false">
+            <span class="emblem-medal medal-jp" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+                <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.6" opacity="0.85"/>
+                <path d="M16 3 L18.2 10.5 L16 9.2 L13.8 10.5 Z" fill="#f3c435"/>
+                <path d="M27.3 9.5 L20.8 14.2 L21.4 11.7 L19.2 10.7 Z" fill="currentColor" opacity="0.75"/>
+                <path d="M4.7 9.5 L12.8 10.7 L10.6 11.7 L11.2 14.2 Z" fill="currentColor" opacity="0.75"/>
+                <circle cx="16" cy="17.5" r="5.6" fill="#d93223" stroke="#f4efe6" stroke-width="1.4"/>
+                <path d="M7 24.5 L25 24.5" stroke="#f4efe6" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="emblem-label">日本侵華</span>
+          </button>
+
+          <!-- Custom Vintage Emblem Button: 中共動向 -->
+          <button type="button" class="context-emblem-btn emblem-ccp" id="btn-ctx-ccp" hidden aria-expanded="false">
+            <span class="emblem-medal medal-ccp" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+                <circle cx="16" cy="16" r="14" stroke="#f3c435" stroke-width="1.6" stroke-dasharray="3 2"/>
+                <polygon points="16,5.2 18.6,12.2 26,12.4 20.1,16.9 22.2,24.1 16,19.8 9.8,24.1 11.9,16.9 6,12.4 13.4,12.2" fill="#f3c435" stroke="#181614" stroke-width="1"/>
+                <circle cx="16" cy="15.8" r="2.6" fill="#c8251d"/>
+              </svg>
+            </span>
+            <span class="emblem-label">中共動向</span>
+          </button>
+        </div>
+
+        <!-- Expandable Clean Hand-Cut Context Card -->
+        <aside class="context-drawer" id="context-drawer" aria-live="polite">
+          <div class="ctx-card-backing" id="ctx-card-backing"></div>
+          <div class="ctx-card-face">
+            <div class="ctx-head">
+              <span class="ctx-tag" id="ctx-tag">同期脈絡</span>
+              <span class="ctx-year" id="ctx-year"></span>
+              <button type="button" class="ctx-close" id="ctx-close" aria-label="關閉">✕</button>
+            </div>
+            <h3 class="ctx-title" id="ctx-title"></h3>
+            <p class="ctx-body" id="ctx-body"></p>
+          </div>
+        </aside>
+      </header>
+
+      <!-- =================================================================
+           MAIN UNIFIED STAGE CANVAS (Renders Prologue / GIS / Paper Theatre / Archival / Editorial)
+           ================================================================= -->
+      <div class="stage-canvas" id="stage-canvas">
+        <!-- Decorative Cut-Paper Geometric Scenery Layer (Juice 2) -->
+        <div class="scenery-layer" id="scenery-layer" aria-hidden="true"></div>
+
+        <!-- Visual Layer: GIS Map / Paper Diorama / Full-Bleed or Framed Real Photos -->
+        <div class="visual-stage" id="visual-stage"></div>
+
+        <!-- Typography & Hand-Cut Collage Cards Layer -->
+        <div class="narrative-stage" id="narrative-stage"></div>
+      </div>
+
+      <!-- =================================================================
+           MICRO-JUMP POPOVER (01–30 Instant Navigation — Hover Timeline or Click Slide Counter)
+           ================================================================= -->
+      <div class="jump-popover" id="jump-popover" role="dialog" aria-label="全劇章節快速跳頁">
+        <div class="jump-popover-head">
+          <span class="jump-popover-title">快速跳頁（01 — 30）</span>
+          <span class="jump-popover-hint">點選任一幕直達 · 移開自動收合</span>
+        </div>
+        <div class="jump-chapters-grid" id="jump-chapters-grid"></div>
+      </div>
+
+      <!-- =================================================================
+           MINIMAL BOTTOM HISTORICAL TIMELINE BAR (1931 九一八 ➔ 1937.7 七七 ➔ 1937.9 國共合作)
+           ================================================================= -->
+      <footer class="timeline-bar" id="timeline-bar" aria-label="歷史時序與進度控制">
+        <!-- Left Quick Slide Counter Trigger -->
+        <button type="button" class="slide-index-trigger" id="btn-jump-toggle" title="展開 01–30 快速跳頁選單 (M)">
+          <span class="sit-num" id="sit-num">序幕</span>
+          <span class="sit-caret" aria-hidden="true">▴</span>
+        </button>
+
+        <!-- Center Chronological Road: 918 -> 77 Incident -> Second United Front -->
+        <div class="timeline-track-wrap" id="timeline-track-wrap">
+          <div class="timeline-rail">
+            <div class="timeline-rail-fill" id="timeline-rail-fill"></div>
+          </div>
+          <div class="timeline-nodes" id="timeline-nodes"></div>
+        </div>
+
+        <!-- Right Minimal Beat Dots + Prev/Next Controls (Juice Style) -->
+        <div class="director-controls">
+          <div class="step-dots" id="step-dots" aria-label="本幕節奏"></div>
+          <button type="button" class="nav-pill nav-prev" id="btn-prev" aria-label="上一步">‹</button>
+          <button type="button" class="nav-pill nav-next" id="btn-next" aria-label="下一步">
+            <span id="next-label">開始放映</span>
+            <span class="nav-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </footer>
+
+      <!-- High-Resolution Archival Photo Lightbox -->
+      <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="歷史原照放大檢視">
+        <div class="lightbox-frame">
+          <button type="button" class="lightbox-close" id="lightbox-close">關閉 ESC ✕</button>
+          <img class="lightbox-img" id="lightbox-img" alt="" />
+          <div class="lightbox-caption-bar">
+            <span class="hist-badge-inline" id="lightbox-badge"></span>
+            <span class="lightbox-caption" id="lightbox-caption"></span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="gis-data.js"></script>
+  <script src="presentation.js"></script>
+</body>
+</html>
