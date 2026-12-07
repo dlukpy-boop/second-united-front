@@ -70,6 +70,7 @@ html, body {
 
 /* Juice 1 & Juice 2 Stage Moods */
 .stage-16x9.mood-dark      { background-color: #131315; --topbar-fg: #f4f0e6; --topbar-muted: rgba(244,240,230,0.62); --topbar-rule: rgba(244,240,230,0.16); }
+.stage-16x9.mood-kmt       { background-color: #16447c; --topbar-fg: #f5f1e6; --topbar-muted: rgba(245,241,230,0.75); --topbar-rule: rgba(245,241,230,0.28); }
 .stage-16x9.mood-vermilion { background-color: #dd331e; --topbar-fg: #141311; --topbar-muted: rgba(20,19,17,0.72);    --topbar-rule: rgba(20,19,17,0.34); }
 .stage-16x9.mood-ochre     { background-color: #ebb931; --topbar-fg: #141311; --topbar-muted: rgba(20,19,17,0.72);    --topbar-rule: rgba(20,19,17,0.34); }
 .stage-16x9.mood-slate     { background-color: #7d90a0; --topbar-fg: #141311; --topbar-muted: rgba(20,19,17,0.72);    --topbar-rule: rgba(20,19,17,0.32); }
@@ -597,12 +598,13 @@ html, body {
   letter-spacing: 0.02em;
 }
 
-.stage-16x9.mood-dark .jsh-title {
+.stage-16x9.mood-dark .jsh-title,
+.stage-16x9.mood-kmt .jsh-title {
   color: var(--ivory);
-  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.92);
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.72);
 }
 
-.stage-16x9:not(.mood-dark) .jsh-title {
+.stage-16x9:not(.mood-dark):not(.mood-kmt) .jsh-title {
   color: var(--ink);
 }
 
@@ -683,15 +685,55 @@ html, body {
 
 .card-body-p {
   font-family: var(--font-serif);
-  font-size: 29px;
-  font-weight: 600;
-  line-height: 1.62;
+  font-size: 33px;
+  font-weight: 700;
+  line-height: 1.56;
   color: var(--ink);
   letter-spacing: 0.02em;
 }
 
 .card-body-p + .card-body-p {
   margin-top: 14px;
+}
+
+/* French Vintage Newspaper Broadsheet (For Ch. 7–8 Second United Front Climax!) */
+.french-newspaper-sheet {
+  position: relative;
+  background: #f6efe0;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  padding: 22px 26px 24px;
+  box-shadow: 14px 16px 0 var(--shadow-hard);
+  transform-origin: center center;
+}
+
+.np-masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 3px solid var(--ink);
+  border-bottom: 4px double var(--ink);
+  padding: 6px 0 8px;
+  margin-bottom: 14px;
+}
+
+.np-paper-name {
+  font-family: var(--font-num);
+  font-size: 26px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: var(--vermilion);
+}
+
+.np-date-stamp {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 900;
+  background: var(--ink);
+  color: var(--ochre);
+  padding: 3px 12px;
+  letter-spacing: 0.08em;
 }
 
 /* Clean 3-Tier Highlights (Juice 2) */
@@ -1483,8 +1525,8 @@ html, body {
 
 .jump-chapters-grid {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 18px;
 }
 
 .jump-chap-col {
