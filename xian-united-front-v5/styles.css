@@ -1,0 +1,1612 @@
+/* ==========================================================================
+   《西安事變與國共再度合作》v5.0
+   融合 Juice 1（深黑全出血戲院景深 × 兩拍式細體大標題）
+      × Juice 2（法式撞色舞台 × 三層手剪拼貼卡 × 戲劇節奏）
+   ========================================================================== */
+
+:root {
+  --vermilion: #e0341e;
+  --vermilion-deep: #a61e14;
+  --ochre: #efb92e;
+  --slate: #748899;
+  --slate-deep: #344654;
+  --salmon: #ecab92;
+  --ivory: #f5f1e6;
+  --ivory-warm: #ede5d2;
+  --ink: #141311;
+  --ink-muted: #6c665d;
+  --cinema-black: #0c0c0d;
+  --cinema-well: #161618;
+  --shadow-hard: #191715;
+
+  --font-serif: "Noto Serif TC", "Noto Serif CJK HK", "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif;
+  --font-num: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+  --font-ui: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+
+  --ease-curtain: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-paper: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #060607;
+  color: var(--ivory);
+  font-family: var(--font-serif);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.viewport-shell {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: #060607;
+}
+
+/* Fixed 1600×900 16:9 Stage — Scaled Fluidly for Classroom Projectors & Screens */
+.stage-16x9 {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1600px;
+  height: 900px;
+  overflow: hidden;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) scale(0.5);
+  background-color: var(--cinema-well);
+  transition: background-color 700ms var(--ease-curtain), color 500ms ease;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+/* Juice 1 & Juice 2 Stage Moods */
+.stage-16x9.mood-dark      { background-color: #131315; --topbar-fg: #f4f0e6; --topbar-muted: rgba(244,240,230,0.62); --topbar-rule: rgba(244,240,230,0.16); }
+.stage-16x9.mood-vermilion { background-color: #dd331e; --topbar-fg: #141311; --topbar-muted: rgba(20,19,17,0.72);    --topbar-rule: rgba(20,19,17,0.34); }
+.stage-16x9.mood-ochre     { background-color: #ebb931; --topbar-fg: #141311; --topbar-muted: rgba(20,19,17,0.72);    --topbar-rule: rgba(20,19,17,0.34); }
+.stage-16x9.mood-slate     { background-color: #7d90a0; --topbar-fg: #141311; --topbar-muted: rgba(20,19,17,0.72);    --topbar-rule: rgba(20,19,17,0.32); }
+.stage-16x9.mood-ivory     { background-color: #f2efe3; --topbar-fg: #141311; --topbar-muted: rgba(20,19,17,0.64);    --topbar-rule: rgba(20,19,17,0.24); }
+
+/* Tactile Cotton Paper Grain Overlay */
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 68;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   MINIMAL EDITORIAL TOP BAR + ART-DIRECTED CONTEXT EMBLEM LOGOS
+   ========================================================================== */
+.stage-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 68px;
+  padding: 0 42px;
+  z-index: 75;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.stage-16x9.mood-dark .stage-topbar {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.stage-16x9:not(.mood-dark) .stage-topbar {
+  border-bottom: 1px solid var(--topbar-rule);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  color: var(--topbar-fg);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+}
+
+.stage-16x9:not(.mood-dark) .topbar-left {
+  text-shadow: none;
+}
+
+.topbar-chapter {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.topbar-sep {
+  opacity: 0.5;
+  font-size: 18px;
+}
+
+.topbar-slide {
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--topbar-muted);
+  letter-spacing: 0.04em;
+}
+
+.topbar-right {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Custom Art-Directed Emblem Buttons: 日本侵華 / 中共動向 */
+.context-emblem-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 16px 5px 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 rgba(20, 19, 17, 0.55);
+  transition: transform 180ms var(--ease-paper), background-color 180ms ease, box-shadow 180ms var(--ease-paper);
+}
+
+.context-emblem-btn[hidden] {
+  display: none !important;
+}
+
+.context-emblem-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(20, 19, 17, 0.72);
+}
+
+.context-emblem-btn[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.emblem-medal {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid var(--ink);
+}
+
+.medal-jp {
+  background: #242120;
+  color: #f5f1e6;
+}
+
+.medal-ccp {
+  background: #b92019;
+  color: #f3c435;
+}
+
+/* Context Drawer Card */
+.context-drawer {
+  position: absolute;
+  top: 76px;
+  right: 42px;
+  width: 470px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-12px) rotate(0.8deg);
+  transition: opacity 240ms ease, transform 280ms var(--ease-paper);
+  z-index: 82;
+}
+
+.context-drawer.open {
+  opacity: 1;
+  transform: translateY(0) rotate(0deg);
+  pointer-events: auto;
+}
+
+.ctx-card-backing {
+  position: absolute;
+  inset: 0;
+  background: var(--ochre);
+  border: 1.5px solid var(--ink);
+  clip-path: polygon(1% 2%, 99% 0%, 100% 97%, 2% 100%, 0% 24%);
+  transform: translate(8px, 9px) rotate(1.2deg);
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.45);
+}
+
+.ctx-card-backing.is-jp { background: var(--slate); }
+.ctx-card-backing.is-ccp { background: var(--vermilion); }
+
+.ctx-card-face {
+  position: relative;
+  background: var(--ivory);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 20px 24px 22px;
+  clip-path: polygon(1% 2%, 99% 0%, 100% 97%, 2% 100%, 0% 24%);
+}
+
+.ctx-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(20, 19, 17, 0.32);
+}
+
+.ctx-tag {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--vermilion);
+}
+
+.ctx-year {
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: auto;
+  margin-left: 8px;
+}
+
+.ctx-close {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.ctx-title {
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.ctx-body {
+  font-size: 21px;
+  line-height: 1.58;
+  font-weight: 600;
+  color: #282521;
+}
+
+/* ==========================================================================
+   AUTHENTIC HISTORICAL PHOTO EMBLEM BADGE (「歷史原照」/「歷史原件」美美小 LOGO)
+   ========================================================================== */
+.hist-photo-badge {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 26;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px 5px 8px;
+  border-radius: 999px;
+  background: rgba(18, 17, 15, 0.88);
+  border: 1.5px solid rgba(239, 185, 46, 0.82);
+  color: #f7f3e8;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+.hist-photo-badge.pos-tl {
+  top: 78px;
+  left: 46px;
+  bottom: auto;
+  right: auto;
+}
+
+.hist-photo-badge.pos-bl {
+  bottom: 14px;
+  left: 14px;
+  right: auto;
+}
+
+.hist-photo-badge svg {
+  flex-shrink: 0;
+}
+
+/* Anecdote Seal for Slide 15 (失落的假牙) */
+.anecdote-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  background: var(--ink);
+  color: var(--ochre);
+  border: 1.5px solid var(--ochre);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.42);
+}
+
+/* ==========================================================================
+   STAGE CANVAS, GEOMETRIC CUT-PAPER WINGS & VISUAL LAYERS
+   ========================================================================== */
+.stage-canvas {
+  position: absolute;
+  inset: 0 0 54px 0;
+  overflow: hidden;
+}
+
+.scenery-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.paper-wing {
+  position: absolute;
+  transition: transform 850ms var(--ease-curtain), opacity 650ms ease;
+}
+
+.visual-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.narrative-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.narrative-stage .interactive {
+  pointer-events: auto;
+}
+
+/* Full-Bleed Backdrop (Juice 1 Cinema Style: Paper Diorama or Darkroom Photo) */
+.full-backdrop-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0f1013;
+}
+
+.full-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.045);
+  transition: transform 1.6s var(--ease-curtain), filter 0.9s ease;
+}
+
+.full-backdrop-img.settled {
+  transform: scale(1);
+}
+
+.full-backdrop-img.bw-archival {
+  filter: grayscale(100%) contrast(1.1) brightness(0.76);
+}
+
+.full-backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 52% 48%, rgba(0, 0, 0, 0.04) 38%, rgba(0, 0, 0, 0.68) 100%);
+}
+
+/* Paper-Cutout Standees (Clean, Uncrowded Blocking!) */
+.diorama-standee {
+  position: absolute;
+  transform-origin: center bottom;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.diorama-standee img {
+  display: block;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 20px rgba(8, 8, 10, 0.58));
+}
+
+.diorama-standee.breathing img {
+  animation: standeeBreath 4.6s ease-in-out infinite;
+}
+
+@keyframes standeeBreath {
+  0%, 100% { transform: rotate(-0.45deg); }
+  50%      { transform: rotate(0.55deg); }
+}
+
+/* Juice-2 Framed Archival Photo / Stage Flat */
+.framed-photo-flat {
+  position: absolute;
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  background: var(--ivory);
+  border: 2px solid var(--ink);
+  padding: 12px 12px 11px;
+  box-shadow: 14px 15px 0 var(--shadow-hard);
+  cursor: zoom-in;
+  pointer-events: auto;
+  transition: transform 420ms var(--ease-paper), box-shadow 420ms var(--ease-paper);
+}
+
+.framed-photo-flat:hover {
+  transform: translate(-3px, -4px) rotate(0deg) !important;
+  box-shadow: 18px 20px 0 var(--shadow-hard);
+}
+
+.framed-photo-inner {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  background: #1a1918;
+}
+
+.framed-photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 700ms var(--ease-curtain);
+}
+
+.framed-photo-inner img.contain-doc {
+  object-fit: contain;
+  background: #f3ede0;
+}
+
+.framed-photo-flat:hover .framed-photo-inner img {
+  transform: scale(1.03);
+}
+
+.framed-photo-cap {
+  margin-top: 8px;
+  flex-shrink: 0;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Circular Stage Medallion Stamp (Juice 2 — Positioned Top-Right to Clear Captions) */
+.stage-medallion {
+  position: absolute;
+  top: -26px;
+  right: -26px;
+  width: 98px;
+  height: 98px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  color: var(--ivory);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--shadow-hard);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(6deg);
+  z-index: 28;
+  pointer-events: none;
+}
+
+.stage-medallion.ochre {
+  background: var(--ochre);
+  color: var(--ink);
+}
+
+.stage-medallion .sm-big {
+  font-family: var(--font-num);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.stage-medallion .sm-sub {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  margin-top: 3px;
+  line-height: 1.15;
+}
+
+/* ==========================================================================
+   JUICE 1 TWO-BEAT CHAPTER / SLIDE HEADER (Large, Crisp, Dignified)
+   ========================================================================== */
+.juice-slide-header {
+  position: absolute;
+  z-index: 24;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.juice-slide-header.pos-bl {
+  left: 52px;
+  bottom: 34px;
+}
+
+.juice-slide-header.pos-tl {
+  left: 52px;
+  top: 78px;
+}
+
+.jsh-num {
+  font-family: var(--font-num);
+  font-size: 58px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ochre);
+}
+
+.stage-16x9.mood-ochre .jsh-num,
+.stage-16x9.mood-vermilion .jsh-num {
+  color: var(--ink);
+}
+
+.jsh-title {
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+}
+
+.stage-16x9.mood-dark .jsh-title {
+  color: var(--ivory);
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.92);
+}
+
+.stage-16x9:not(.mood-dark) .jsh-title {
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   JUICE 2 THREE-LAYER HAND-CUT PAPER COLLAGE CARDS (LARGE CLASSROOM TYPE!)
+   ========================================================================== */
+.collage-card {
+  position: absolute;
+  z-index: 25;
+  perspective: 1000px;
+  pointer-events: auto;
+}
+
+.card-stack {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.card-shadow {
+  position: absolute;
+  inset: 0;
+  background: var(--shadow-hard);
+  transform: translate(14px, 15px) rotate(1.1deg);
+  opacity: 0.88;
+  z-index: -2;
+}
+
+.card-backing {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--ink);
+  transform: translate(8px, 9px) rotate(1.1deg);
+  z-index: -1;
+}
+
+.backing-vermilion { background: var(--vermilion); }
+.backing-ochre     { background: var(--ochre); }
+.backing-slate     { background: var(--slate); }
+.backing-salmon    { background: var(--salmon); }
+.backing-ink       { background: #262422; }
+
+.card-face {
+  position: relative;
+  background: var(--ivory);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 26px 32px 28px;
+}
+
+/* 4 Irregular Hand-Cut Paper Silhouettes */
+.cut-a .card-face, .cut-a .card-backing, .cut-a .card-shadow {
+  clip-path: polygon(1.2% 2%, 98.8% 0%, 100% 96.5%, 96.5% 100%, 0.4% 98%, 0% 16%);
+}
+.cut-b .card-face, .cut-b .card-backing, .cut-b .card-shadow {
+  clip-path: polygon(0% 3%, 97% 0.5%, 100% 13%, 98.6% 98.5%, 2% 100%, 0% 86%);
+}
+.cut-c .card-face, .cut-c .card-backing, .cut-c .card-shadow {
+  clip-path: polygon(1.8% 0%, 100% 2.2%, 98.2% 97.8%, 3.5% 100%, 0% 91%, 0.8% 12%);
+}
+.cut-d .card-face, .cut-d .card-backing, .cut-d .card-shadow {
+  clip-path: polygon(0.5% 1%, 99% 2.6%, 97.6% 99%, 1.4% 96.8%, 0% 42%);
+}
+
+.card-meta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--vermilion);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px solid rgba(20, 19, 17, 0.28);
+  width: 100%;
+}
+
+.card-body-p {
+  font-family: var(--font-serif);
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.62;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.card-body-p + .card-body-p {
+  margin-top: 14px;
+}
+
+/* Clean 3-Tier Highlights (Juice 2) */
+.hl-red {
+  color: var(--vermilion);
+  font-weight: 900;
+}
+
+.hl-ochre {
+  background: var(--ochre);
+  color: var(--ink);
+  font-weight: 900;
+  padding: 0 7px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hl-line {
+  font-weight: 900;
+  border-bottom: 3.5px solid var(--vermilion);
+  padding-bottom: 1px;
+}
+
+/* Historical Primary-Source Quote Banner (Uses 「」 strictly for real historical slogans/quotes!) */
+.historical-quote-banner {
+  margin-top: 18px;
+  padding: 16px 22px;
+  background: var(--ink);
+  color: var(--ochre);
+  font-family: var(--font-serif);
+  font-size: 33px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.38;
+  box-shadow: 8px 8px 0 rgba(224, 52, 30, 0.85);
+}
+
+/* ==========================================================================
+   MONUMENTAL 【大型文字】 KINETIC STAMPS (苦諫 / 哭諫 / 兵諫 / 西安事變 / 和平解決 / 國共第二次合作)
+   ========================================================================== */
+.giant-stamp-card {
+  position: absolute;
+  z-index: 30;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.giant-word-box {
+  position: relative;
+  display: inline-block;
+  padding: 14px 38px 18px;
+  background: var(--vermilion);
+  color: var(--ivory);
+  border: 3px solid var(--ink);
+  box-shadow: 14px 14px 0 var(--ink);
+  clip-path: polygon(1% 3%, 99% 0%, 100% 97%, 0% 100%);
+  font-family: var(--font-serif);
+  font-size: 104px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.giant-word-box.ochre {
+  background: var(--ochre);
+  color: var(--ink);
+}
+
+.giant-word-box.ivory {
+  background: var(--ivory);
+  color: var(--vermilion);
+}
+
+.giant-sub-strip {
+  margin-top: 16px;
+  padding: 10px 24px;
+  background: var(--ink);
+  color: var(--ivory);
+  border: 2px solid var(--ivory);
+  font-family: var(--font-serif);
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.52);
+}
+
+/* Sequential Progression Row: 苦諫 → 哭諫 → 兵諫 (Slide 12) */
+.triptych-escalation {
+  position: absolute;
+  left: 52px;
+  right: 52px;
+  bottom: 54px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+.esc-step {
+  padding: 18px 42px;
+  border: 3px solid var(--ink);
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: 74px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  box-shadow: 10px 10px 0 var(--shadow-hard);
+  opacity: 0;
+  transform: translateY(26px) scale(0.92);
+  transition: opacity 420ms ease, transform 520ms var(--ease-paper), background-color 350ms ease, color 350ms ease;
+}
+
+.esc-step.shown {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.esc-step.past {
+  background: #cfc8b8;
+  color: #5b554c;
+  text-decoration: line-through;
+  text-decoration-color: var(--vermilion);
+  text-decoration-thickness: 5px;
+}
+
+.esc-step.final.shown {
+  background: var(--vermilion);
+  color: var(--ivory);
+  font-size: 88px;
+  transform: translateY(-6px) rotate(-1.5deg) scale(1.05);
+}
+
+.esc-arrow {
+  font-size: 54px;
+  font-weight: 900;
+  color: var(--ochre);
+  text-shadow: 3px 3px 0 var(--ink);
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.esc-arrow.shown {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   PROLOGUE CURTAIN (Slide 00)
+   ========================================================================== */
+.prologue-wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: center;
+  overflow: hidden;
+}
+
+.prologue-bg-split {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, #1b4474 0%, #163459 45%, #d62d1e 45.1%, #a81b12 100%);
+}
+
+.prologue-duo-img {
+  position: relative;
+  z-index: 5;
+  height: 770px;
+  justify-self: center;
+  align-self: end;
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.62));
+}
+
+.prologue-right {
+  position: relative;
+  z-index: 8;
+  padding-right: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.prologue-year-band {
+  font-family: var(--font-num);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ochre);
+  border-bottom: 2px solid rgba(245, 241, 230, 0.45);
+  padding-bottom: 6px;
+}
+
+.prologue-logo {
+  width: 580px;
+  height: auto;
+  filter: drop-shadow(8px 10px 0 var(--ink));
+  transform: rotate(-1.2deg);
+}
+
+.prologue-sub-banner {
+  background: var(--ivory);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  padding: 12px 28px;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.prologue-start-btn {
+  margin-top: 12px;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--ochre);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 14px 34px 14px 16px;
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 7px 7px 0 var(--ink);
+  transition: transform 180ms var(--ease-paper), box-shadow 180ms var(--ease-paper);
+}
+
+.prologue-start-btn:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.prologue-play-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--ivory);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   SLIDE 14: EIGHT DEMANDS COLLAGE BOARD (八項主張 + 突出核心訴求)
+   ========================================================================== */
+.eight-grid-board {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  top: 158px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 24px;
+  z-index: 22;
+}
+
+.eight-item {
+  background: var(--ivory);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 15px 22px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.42;
+  box-shadow: 7px 7px 0 var(--shadow-hard);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  transition: opacity 450ms ease, transform 450ms var(--ease-paper), background-color 450ms ease;
+}
+
+.eight-item .ei-num {
+  color: var(--vermilion);
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.eight-grid-board.focus-core .eight-item:not(.is-core) {
+  opacity: 0.28;
+  transform: scale(0.985);
+}
+
+.eight-grid-board.focus-core .eight-item.is-core {
+  background: #fff9e6;
+  border-color: var(--vermilion);
+  border-width: 3px;
+  transform: translate(-3px, -3px);
+}
+
+.core-demand-stamp {
+  position: absolute;
+  left: 50%;
+  bottom: 42px;
+  transform: translateX(-50%) rotate(-1deg);
+  z-index: 32;
+  background: var(--vermilion);
+  color: var(--ivory);
+  border: 3px solid var(--ink);
+  padding: 18px 54px;
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  box-shadow: 14px 14px 0 var(--ink);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   CHAPTER 7 & 8 SPECIALIZED MUSEUM LAYOUTS (國共第二次合作重點精雕！)
+   ========================================================================== */
+/* Lushan Speech Line-by-Line Choreography (Slide 25) */
+.lushan-quote-stage {
+  position: absolute;
+  right: 58px;
+  top: 156px;
+  width: 760px;
+  z-index: 26;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lushan-clause {
+  background: var(--ivory);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-left: 10px solid var(--vermilion);
+  padding: 20px 28px;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.38;
+  letter-spacing: 0.04em;
+  box-shadow: 11px 11px 0 var(--shadow-hard);
+  opacity: 0;
+  transform: translateX(36px);
+  transition: opacity 480ms ease, transform 560ms var(--ease-paper);
+}
+
+.lushan-clause.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Military Reorganization Visual Transformation Card (Slides 26 八路軍 & 28 新四軍) */
+.reorg-showcase {
+  position: absolute;
+  left: 54px;
+  top: 175px;
+  width: 820px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.reorg-transform-diagram {
+  display: grid;
+  grid-template-columns: 1fr 78px 1.25fr;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.reorg-box {
+  background: var(--ivory);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  padding: 22px 24px;
+  box-shadow: 10px 10px 0 var(--shadow-hard);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.reorg-box.after {
+  background: #fff9ea;
+  border-top: 8px solid #1d4d8c;
+}
+
+.reorg-box.before {
+  border-top: 8px solid var(--vermilion);
+}
+
+.reorg-kicker {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.reorg-unit-name {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.reorg-commander {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  background: var(--ink);
+  color: var(--ochre);
+  padding: 6px 16px;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.reorg-arrow-mid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--ochre);
+  text-shadow: 4px 4px 0 var(--ink);
+}
+
+/* Dual-Date Convergence Layout (Slide 27 第二次國共合作) */
+.dual-coop-grid {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  top: 150px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  z-index: 25;
+}
+
+/* GIS Vector Stage Container */
+.gis-stage-box {
+  position: absolute;
+  inset: 0;
+  background: #cfdbe2;
+  overflow: hidden;
+}
+
+.gis-stage-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gis-prov {
+  fill: #ede4d1;
+  stroke: #7c7161;
+  stroke-width: 0.9;
+  transition: fill 600ms ease;
+}
+
+.gis-prov.occ    { fill: rgba(212, 42, 32, 0.58); stroke: #8c1510; stroke-width: 1.3; }
+.gis-prov.focus  { fill: rgba(239, 185, 46, 0.52); stroke: #b8780a; stroke-width: 1.4; }
+.gis-prov.ccp    { fill: rgba(212, 42, 32, 0.34); stroke: #a61e14; stroke-width: 1.3; }
+.gis-prov.kmt    { fill: rgba(34, 84, 138, 0.28); stroke: #1d4d8c; stroke-width: 1.2; }
+
+.gis-prov-lbl {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-weight: 700;
+  fill: #4c453b;
+  paint-order: stroke;
+  stroke: rgba(248, 244, 234, 0.9);
+  stroke-width: 2.6px;
+  pointer-events: none;
+}
+
+.gis-pulse-ring {
+  fill: rgba(224, 52, 30, 0.32);
+  stroke: var(--vermilion);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapPulse 1.5s ease-out infinite;
+}
+
+@keyframes mapPulse {
+  0%   { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Time-Lapse Counter Overlay (Slide 22: 1936 → 1990) */
+.timelapse-hero {
+  position: absolute;
+  right: 64px;
+  bottom: 58px;
+  z-index: 28;
+  background: var(--ink);
+  color: var(--ivory);
+  border: 3px solid var(--ochre);
+  padding: 24px 38px;
+  box-shadow: 14px 14px 0 rgba(0, 0, 0, 0.65);
+  text-align: right;
+}
+
+.tl-years-row {
+  font-family: var(--font-num);
+  font-size: 92px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ochre);
+  letter-spacing: 0.03em;
+}
+
+.tl-caption {
+  margin-top: 10px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ivory);
+}
+
+/* ==========================================================================
+   BOTTOM HISTORICAL TIMELINE BAR (918 ➔ 西安事變 ➔ 七七事變 ➔ 國共合作)
+   ========================================================================== */
+.timeline-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  padding: 0 24px;
+  background: #101012;
+  border-top: 1px solid rgba(245, 241, 230, 0.18);
+  z-index: 88;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.slide-index-trigger {
+  appearance: none;
+  background: rgba(245, 241, 230, 0.08);
+  border: 1px solid rgba(245, 241, 230, 0.25);
+  color: var(--ivory);
+  border-radius: 6px;
+  padding: 6px 13px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.slide-index-trigger:hover,
+.slide-index-trigger.active {
+  background: var(--ochre);
+  color: var(--ink);
+  border-color: var(--ochre);
+}
+
+.timeline-track-wrap {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.timeline-rail {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: rgba(245, 241, 230, 0.2);
+}
+
+.timeline-rail-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ochre) 0%, var(--vermilion) 100%);
+  transition: width 380ms var(--ease-curtain);
+}
+
+.timeline-nodes {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.tl-ms-btn {
+  appearance: none;
+  background: #101012;
+  border: 1px solid transparent;
+  color: rgba(245, 241, 230, 0.58);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.tl-ms-btn .ms-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2b2b30;
+  border: 2px solid rgba(245, 241, 230, 0.5);
+  transition: all 200ms ease;
+}
+
+.tl-ms-btn.passed {
+  color: rgba(245, 241, 230, 0.88);
+}
+
+.tl-ms-btn.passed .ms-dot {
+  background: var(--ochre);
+  border-color: var(--ochre);
+}
+
+.tl-ms-btn.current {
+  background: #3a1714;
+  border-color: rgba(224, 52, 30, 0.72);
+  color: #ffffff;
+}
+
+.tl-ms-btn.current .ms-dot {
+  background: var(--vermilion);
+  border-color: #ffffff;
+  transform: scale(1.3);
+}
+
+/* Subtle diamond marker on 77 Incident Milestone so students see it clearly precedes formal cooperation! */
+.tl-ms-btn.pivotal-77 .ms-dot {
+  border-radius: 2px;
+  transform: rotate(45deg);
+  border-color: var(--ochre);
+}
+
+.tl-ms-btn.pivotal-77.current .ms-dot {
+  transform: rotate(45deg) scale(1.25);
+}
+
+.tl-ms-btn:hover {
+  background: #242429;
+  border-color: rgba(245, 241, 230, 0.32);
+  color: #ffffff;
+}
+
+/* Director Controls (Right Side of Timeline Bar) */
+.director-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.step-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 4px;
+}
+
+.step-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 241, 230, 0.55);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.step-dot.filled {
+  background: var(--ochre);
+  border-color: var(--ochre);
+  transform: scale(1.15);
+}
+
+.nav-pill {
+  appearance: none;
+  border: 1px solid rgba(245, 241, 230, 0.3);
+  border-radius: 999px;
+  background: rgba(245, 241, 230, 0.08);
+  color: var(--ivory);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 6px 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.nav-prev {
+  padding: 6px 13px;
+  font-size: 19px;
+}
+
+.nav-pill:hover:not(:disabled) {
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.nav-next {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #ffffff;
+}
+
+.nav-next:hover:not(:disabled) {
+  background: var(--ochre);
+  border-color: var(--ochre);
+  color: var(--ink);
+}
+
+.nav-pill:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+/* ==========================================================================
+   HOVER / CLICK MICRO-JUMP POPOVER (01–30 Instant Go-Back Grid)
+   ========================================================================== */
+.jump-popover {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 62px;
+  z-index: 92;
+  background: rgba(16, 16, 19, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(239, 185, 46, 0.48);
+  border-radius: 10px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 220ms var(--ease-paper);
+}
+
+.jump-popover.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.jump-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(245, 241, 230, 0.14);
+}
+
+.jump-popover-title {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ochre);
+  letter-spacing: 0.08em;
+}
+
+.jump-popover-hint {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: rgba(245, 241, 230, 0.55);
+}
+
+.jump-chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 12px;
+}
+
+.jump-chap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.jump-chap-label {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: rgba(239, 185, 46, 0.9);
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(245, 241, 230, 0.14);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jump-slide-btn {
+  appearance: none;
+  text-align: left;
+  background: rgba(245, 241, 230, 0.05);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: rgba(245, 241, 230, 0.84);
+  padding: 6px 8px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.3;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.jump-slide-btn:hover {
+  background: rgba(239, 185, 46, 0.22);
+  color: #ffffff;
+}
+
+.jump-slide-btn.active {
+  background: var(--vermilion);
+  border-color: #ffffff;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   LIGHTBOX FOR HIGH-RES ARCHIVAL PHOTOS
+   ========================================================================== */
+.photo-lightbox {
+  position: absolute;
+  inset: 0;
+  z-index: 98;
+  background: rgba(8, 8, 10, 0.88);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.photo-lightbox.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-frame {
+  position: relative;
+  max-width: 1340px;
+  max-height: 820px;
+  background: var(--ivory);
+  border: 3px solid var(--ink);
+  padding: 18px 20px 16px;
+  box-shadow: 18px 18px 0 rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  background: var(--vermilion);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  padding: 6px 16px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.lightbox-img {
+  max-width: 1280px;
+  max-height: 700px;
+  object-fit: contain;
+  border: 1.5px solid var(--ink);
+  background: #161618;
+}
+
+.lightbox-caption-bar {
+  margin-top: 12px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
