@@ -187,7 +187,7 @@
     { num: 5, title: "第五章　戰與和",         short: "五・戰與和",       startSlide: 16 },
     { num: 6, title: "第六章　和平解決",       short: "六・和平解決",     startSlide: 19 },
     { num: 7, title: "第七章　從內戰走向抗戰", short: "七・走向抗戰",     startSlide: 24 },
-    { num: 8, title: "第八章　歷史意義",       short: "八・歷史意義",     startSlide: 29 }
+    { num: 8, title: "第八章　歷史意義",       short: "八・歷史意義",     startSlide: 28 }
   ];
 
   const MILESTONES = [
@@ -198,14 +198,14 @@
     { label: "12.12 西安事變",  slide: 13, endSlide: 18 },
     { label: "12.25 和平解決",  slide: 19, endSlide: 23 },
     { label: "1937.7 七七事變", slide: 24, endSlide: 25, pivotal77: true },
-    { label: "1937.9 國共合作", slide: 26, endSlide: 30 }
+    { label: "1937.9 國共合作", slide: 26, endSlide: 29 }
   ];
 
   // =========================================================================
   // MASTER 00 + 30 SLIDES SCRIPT (100% Verbatim Teacher Copy, Zero Clutter!)
   // =========================================================================
   const SLIDES = [
-    // SLIDE 00: Opening Curtain
+    // SLIDE 00: Opening Curtain (Centered Composition + Painted Backdrop + Crisp Standees)
     {
       num: 0,
       code: "序幕",
@@ -215,21 +215,29 @@
       steps: 1,
       render(elVis, elNar) {
         elVis.innerHTML = `
-          <div class="prologue-wrap">
-            <div class="prologue-bg-split"></div>
-            <img class="prologue-duo-img" src="assets/duo_opening.webp" alt="張學良與蔣介石歷史立牌" />
-            <div class="prologue-right">
-              <div class="prologue-year-band">1931 — 1937</div>
-              <img class="prologue-logo" src="assets/logo_xian.webp" alt="西安事變" />
-              <div class="prologue-sub-banner">與國共再度合作</div>
-              <button type="button" class="prologue-start-btn" id="btn-prologue-start">
-                <span class="prologue-play-circle" aria-hidden="true">▶</span>
-                <span>開始放映</span>
-              </button>
+          <div class="full-backdrop-wrap">
+            <img class="full-backdrop-img" src="assets/bg_05_huaqing_d.webp" style="filter:brightness(0.42) contrast(1.08);" alt="華清池歷史背景" />
+            <div class="full-backdrop-vignette"></div>
+            <div style="position:absolute; inset:0; background:linear-gradient(108deg, rgba(22,68,124,0.62) 0%, rgba(22,68,124,0.45) 48%, rgba(190,32,24,0.62) 48.2%, rgba(160,22,16,0.72) 100%); pointer-events:none;"></div>
+            <div class="diorama-standee" data-anim="rush-left" style="left: 16%; bottom: 2%; height: 76%; z-index: 12;">
+              <img src="assets/zxl_firm.webp" alt="張學良" />
+            </div>
+            <div class="diorama-standee" data-anim="rush-right" style="left: 33%; bottom: 2%; height: 76%; z-index: 13;">
+              <img src="assets/cks_smug.webp" alt="蔣介石" />
             </div>
           </div>
         `;
-        elNar.innerHTML = "";
+        elNar.innerHTML = `
+          <div style="position:absolute; left:52%; top:210px; z-index:25; display:flex; flex-direction:column; align-items:flex-start; gap:20px;">
+            <div class="prologue-year-band">1931 — 1937</div>
+            <img class="prologue-logo" src="assets/logo_xian.webp" alt="西安事變" style="width:560px;" />
+            <div class="prologue-sub-banner">與國共再度合作</div>
+            <button type="button" class="prologue-start-btn interactive" id="btn-prologue-start">
+              <span class="prologue-play-circle" aria-hidden="true">▶</span>
+              <span>開始放映</span>
+            </button>
+          </div>
+        `;
       }
     },
 
@@ -255,7 +263,7 @@
       },
       render(elVis, elNar) {
         elVis.innerHTML = renderGISMapSVG({
-          viewBox: "560 70 530 430",
+          viewBox: "540 70 550 430",
           occ: ["heilongjiang", "jilin", "liaoning", "jehol"],
           focus: ["hebei", "chahaer"],
           labels: ["heilongjiang", "jilin", "jehol", "chahaer", "suiyuan", "hebei", "shanxi", "shandong"],
@@ -263,35 +271,28 @@
           showSMR: true,
           showJidong: true,
           arrows: [
-            { pts: [[123.43, 41.8], [119.75, 40.0]], curveY: -12, color: "#d92b1e", width: 4.5 },
-            { pts: [[119.75, 40.0], [117.2, 39.1]], curveY: 8, color: "#d92b1e", width: 4.0 }
+            { pts: [[123.43, 41.8], [119.75, 40.0]], curveY: -14, color: "#d92b1e", width: 4.5 },
+            { pts: [[119.75, 40.0], [117.2, 39.1]], curveY: 10, color: "#d92b1e", width: 4.0 }
           ],
           pins: [
-            { lon: 123.43, lat: 41.8, label: "瀋陽（九一八）", pulse: true, dx: 36, dy: -16 },
-            { lon: 119.75, lat: 40.0, label: "山海關", color: "#141311", dy: 30 },
-            { lon: 116.4, lat: 39.9, label: "北平", color: "#1d4d8c", dy: -14 }
+            { lon: 123.43, lat: 41.8, label: "瀋陽（九一八）", pulse: true, dx: 42, dy: -18 },
+            { lon: 119.75, lat: 40.0, label: "山海關", color: "#141311", dx: 48, dy: 28 },
+            { lon: 116.4, lat: 39.9, label: "北平", color: "#1d4d8c", dx: -32, dy: -16 }
           ]
         });
         elNar.innerHTML = `
+          <div style="position:absolute; left:0; right:0; bottom:0; height:170px; background:linear-gradient(to top, rgba(12,12,14,0.88) 0%, rgba(12,12,14,0) 100%); pointer-events:none; z-index:18;"></div>
           <div class="juice-slide-header pos-bl">
             <span class="jsh-num">01</span>
-            <h2 class="jsh-title">日本侵華</h2>
+            <h2 class="jsh-title" style="color:#f5f1e6; text-shadow:0 4px 20px rgba(0,0,0,0.95);">日本侵華</h2>
           </div>
-          ${buildPhotoFlat({
-            src: "assets/hist_918_mukden.webp",
-            caption: "1931年9月18日・九一八事變柳條湖路軌現場",
-            kind: "photo",
-            posStyle: "left: 52px; top: 88px; width: 480px; height: 340px;",
-            rot: -1.4,
-            step: 0
-          })}
           ${buildCard({
-            posStyle: "left: 52px; top: 454px; width: 650px;",
+            posStyle: "left: 52px; top: 140px; width: 640px;",
             cut: "cut-a",
             backing: "backing-vermilion",
-            meta: "1931年9月18日｜中國東北",
+            meta: "1931年9月18日後｜中國東北",
             paragraphs: [
-              "<span class='hl-red'>九一八事變</span>爆發，日本侵佔東北，並逐步向<span class='hl-ochre'>山海關以內</span>推進。"
+              "<span class='hl-red'>九一八事變</span>後，日本侵佔東北，並逐步向<span class='hl-ochre'>山海關以內</span>推進。"
             ],
             step: 1
           })}
@@ -304,10 +305,10 @@
       code: "02",
       chapter: "第一章　國難當前",
       title: "攘外必先安內",
-      mood: "mood-vermilion",
+      mood: "mood-kmt",
       wings: [
-        { style: "right: 7%; top: 8%; width: 42%; height: 78%; background: #f2efe3; clip-path: polygon(2% 1%, 99% 0%, 100% 98%, 0% 95%);" },
-        { style: "left: 36%; bottom: 6%; width: 14%; height: 48%; background: #ebb931; clip-path: polygon(12% 0%, 100% 6%, 86% 100%, 0% 94%);" }
+        { style: "right: 6%; top: 8%; width: 42%; height: 78%; background: #f2efe3; clip-path: polygon(2% 1%, 99% 0%, 100% 98%, 0% 95%);" },
+        { style: "left: 34%; bottom: 6%; width: 14%; height: 48%; background: #ebb931; clip-path: polygon(12% 0%, 100% 6%, 86% 100%, 0% 94%);" }
       ],
       steps: 2,
       jp: {
@@ -321,7 +322,11 @@
         body: "面對國民政府第五次大規模圍剿，中央紅軍於1934年10月被迫突圍長征，轉向西北。"
       },
       render(elVis, elNar) {
-        elVis.innerHTML = "";
+        elVis.innerHTML = `
+          <div class="diorama-standee" data-anim="rush-left" style="left: 5%; bottom: 0; height: 58%; z-index: 14;">
+            <img src="assets/cks_forehead.webp" alt="蔣介石" />
+          </div>
+        `;
         elNar.innerHTML = `
           <div class="juice-slide-header pos-tl">
             <span class="jsh-num">02</span>
@@ -332,13 +337,13 @@
             caption: "蔣介石親筆「安內攘外」手稿",
             kind: "doc",
             contain: true,
-            posStyle: "right: 88px; top: 108px; width: 590px; height: 640px;",
+            posStyle: "right: 84px; top: 108px; width: 570px; height: 630px;",
             rot: 1.2,
-            medallion: { big: "國策", sub: "1931–36" },
+            medallion: { big: "國策", sub: "1931–36", cls: "ochre" },
             step: 0
           })}
           ${buildCard({
-            posStyle: "left: 52px; top: 248px; width: 760px;",
+            posStyle: "left: 310px; top: 200px; width: 570px;",
             cut: "cut-b",
             backing: "backing-ochre",
             paragraphs: [
@@ -361,41 +366,33 @@
         { style: "right: 34%; bottom: 10%; width: 12%; height: 34%; background: #ebb931; clip-path: polygon(0% 8%, 96% 0%, 100% 94%, 6% 100%);" }
       ],
       steps: 2,
-      ccp: {
-        year: "1935.08.01",
-        title: "由反蔣抗日轉向聯蔣抗日的前奏",
-        body: "長征途中，中共駐共產國際代表團以中華蘇維埃中央政府與中共中央名義發表《八一宣言》，號召全國各黨派各界停止內戰、共同抗日。"
-      },
       render(elVis, elNar) {
-        elVis.innerHTML = "";
+        elVis.innerHTML = `
+          <div class="diorama-standee" data-anim="rush-left" style="left: 4%; bottom: 0; height: 50%; z-index: 12;">
+            <img src="assets/mao_explain.webp" alt="毛澤東" />
+          </div>
+        `;
         elNar.innerHTML = `
           <div class="juice-slide-header pos-tl">
             <span class="jsh-num">03</span>
             <h2 class="jsh-title">八一宣言</h2>
           </div>
 
-          <!-- Vintage Archival Document Broadsheet Typography Card on Right -->
-          <div class="collage-card cut-c" data-step="0" style="right: 76px; top: 112px; width: 560px;">
-            <div class="card-stack">
-              <div class="card-shadow"></div>
-              <div class="card-backing backing-ink"></div>
-              <div class="card-face" style="background:#faf5e8; padding:34px 38px;">
-                <div style="border:2px solid #141311; padding:26px 24px; display:flex; justify-content:space-between; align-items:center; gap:20px;">
-                  <div style="writing-mode:vertical-rl; font-size:21px; font-weight:700; letter-spacing:0.18em; line-height:1.9; color:#433d36; height:430px;">
-                    無論各黨派間在過去和現在有任何政見和利害的不同，大家都應當停止內戰，以便集中一切國力去為抗日救國的神聖事業而奮鬥。
-                  </div>
-                  <div style="writing-mode:vertical-rl; font-size:48px; font-weight:900; letter-spacing:0.14em; color:#dd331e; border-left:3px solid #141311; padding-left:20px; height:430px;">
-                    為抗日救國告全體同胞書
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          ${buildPhotoFlat({
+            src: "assets/hist_81_manifesto.webp",
+            caption: "1935年・中共《抗日救國宣言》（《八一宣言》）原件",
+            kind: "doc",
+            contain: true,
+            posStyle: "right: 78px; top: 102px; width: 490px; height: 650px;",
+            rot: 1.3,
+            medallion: { big: "8.1", sub: "1935 宣言", cls: "ochre" },
+            step: 0
+          })}
 
           ${buildCard({
-            posStyle: "left: 52px; top: 215px; width: 780px;",
+            posStyle: "left: 260px; top: 190px; width: 700px;",
             cut: "cut-a",
-            backing: "backing-ochre",
+            backing: "backing-vermilion",
             meta: "1935年8月1日",
             paragraphs: [
               "中共發表《為抗日救國告全體同胞書》，又稱<span class='hl-red'>《八一宣言》</span>。",
@@ -470,8 +467,11 @@
             <div class="diorama-standee breathing" style="right: 26%; bottom: 4%; height: 68%; z-index: 12;">
               <img src="assets/zxl_think.webp" alt="張學良沉思" />
             </div>
-            <div class="diorama-standee breathing" style="right: 6%; bottom: 4%; height: 66%; z-index: 13;">
-              <img src="assets/yhc_serious.webp" alt="楊虎城" />
+            <div class="diorama-standee" data-anim="rush-left" style="right: 24%; bottom: 2%; height: 69%; z-index: 12;">
+              <img src="assets/zxl_think.webp" alt="張學良" />
+            </div>
+            <div class="diorama-standee" data-anim="rush-right" style="right: 5%; bottom: 2%; height: 67%; z-index: 13;">
+              <img src="assets/yhc_stand.webp" alt="楊虎城" />
             </div>
           </div>
         `;
@@ -480,16 +480,8 @@
             <span class="jsh-num">05</span>
             <h2 class="jsh-title">東北軍的困境</h2>
           </div>
-          ${buildPhotoFlat({
-            src: "assets/hist_zxl_yhc.webp",
-            caption: "張學良與楊虎城合影",
-            kind: "photo",
-            posStyle: "left: 52px; top: 86px; width: 250px; height: 325px;",
-            rot: -1.6,
-            step: 0
-          })}
           ${buildCard({
-            posStyle: "left: 332px; top: 126px; width: 620px;",
+            posStyle: "left: 52px; top: 96px; width: 760px;",
             cut: "cut-a",
             backing: "backing-slate",
             paragraphs: [
@@ -497,6 +489,14 @@
               "然而，蔣介石卻命令東北軍及<span class='hl-line'>楊虎城的第十七路軍</span>圍剿紅軍。"
             ],
             step: 1
+          })}
+          ${buildPhotoFlat({
+            src: "assets/hist_zxl_yhc.webp",
+            caption: "張學良與楊虎城合影",
+            kind: "photo",
+            posStyle: "left: 52px; top: 432px; width: 260px; height: 270px;",
+            rot: -1.6,
+            step: 0
           })}
         `;
       }
@@ -516,17 +516,17 @@
       },
       render(elVis, elNar) {
         elVis.innerHTML = renderGISMapSVG({
-          viewBox: "470 190 480 380",
+          viewBox: "360 190 540 380",
           occ: ["heilongjiang", "jilin", "liaoning", "jehol"],
           ccp: ["shaanxi"],
           focus: ["gansu"],
           showGW: true,
           arrows: [
-            { pts: [[108.94, 34.26], [109.49, 36.59]], curveX: -16, curveY: 0, color: "#1d4d8c", width: 4 }
+            { pts: [[108.94, 34.26], [109.49, 36.59]], curveX: -18, curveY: 0, color: "#1d4d8c", width: 4 }
           ],
           pins: [
-            { lon: 109.49, lat: 36.59, label: "陝北（紅軍）", pulse: true, dy: -16 },
-            { lon: 108.94, lat: 34.26, label: "西安（東北軍・十七路軍）", color: "#1d4d8c", dy: 30 }
+            { lon: 109.49, lat: 36.59, label: "陝北（紅軍）", pulse: true, dx: 24, dy: -18 },
+            { lon: 108.94, lat: 34.26, label: "西安（東北軍・十七路軍）", color: "#1d4d8c", dx: 48, dy: 34 }
           ]
         });
         elNar.innerHTML = `
@@ -538,12 +538,12 @@
             src: "assets/hist_zxl_portrait.webp",
             caption: "張學良戎裝留影",
             kind: "photo",
-            posStyle: "right: 68px; top: 96px; width: 320px; height: 430px;",
+            posStyle: "right: 54px; top: 96px; width: 295px; height: 400px;",
             rot: 1.5,
             step: 0
           })}
           ${buildCard({
-            posStyle: "left: 52px; top: 118px; width: 700px;",
+            posStyle: "left: 52px; top: 104px; width: 690px;",
             cut: "cut-c",
             backing: "backing-ochre",
             meta: "1935至1936年｜陝北",
@@ -574,11 +574,11 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img" src="assets/bg_09_cave.webp" alt="延安夜談場景" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee breathing" style="right: 30%; bottom: 4%; height: 67%; z-index: 12;">
+            <div class="diorama-standee" data-anim="rush-left" style="right: 32%; bottom: 4%; height: 67%; z-index: 12;">
               <img src="assets/zxl_listen.webp" alt="張學良" />
             </div>
-            <div class="diorama-standee breathing" style="right: 8%; bottom: 4%; height: 68%; z-index: 13;">
-              <img src="assets/zel_smile.webp" alt="周恩來" />
+            <div class="diorama-standee" data-anim="rush-right" style="right: 8%; bottom: 4%; height: 68%; z-index: 13;">
+              <img src="assets/zel_forward.webp" alt="周恩來" />
             </div>
           </div>
         `;
@@ -588,12 +588,13 @@
             <h2 class="jsh-title">秘密會談</h2>
           </div>
           ${buildCard({
-            posStyle: "left: 52px; top: 168px; width: 680px;",
+            posStyle: "left: 52px; top: 138px; width: 700px;",
             cut: "cut-b",
             backing: "backing-vermilion",
             meta: "1936年4月9日｜延安",
             paragraphs: [
-              "<span class='hl-red'>張學良</span>與<span class='hl-red'>周恩來</span>秘密會談，商討<span class='hl-ochre'>停止內戰、合作抗日</span>。"
+              "<span class='hl-red'>張學良</span>與<span class='hl-red'>周恩來</span>秘密會談，商討<span class='hl-ochre'>停止內戰、合作抗日</span>。",
+              "雙方達成互派代表、停止衝突的共識。"
             ],
             step: 1
           })}
@@ -622,10 +623,10 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img" src="assets/bg_01_luoyang.webp" alt="洛陽賀壽宴會廳" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee breathing" style="right: 29%; bottom: 4%; height: 67%; z-index: 12;">
+            <div class="diorama-standee" data-anim="rush-left" style="right: 29%; bottom: 4%; height: 67%; z-index: 12;">
               <img src="${isAngry ? "assets/zxl_bow.webp" : "assets/zxl_gift.webp"}" alt="張學良" />
             </div>
-            <div class="diorama-standee breathing" style="right: 7%; bottom: 4%; height: 68%; z-index: 13;">
+            <div class="diorama-standee" data-anim="${isAngry ? "stamp" : "rush-right"}" style="right: 7%; bottom: 4%; height: 68%; z-index: 13;">
               <img src="${isAngry ? "assets/cks_angry_full2.webp" : "assets/cks_smug.webp"}" alt="蔣介石" />
             </div>
           </div>
@@ -636,19 +637,19 @@
             <h2 class="jsh-title">洛陽賀壽</h2>
           </div>
           ${buildCard({
-            posStyle: "left: 52px; top: 108px; width: 680px;",
+            posStyle: "left: 52px; top: 96px; width: 700px;",
             cut: "cut-a",
             backing: "backing-ochre",
             meta: "1936年10月｜洛陽",
             paragraphs: [
               "蔣介石五十歲壽辰，各方軍政要員前往賀壽。",
-              "張學良藉機勸諫蔣介石改變剿共政策。"
+              "張學良藉機勸諫蔣介石改變剿共政策，<span class='hl-red'>遭蔣嚴詞拒絕</span>。"
             ],
             step: 0
           })}
-          <div class="giant-stamp-card" data-step="1" style="left: 52px; top: 446px;">
+          <div class="giant-stamp-card" data-step="1" data-anim="stamp" style="left: 52px; top: 446px;">
             <div class="giant-word-box ochre">苦諫</div>
-            <div class="giant-sub-strip">以理相勸，未能成功。</div>
+            <div class="giant-sub-strip">以理相勸，遭蔣拒絕。</div>
           </div>
         `;
       }
@@ -671,14 +672,14 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img" src="assets/bg_02_xian_off.webp" alt="西安督師場景" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee breathing" style="left: 8%; bottom: 4%; height: 65%; z-index: 11;">
+            <div class="diorama-standee" data-anim="rush-left" style="left: 7%; bottom: 4%; height: 65%; z-index: 11;">
               <img src="assets/yhc_stand.webp" alt="楊虎城" />
             </div>
-            <div class="diorama-standee breathing" style="left: 23%; bottom: 4%; height: 67%; z-index: 12;">
+            <div class="diorama-standee" data-anim="rush-left" style="left: 22%; bottom: 4%; height: 67%; z-index: 12;">
               <img src="assets/zxl_awkward.webp" alt="張學良" />
             </div>
-            <div class="diorama-standee breathing" style="left: 42%; bottom: 4%; height: 68%; z-index: 13;">
-              <img src="assets/cks_angry_full.webp" alt="蔣介石督師" />
+            <div class="diorama-standee" data-anim="rush-right" style="left: 41%; bottom: 4%; height: 68%; z-index: 13;">
+              <img src="assets/cks_point_mouth.webp" alt="蔣介石督師" />
             </div>
           </div>
         `;
@@ -722,10 +723,10 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img" src="assets/bg_05_huaqing_d.webp" alt="華清池五間廳日景" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee breathing" style="right: 28%; bottom: 4%; height: 68%; z-index: 13;">
+            <div class="diorama-standee" data-anim="rush-left" style="right: 28%; bottom: 4%; height: 68%; z-index: 13;">
               <img src="${isTears ? "assets/zxl_tears.webp" : "assets/zxl_plead.webp"}" alt="張學良哭諫" />
             </div>
-            <div class="diorama-standee breathing" style="right: 7%; bottom: 4%; height: 68%; z-index: 12;">
+            <div class="diorama-standee" data-anim="rush-right" style="right: 7%; bottom: 4%; height: 68%; z-index: 12;">
               <img src="${isTears ? "assets/cks_angry_full.webp" : "assets/cks_forehead.webp"}" alt="蔣介石" />
             </div>
           </div>
@@ -736,16 +737,17 @@
             <h2 class="jsh-title">再三勸諫</h2>
           </div>
           ${buildCard({
-            posStyle: "left: 52px; top: 108px; width: 690px;",
+            posStyle: "left: 52px; top: 96px; width: 710px;",
             cut: "cut-d",
             backing: "backing-slate",
-            meta: "1936年12月上旬｜華清池",
+            meta: "1936年12月上旬｜臨潼華清池（蔣介石行轅）",
             paragraphs: [
-              "張學良懇求蔣介石停止內戰、共同抗日，情緒激動，仍遭拒絕。"
+              "蔣介石下榻西安臨潼<span class='hl-ochre'>華清池</span>指揮剿共。",
+              "張學良懇求停止內戰、共同抗日，情緒激動，仍遭拒絕。"
             ],
             step: 0
           })}
-          <div class="giant-stamp-card" data-step="1" style="left: 52px; top: 418px;">
+          <div class="giant-stamp-card" data-step="1" data-anim="stamp" style="left: 52px; top: 440px;">
             <div class="giant-word-box">哭諫</div>
             <div class="giant-sub-strip">以情相求，仍遭拒絕。</div>
           </div>
@@ -765,10 +767,10 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img" src="assets/bg_04_street.webp" alt="西安街道學生請願" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee" style="left: 5%; bottom: 7%; height: 56%; z-index: 11;">
+            <div class="diorama-standee" data-anim="rush-left" style="left: 3%; bottom: 0; height: 70%; z-index: 11;">
               <img src="assets/crowd_students.webp" alt="西安請願學生" />
             </div>
-            <div class="diorama-standee breathing" style="right: 8%; bottom: 4%; height: 67%; z-index: 13;">
+            <div class="diorama-standee" data-anim="rush-right" style="right: 7%; bottom: 2%; height: 69%; z-index: 13;">
               <img src="assets/zxl_salute.webp" alt="張學良勸阻學生" />
             </div>
           </div>
@@ -779,7 +781,7 @@
             <h2 class="jsh-title">學生請願</h2>
           </div>
           ${buildCard({
-            posStyle: "left: 440px; top: 96px; width: 730px;",
+            posStyle: "left: 460px; top: 92px; width: 740px;",
             cut: "cut-b",
             backing: "backing-ochre",
             meta: "1936年12月9日｜西安",
@@ -810,11 +812,11 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img" src="assets/bg_03_study.webp" alt="張楊密議書房" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee breathing" style="right: 27%; bottom: 12%; height: 63%; z-index: 12;">
+            <div class="diorama-standee" data-anim="rush-left" style="right: 26%; bottom: 12%; height: 63%; z-index: 12;">
               <img src="assets/zxl_firm.webp" alt="張學良堅定決策" />
             </div>
-            <div class="diorama-standee breathing" style="right: 7%; bottom: 12%; height: 62%; z-index: 13;">
-              <img src="assets/yhc_whisper.webp" alt="楊虎城密議" />
+            <div class="diorama-standee" data-anim="rush-right" style="right: 7%; bottom: 12%; height: 62%; z-index: 13;">
+              <img src="assets/yhc_serious.webp" alt="楊虎城密議" />
             </div>
           </div>
         `;
@@ -824,7 +826,7 @@
             <h2 class="jsh-title">最後的抉擇</h2>
           </div>
           ${buildCard({
-            posStyle: "left: 52px; top: 182px; width: 690px;",
+            posStyle: "left: 52px; top: 182px; width: 730px;",
             cut: "cut-a",
             backing: "backing-vermilion",
             meta: "1936年12月11日｜西安",
@@ -864,13 +866,13 @@
         elVis.innerHTML = onLishan
           ? `
             <div class="full-backdrop-wrap">
-              <img class="full-backdrop-img" src="assets/bg_07_lishan.webp" alt="驪山尋獲蔣介石" />
+              <img class="full-backdrop-img" src="assets/bg_07_lishan.webp" alt="驪山冬夜" />
               <div class="full-backdrop-vignette"></div>
-              <div class="diorama-standee" style="right: 34%; bottom: 11%; height: 52%; z-index: 10;">
+              <div class="diorama-standee" data-anim="rush-left" style="right: 34%; bottom: 11%; height: 52%; z-index: 10;">
                 <img src="assets/crowd_ne_run.webp" alt="東北軍搜山" />
               </div>
-              <div class="diorama-standee breathing" style="right: 12%; bottom: 11%; height: 61%; z-index: 12;">
-                <img src="assets/cks_fur.webp" alt="驪山尋獲蔣介石" />
+              <div class="diorama-standee" data-anim="rush-right" style="right: 12%; bottom: 11%; height: 64%; z-index: 12;">
+                <img src="assets/cks_barefoot.webp" alt="蔣介石赤腳逃往驪山" />
               </div>
               <div class="diorama-standee" style="right: 6%; bottom: 1%; height: 34%; z-index: 16;">
                 <img src="assets/prop_rocks.webp" alt="驪山岩石前景" />
@@ -881,11 +883,11 @@
             <div class="full-backdrop-wrap">
               <img class="full-backdrop-img" src="assets/bg_06_huaqing_n.webp" alt="華清池五間廳夜景兵諫" />
               <div class="full-backdrop-vignette"></div>
-              <div class="diorama-standee" style="right: 30%; bottom: 7%; height: 55%; z-index: 11;">
+              <div class="diorama-standee" data-anim="rush-left" style="right: 30%; bottom: 7%; height: 55%; z-index: 11;">
                 <img src="assets/crowd_ne_run.webp" alt="東北軍突入華清池" />
               </div>
-              <div class="diorama-standee breathing" style="right: 8%; bottom: 6%; height: 62%; z-index: 13;">
-                <img src="assets/cks_panic.webp" alt="蔣介石驚醒" />
+              <div class="diorama-standee" data-anim="rush-right" style="right: 8%; bottom: 6%; height: 64%; z-index: 13;">
+                <img src="assets/cks_climb.webp" alt="蔣介石跳窗攀牆逃走" />
               </div>
             </div>
           `;
@@ -896,16 +898,16 @@
             <h2 class="jsh-title">兵諫</h2>
           </div>
           ${buildCard({
-            posStyle: "left: 52px; top: 96px; width: 690px;",
+            posStyle: "left: 52px; top: 96px; width: 700px;",
             cut: "cut-b",
             backing: "backing-vermilion",
-            meta: "1936年12月12日｜華清池",
+            meta: "1936年12月12日｜華清池 → 驪山",
             paragraphs: [
-              "<span class='hl-red'>張學良、楊虎城</span>扣留蔣介石，以武力迫使他改變國策。"
+              "<span class='hl-red'>張學良、楊虎城</span>發動兵諫，蔣介石驚醒<span class='hl-ochre'>跳窗攀牆、赤腳逃往驪山</span>，終被尋獲扣留。"
             ],
             step: 0
           })}
-          <div class="giant-stamp-card" data-step="1" style="left: 52px; top: 382px;">
+          <div class="giant-stamp-card" data-step="1" data-anim="stamp" style="left: 52px; top: 382px;">
             <div class="giant-word-box">西安事變</div>
           </div>
         `;
@@ -953,7 +955,7 @@
             step: 0
           })}
 
-          ${step >= 1 ? `<div class="core-demand-stamp" data-step="1">停止內戰，一致抗日。</div>` : ""}
+          ${step >= 1 ? `<div class="core-demand-stamp" data-step="1" data-anim="stamp">停止內戰，一致抗日。</div>` : ""}
         `;
       }
     },
@@ -971,18 +973,18 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img" src="assets/bg_02_xian_off.webp" alt="西安扣留期間" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee breathing" style="right: 31%; bottom: 4%; height: 64%; z-index: 12;">
+            <div class="diorama-standee" data-anim="rush-left" style="right: 31%; bottom: 4%; height: 64%; z-index: 12;">
               <img src="assets/adjutant_food.webp" alt="副官" />
             </div>
             ${found ? `
-              <div class="diorama-standee" style="right: 22%; bottom: 26%; height: 15%; z-index: 15;">
+              <div class="diorama-standee" data-anim="stamp" style="right: 22%; bottom: 26%; height: 15%; z-index: 15;">
                 <img src="assets/prop_red_silk.webp" alt="紅絲綢包裹" />
               </div>
-              <div class="diorama-standee" style="right: 17%; bottom: 28%; height: 11%; z-index: 16;">
+              <div class="diorama-standee" data-anim="stamp" style="right: 17%; bottom: 28%; height: 11%; z-index: 16;">
                 <img src="assets/prop_dentures.webp" alt="假牙" />
               </div>
             ` : ""}
-            <div class="diorama-standee breathing" style="right: 6%; bottom: 4%; height: 65%; z-index: 14;">
+            <div class="diorama-standee" data-anim="rush-right" style="right: 6%; bottom: 4%; height: 65%; z-index: 14;">
               <img src="${found ? "assets/cks_found_teeth.webp" : "assets/cks_point_mouth.webp"}" alt="蔣介石與假牙逸聞" />
             </div>
           </div>
@@ -999,10 +1001,14 @@
             posStyle: "left: 52px; top: 166px; width: 690px;",
             cut: "cut-c",
             backing: "backing-salmon",
-            paragraphs: [
-              "蔣介石被扣留期間，相傳因遺失假牙而無法正常進食。",
-              found ? "張學良派人<span class='hl-ochre'>尋回假牙</span>，並交還蔣介石。" : "<span style='opacity:0.42;'>（按「下一步」查看後續演繹）</span>"
-            ],
+            paragraphs: found
+              ? [
+                  "原來當晚逃走時<span class='hl-red'>遺失了假牙</span>，無法進食。",
+                  "張學良派人<span class='hl-ochre'>尋回假牙</span>，並交還蔣介石。"
+                ]
+              : [
+                  "蔣介石被扣留期間，突然<span class='hl-red'>拒絕進食</span>，眾人不明所以……"
+                ],
             step: 0
           })}
         `;
@@ -1029,13 +1035,13 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img" src="assets/bg_08_nanjing.webp" alt="南京國民政府辦公室" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee breathing" style="left: 9%; bottom: 4%; height: 64%; z-index: 12;">
+            <div class="diorama-standee" data-anim="rush-left" style="left: 8%; bottom: 4%; height: 64%; z-index: 12;">
               <img src="assets/hyq_cmd.webp" alt="何應欽" />
             </div>
-            <div class="diorama-standee breathing" style="right: 21%; bottom: 4%; height: 63%; z-index: 12;">
+            <div class="diorama-standee" data-anim="rush-right" style="right: 26%; bottom: 4%; height: 63%; z-index: 12;">
               <img src="assets/szw_mediate.webp" alt="宋子文" />
             </div>
-            <div class="diorama-standee breathing" style="right: 6%; bottom: 4%; height: 65%; z-index: 13;">
+            <div class="diorama-standee" data-anim="rush-right" style="right: 5%; bottom: 4%; height: 65%; z-index: 14;">
               <img src="assets/sml_phone.webp" alt="宋美齡" />
             </div>
           </div>
@@ -1046,7 +1052,7 @@
             <h2 class="jsh-title">南京政府的分歧</h2>
           </div>
           ${buildCard({
-            posStyle: "left: 52px; top: 86px; width: 640px;",
+            posStyle: "left: 52px; top: 86px; width: 620px;",
             cut: "cut-a",
             backing: "backing-vermilion",
             meta: "1936年12月｜南京　【武力討伐】",
@@ -1056,7 +1062,7 @@
             step: 0
           })}
           ${buildCard({
-            posStyle: "right: 52px; top: 86px; width: 700px;",
+            posStyle: "right: 52px; top: 86px; width: 670px;",
             cut: "cut-b",
             backing: "backing-slate",
             meta: "1936年12月｜南京　【和平營救】",
@@ -1086,11 +1092,11 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img" src="assets/bg_09_cave.webp" alt="陝北保安窯洞" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee breathing" style="left: 9%; bottom: 4%; height: 65%; z-index: 12;">
+            <div class="diorama-standee" data-anim="rush-left" style="left: 7%; bottom: 4%; height: 67%; z-index: 12;">
               <img src="assets/mao_explain.webp" alt="毛澤東" />
             </div>
-            <div class="diorama-standee breathing" style="left: 29%; bottom: 4%; height: 66%; z-index: 13;">
-              <img src="assets/zel_backhand.webp" alt="周恩來" />
+            <div class="diorama-standee" data-anim="rush-right" style="left: 26%; bottom: 4%; height: 67%; z-index: 13;">
+              <img src="assets/zel_coat.webp" alt="周恩來" />
             </div>
           </div>
         `;
@@ -1100,7 +1106,7 @@
             <h2 class="jsh-title">中共的抉擇</h2>
           </div>
           ${buildCard({
-            posStyle: "right: 56px; top: 156px; width: 740px;",
+            posStyle: "right: 56px; top: 146px; width: 740px;",
             cut: "cut-d",
             backing: "backing-ochre",
             meta: "1936年12月｜陝北保安",
@@ -1120,42 +1126,37 @@
       chapter: "第五章　戰與和",
       title: "各方代表抵達西安",
       mood: "mood-slate",
-      wings: [
-        { style: "left: 4%; top: 12%; width: 92%; height: 74%; background: rgba(242,239,227,0.22); clip-path: polygon(0.5% 2%, 99.5% 0%, 99% 98%, 0% 96%);" }
-      ],
       steps: 3,
-      render(elVis, elNar) {
-        elVis.innerHTML = "";
+      render(elVis, elNar, step) {
+        elVis.innerHTML = renderGISMapSVG({
+          viewBox: "490 250 380 280",
+          ccp: ["shaanxi"],
+          focus: ["henan", "jiangsu"],
+          labels: ["shaanxi", "shanxi", "henan", "hubei", "gansu"],
+          pins: [
+            { lon: 108.94, lat: 34.26, label: "西安談判會場", pulse: true, dy: -16 }
+          ]
+        });
+
         const reps = [
-          { date: "1936年12月17日", img: "assets/zel_coat.webp", name: "周恩來", desc: "<span class='hl-red'>周恩來</span>抵達西安，代表中共參與談判。", backing: "backing-vermilion", left: 52, step: 0 },
-          { date: "1936年12月20日", img: "assets/szw_cane.webp", name: "宋子文", desc: "<span class='hl-line'>宋子文</span>抵達西安，展開和平營救工作。", backing: "backing-ochre", left: 566, step: 1 },
-          { date: "1936年12月22日", img: "assets/sml_stride.webp", name: "宋美齡", desc: "<span class='hl-ochre'>宋美齡</span>抵達西安，參與斡旋及談判。", backing: "backing-salmon", left: 1080, step: 2, realPhoto: "assets/hist_sml_xian.webp" }
+          { date: "1936年12月17日", img: "assets/zel_coat.webp", name: "周恩來", desc: "<span class='hl-red'>周恩來</span>抵達西安，代表中共參與談判。", left: 70, step: 0 },
+          { date: "1936年12月20日", img: "assets/szw_cane.webp", name: "宋子文", desc: "<span class='hl-line'>宋子文</span>抵達西安，展開和平營救工作。", left: 575, step: 1 },
+          { date: "1936年12月22日", img: "assets/sml_stride.webp", name: "宋美齡", desc: "<span class='hl-ochre'>宋美齡</span>抵達西安，參與斡旋及談判。", left: 1080, step: 2 }
         ];
 
         elNar.innerHTML = `
           <div class="juice-slide-header pos-tl">
             <span class="jsh-num">18</span>
-            <h2 class="jsh-title">各方代表抵達西安</h2>
+            <h2 class="jsh-title" style="color:#141311;">各方代表抵達西安</h2>
           </div>
           ${reps.map((r, i) => `
-            <article class="collage-card cut-${["a","b","c"][i]}" data-step="${r.step}" style="left:${r.left}px; top:168px; width:468px;">
-              <div class="card-stack">
-                <div class="card-shadow"></div>
-                <div class="card-backing ${r.backing}"></div>
-                <div class="card-face" style="padding:20px 24px 24px;">
-                  <div class="card-meta-line">${r.date}</div>
-                  <div style="height:310px; background:#1c232d; border:1.5px solid #141311; margin-bottom:16px; position:relative; overflow:hidden; display:flex; justify-content:center; align-items:flex-end;">
-                    <img src="${r.img}" alt="${r.name}" style="height:94%; width:auto; object-fit:contain;" />
-                    ${r.realPhoto ? `
-                      <div data-zoom-src="${r.realPhoto}" data-zoom-cap="1936年12月22日・宋美齡抵西安" data-zoom-kind="photo" style="position:absolute; right:8px; top:8px; width:132px; height:94px; border:2px solid #efb92e; overflow:hidden; cursor:zoom-in; box-shadow:3px 3px 0 #000;">
-                        <img src="${r.realPhoto}" alt="宋美齡抵西安歷史原照" style="width:100%; height:100%; object-fit:cover;" />
-                      </div>
-                    ` : ""}
-                  </div>
-                  <p class="card-body-p" style="font-size:26px;">${r.desc}</p>
-                </div>
+            <div data-step="${r.step}" data-anim="rush-left" style="position:absolute; left:${r.left}px; bottom:24px; width:450px; z-index:${24+i}; display:flex; flex-direction:column; align-items:center;">
+              <div style="background:var(--ivory); border:2px solid var(--ink); padding:14px 18px; box-shadow:8px 8px 0 var(--shadow-hard); margin-bottom:-18px; z-index:30; width:100%;">
+                <div style="font-family:var(--font-ui); font-size:15px; font-weight:800; color:var(--vermilion); margin-bottom:4px;">${r.date}</div>
+                <p style="font-size:24px; font-weight:700; line-height:1.4; color:var(--ink);">${r.desc}</p>
               </div>
-            </article>
+              <img src="${r.img}" alt="${r.name}" style="height:415px; width:auto; object-fit:contain; filter:drop-shadow(0 14px 18px rgba(0,0,0,0.48));" />
+            </div>
           `).join("")}
         `;
       }
@@ -1181,16 +1182,16 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img" src="assets/bg_10_parlor.webp" alt="西安談判會客室" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee breathing" style="right: 36%; bottom: 15%; height: 57%; z-index: 11;">
+            <div class="diorama-standee" data-anim="rush-right" style="right: 34%; bottom: 15%; height: 57%; z-index: 11;">
               <img src="assets/zxl_firm.webp" alt="張學良" />
             </div>
-            <div class="diorama-standee breathing" style="right: 21%; bottom: 15%; height: 58%; z-index: 12;">
+            <div class="diorama-standee" data-anim="rush-right" style="right: 19%; bottom: 15%; height: 58%; z-index: 12;">
               <img src="assets/zel_forward.webp" alt="周恩來" />
             </div>
-            <div class="diorama-standee breathing" style="right: 7%; bottom: 15%; height: 58%; z-index: 12;">
+            <div class="diorama-standee" data-anim="rush-right" style="right: 5%; bottom: 15%; height: 58%; z-index: 12;">
               <img src="assets/sml_stride.webp" alt="宋美齡" />
             </div>
-            <div class="diorama-standee" style="right: 5%; bottom: 3%; height: 29%; z-index: 15;">
+            <div class="diorama-standee" style="right: 4%; bottom: 3%; height: 29%; z-index: 15;">
               <img src="assets/prop_long_tbl.webp" alt="談判長桌" />
             </div>
           </div>
@@ -1201,7 +1202,7 @@
             <h2 class="jsh-title">西安談判</h2>
           </div>
           ${buildCard({
-            posStyle: "left: 52px; top: 150px; width: 700px;",
+            posStyle: "left: 52px; top: 136px; width: 650px;",
             cut: "cut-a",
             backing: "backing-ochre",
             meta: "1936年12月下旬｜西安",
@@ -1219,33 +1220,30 @@
       code: "20",
       chapter: "第六章　和平解決",
       title: "蔣介石獲釋",
-      mood: "mood-ivory",
+      mood: "mood-vermilion",
       wings: [
-        { style: "left: 6%; top: 9%; width: 52%; height: 78%; background: #7d90a0; clip-path: polygon(1% 3%, 99% 0%, 96% 98%, 3% 95%);" },
-        { style: "left: 50%; top: 12%; width: 140px; height: 140px; border-radius: 50%; background: #ebb931;" }
+        { style: "left: 5%; top: 9%; width: 46%; height: 78%; background: #f2efe3; clip-path: polygon(1% 3%, 99% 0%, 96% 98%, 3% 95%);" },
+        { style: "right: 8%; bottom: 8%; width: 15%; height: 42%; background: #ebb931; clip-path: polygon(10% 0%, 100% 5%, 88% 100%, 0% 94%);" }
       ],
       steps: 2,
       render(elVis, elNar) {
-        elVis.innerHTML = `
-          <svg viewBox="0 0 1600 846" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:8;">
-            <path d="M 190 540 Q 680 230, 1290 420" stroke="#141311" stroke-width="3.5" stroke-dasharray="12 10" fill="none" />
-            <circle cx="190" cy="540" r="11" fill="#dd331e" stroke="#141311" stroke-width="3" />
-            <text x="190" y="582" text-anchor="middle" fill="#f5f1e6" font-size="24" font-weight="900">西安起飛（12.25）</text>
-            <circle cx="1290" cy="420" r="11" fill="#ebb931" stroke="#141311" stroke-width="3" />
-            <text x="1290" y="462" text-anchor="middle" fill="#141311" font-size="24" font-weight="900">經洛陽赴南京</text>
-            <g id="v5-plane" transform="translate(720, 345) rotate(-12)">
-              <path d="M-42 -9 L14 -11 L40 0 L14 11 L-42 9 L-54 18 L-60 15 L-48 0 L-60 -15 L-54 -18 Z" fill="#f5f1e6" stroke="#141311" stroke-width="2.6"/>
-              <path d="M-9 -48 L9 -48 L15 48 L-9 48 Z" fill="#ebb931" stroke="#141311" stroke-width="2.6"/>
-            </g>
-          </svg>
-        `;
+        elVis.innerHTML = "";
         elNar.innerHTML = `
           <div class="juice-slide-header pos-tl">
             <span class="jsh-num">20</span>
             <h2 class="jsh-title">蔣介石獲釋</h2>
           </div>
+          ${buildPhotoFlat({
+            src: "assets/hist_xian_trio.webp",
+            caption: "西安事變和平落幕",
+            kind: "photo",
+            posStyle: "left: 78px; top: 180px; width: 620px; height: 410px;",
+            rot: -1.4,
+            medallion: { big: "12.25", sub: "1936 獲釋", cls: "ochre" },
+            step: 0
+          })}
           ${buildCard({
-            posStyle: "right: 68px; top: 112px; width: 690px;",
+            posStyle: "right: 68px; top: 150px; width: 690px;",
             cut: "cut-d",
             backing: "backing-ochre",
             meta: "1936年12月25日｜西安",
@@ -1254,14 +1252,14 @@
             ],
             step: 0
           })}
-          <div class="giant-stamp-card" data-step="1" style="right: 96px; bottom: 86px;">
-            <div class="giant-word-box">和平解決</div>
+          <div class="giant-stamp-card" data-step="1" data-anim="stamp" style="right: 96px; bottom: 86px;">
+            <div class="giant-word-box ochre">和平解決</div>
           </div>
         `;
       }
     },
 
-    // ---- SLIDE 21 ONWARD: 100% REAL HISTORICAL PHOTOS & GRAPHICS (ZERO PAPER STANDEES!) ----
+    // ---- SLIDE 21 ONWARD: 100% REAL HISTORICAL PHOTOS & GRAPHICS ----
     {
       num: 21,
       code: "21",
@@ -1308,8 +1306,7 @@
       render(elVis, elNar, step) {
         elVis.innerHTML = `
           <div class="full-backdrop-wrap">
-            <img class="full-backdrop-img bw-archival" src="assets/bg_12_court.webp" style="filter:grayscale(100%) brightness(0.28) contrast(1.15);" alt="南京軍事審判背景" />
-            <div class="full-backdrop-vignette"></div>
+            <img class="full-backdrop-img" src="assets/bg_12_court.webp" alt="南京軍事審判背景" />
           </div>
         `;
         elNar.innerHTML = `
@@ -1339,7 +1336,7 @@
             step: 0
           })}
 
-          <div class="timelapse-hero" data-step="1">
+          <div class="timelapse-hero" data-step="1" data-anim="stamp">
             <div class="tl-years-row">1936年 → <span id="tl-counter-val">1990</span>年</div>
             <div class="tl-caption">張學良逐步恢復人身自由。</div>
           </div>
@@ -1352,14 +1349,17 @@
       code: "23",
       chapter: "第六章　和平解決",
       title: "楊虎城的結局",
-      mood: "mood-dark",
+      mood: "mood-slate",
+      wings: [
+        { style: "left: 4%; top: 12%; width: 44%; height: 74%; background: #f2efe3; clip-path: polygon(1% 2%, 98% 0%, 100% 97%, 0% 99%); opacity: 0.25;" }
+      ],
       steps: 2,
       render(elVis, elNar) {
         elVis.innerHTML = "";
         elNar.innerHTML = `
           <div class="juice-slide-header pos-tl">
             <span class="jsh-num">23</span>
-            <h2 class="jsh-title">楊虎城的結局</h2>
+            <h2 class="jsh-title" style="color:#141311;">楊虎城的結局</h2>
           </div>
 
           ${buildPhotoFlat({
@@ -1383,7 +1383,7 @@
           ${buildCard({
             posStyle: "left: 52px; top: 245px; width: 690px;",
             cut: "cut-c",
-            backing: "backing-slate",
+            backing: "backing-vermilion",
             paragraphs: [
               "1937年，楊虎城出國，其後回國並遭扣押。",
               "<span class='hl-red'>1949年9月6日</span>，楊虎城於重慶遇害。"
@@ -1395,7 +1395,7 @@
     },
 
     // =======================================================================
-    // 第七章　從內戰走向抗戰 (24–28 ★ 學習核心重點精雕！)
+    // 第七章　從內戰走向抗戰 (24–27 ★ 學習核心重點精雕！)
     // =======================================================================
     {
       num: 24,
@@ -1423,7 +1423,6 @@
             <h2 class="jsh-title">七七事變</h2>
           </div>
 
-          <!-- Crisp GIS Locator Card Pinpointing Beiping Lugouqiao -->
           <div class="framed-photo-flat" data-step="0" style="right: 56px; top: 88px; width: 450px; height: 295px; cursor:default; transform:rotate(1.2deg);">
             <div class="framed-photo-inner">
               ${renderGISMapSVG({
@@ -1503,10 +1502,10 @@
       num: 26,
       code: "26",
       chapter: "第七章　從內戰走向抗戰",
-      title: "八路軍",
+      title: "八路軍與新四軍",
       mood: "mood-ivory",
       wings: [
-        { style: "right: 0; top: 0; width: 41%; height: 100%; background: #344654; clip-path: polygon(14% 0%, 100% 0%, 100% 100%, 2% 100%);" }
+        { style: "right: 0; top: 0; width: 50%; height: 100%; background: #344654; clip-path: polygon(6% 0%, 100% 0%, 100% 100%, 0% 100%);" }
       ],
       steps: 2,
       render(elVis, elNar) {
@@ -1514,52 +1513,44 @@
         elNar.innerHTML = `
           <div class="juice-slide-header pos-tl">
             <span class="jsh-num">26</span>
-            <h2 class="jsh-title">八路軍</h2>
+            <h2 class="jsh-title">紅軍改編：八路軍與新四軍</h2>
           </div>
 
-          <div class="reorg-showcase">
-            ${buildCard({
-              posStyle: "position:relative; width:100%;",
-              cut: "cut-a",
-              backing: "backing-ochre",
-              meta: "1937年8月",
-              paragraphs: [
-                "紅軍主力改編為<span class='hl-ochre'>國民革命軍第八路軍</span>，由<span class='hl-red'>朱德</span>擔任總指揮。"
-              ],
+          <div style="position:absolute; left:52px; top:160px; width:720px; z-index:24; display:flex; flex-direction:column; gap:18px;" data-step="0" data-anim="rush-left">
+            <div class="french-newspaper-sheet" style="padding:18px 22px;">
+              <div class="np-masthead">
+                <span class="np-paper-name">L'ARMÉE DE LA HUITIÈME ROUTE</span>
+                <span class="np-date-stamp">1937年8月</span>
+              </div>
+              <p class="card-body-p" style="font-size:28px;">紅軍主力改編為<span class='hl-ochre'>國民革命軍第八路軍</span>，由<span class='hl-red'>朱德</span>擔任總指揮。</p>
+            </div>
+            ${buildPhotoFlat({
+              src: "assets/hist_8th_soldiers.webp",
+              caption: "國民革命軍第八路軍戰士（朱德總指揮）",
+              kind: "photo",
+              posStyle: "position:relative; width:100%; height:310px;",
+              rot: -0.8,
               step: 0
             })}
-
-            <div class="reorg-transform-diagram" data-step="1">
-              <div class="reorg-box before">
-                <span class="reorg-kicker">改編前（陝北）</span>
-                <div class="reorg-unit-name">中國工農紅軍<br>主力部隊</div>
-              </div>
-              <div class="reorg-arrow-mid">➔</div>
-              <div class="reorg-box after">
-                <span class="reorg-kicker">1937年8月・納入國家抗戰編制</span>
-                <div class="reorg-unit-name">國民革命軍<span class="hl-red">第八路軍</span></div>
-                <div class="reorg-commander">總指揮：朱德</div>
-              </div>
-            </div>
           </div>
 
-          ${buildPhotoFlat({
-            src: "assets/hist_8th_soldiers.webp",
-            caption: "佩戴「八路」臂章之國民革命軍第八路軍戰士",
-            kind: "photo",
-            posStyle: "right: 60px; top: 82px; width: 556px; height: 356px;",
-            rot: 1.2,
-            step: 0
-          })}
-
-          ${buildPhotoFlat({
-            src: "assets/hist_8th_zhude.webp",
-            caption: "八路軍總指揮朱德與將領",
-            kind: "photo",
-            posStyle: "right: 96px; top: 474px; width: 390px; height: 292px;",
-            rot: -1.4,
-            step: 1
-          })}
+          <div style="position:absolute; right:52px; top:160px; width:720px; z-index:24; display:flex; flex-direction:column; gap:18px;" data-step="1" data-anim="rush-right">
+            <div class="french-newspaper-sheet" style="padding:18px 22px;">
+              <div class="np-masthead">
+                <span class="np-paper-name">LA NOUVELLE QUATRIÈME ARMÉE</span>
+                <span class="np-date-stamp">1937年10月</span>
+              </div>
+              <p class="card-body-p" style="font-size:28px;">南方紅軍游擊隊改編為<span class='hl-ochre'>國民革命軍新編第四軍</span>，由<span class='hl-red'>葉挺</span>擔任軍長。</p>
+            </div>
+            ${buildPhotoFlat({
+              src: "assets/hist_new4th_yeting.webp",
+              caption: "新四軍軍長葉挺（右一）與將領合影",
+              kind: "photo",
+              posStyle: "position:relative; width:100%; height:310px;",
+              rot: 0.9,
+              step: 1
+            })}
+          </div>
         `;
       }
     },
@@ -1576,7 +1567,7 @@
         elVis.innerHTML = isClimax
           ? `
             <div class="full-backdrop-wrap" data-zoom-src="assets/hist_united_flags.webp" data-zoom-cap="延安大禮堂並排懸掛中共黨旗與青天白日滿地紅國旗" data-zoom-kind="photo" style="cursor:zoom-in;">
-              <img class="full-backdrop-img bw-archival" src="assets/hist_united_flags.webp" style="filter:grayscale(100%) contrast(1.14) brightness(0.68);" alt="國共兩旗並懸歷史原照" />
+              <img class="full-backdrop-img bw-archival" src="assets/hist_united_flags.webp" style="filter:grayscale(100%) contrast(1.14) brightness(0.66);" alt="國共兩旗並懸歷史原照" />
               <div class="full-backdrop-vignette"></div>
               ${histBadgeHTML("photo", "pos-tl")}
             </div>
@@ -1589,44 +1580,38 @@
             <h2 class="jsh-title" style="${isClimax ? "color:#f5f1e6; text-shadow:0 4px 20px rgba(0,0,0,0.9);" : ""}">第二次國共合作</h2>
           </div>
 
-          <div class="dual-coop-grid" style="${isClimax ? "top: 158px;" : "top: 168px;"}">
-            ${buildCard({
-              posStyle: "position:relative; width:100%;",
-              cut: "cut-a",
-              backing: "backing-vermilion",
-              meta: "1937年9月22日",
-              paragraphs: [
-                "中共<span class='hl-red'>《共赴國難宣言》</span>公開發表。"
-              ],
-              extraHTML: !isClimax ? `
-                <div data-zoom-src="assets/hist_manifesto_doc.webp" data-zoom-cap="1937年9月・《中國共產黨為公佈國共合作宣言》印刷原件" data-zoom-kind="doc" style="margin-top:16px; height:280px; border:1.5px solid #141311; overflow:hidden; position:relative; cursor:zoom-in;">
+          <div class="dual-coop-grid" style="${isClimax ? "top: 158px;" : "top: 162px;"}">
+            <article class="french-newspaper-sheet" data-step="0" data-anim="spin-paper" style="transform:rotate(-1.2deg);">
+              <div class="np-masthead">
+                <span class="np-paper-name">號外 · 中央社電</span>
+                <span class="np-date-stamp">1937年9月22日</span>
+              </div>
+              <p class="card-body-p" style="font-size:30px;">中共<span class='hl-red'>《共赴國難宣言》</span>公開發表。</p>
+              ${!isClimax ? `
+                <div data-zoom-src="assets/hist_manifesto_doc.webp" data-zoom-cap="1937年9月・《中國共產黨為公佈國共合作宣言》印刷原件" data-zoom-kind="doc" style="margin-top:16px; height:270px; border:1.5px solid #141311; overflow:hidden; position:relative; cursor:zoom-in;">
                   <img src="assets/hist_manifesto_doc.webp" alt="共赴國難宣言原件" style="width:100%; height:100%; object-fit:cover;" />
                   ${histBadgeHTML("doc")}
                 </div>
-              ` : "",
-              step: 0
-            })}
+              ` : ""}
+            </article>
 
-            ${buildCard({
-              posStyle: "position:relative; width:100%;",
-              cut: "cut-b",
-              backing: "backing-slate",
-              meta: "1937年9月23日",
-              paragraphs: [
-                "蔣介石發表談話，<span class='hl-ochre'>承認中共的合法地位</span>。"
-              ],
-              extraHTML: !isClimax ? `
-                <div data-zoom-src="assets/hist_mao_manifesto.webp" data-zoom-cap="延安起草抗日合作宣言歷史原照" data-zoom-kind="photo" style="margin-top:16px; height:280px; border:1.5px solid #141311; overflow:hidden; position:relative; cursor:zoom-in;">
+            <article class="french-newspaper-sheet" data-step="1" data-anim="spin-paper" style="transform:rotate(1.1deg);">
+              <div class="np-masthead">
+                <span class="np-paper-name">號外 · 廬山聲明</span>
+                <span class="np-date-stamp">1937年9月23日</span>
+              </div>
+              <p class="card-body-p" style="font-size:30px;">蔣介石發表談話，<span class='hl-ochre'>承認中共的合法地位</span>。</p>
+              ${!isClimax ? `
+                <div data-zoom-src="assets/hist_mao_manifesto.webp" data-zoom-cap="延安起草抗日合作宣言歷史原照" data-zoom-kind="photo" style="margin-top:16px; height:270px; border:1.5px solid #141311; overflow:hidden; position:relative; cursor:zoom-in;">
                   <img src="assets/hist_mao_manifesto.webp" alt="延安起草宣言歷史原照" style="width:100%; height:100%; object-fit:cover;" />
                   ${histBadgeHTML("photo")}
                 </div>
-              ` : "",
-              step: 1
-            })}
+              ` : ""}
+            </article>
           </div>
 
           ${isClimax ? `
-            <div class="giant-stamp-card" data-step="2" style="left: 50%; bottom: 68px; transform: translateX(-50%); align-items:center;">
+            <div class="giant-stamp-card" data-step="2" data-anim="stamp" style="left: 50%; bottom: 68px; transform: translateX(-50%); align-items:center;">
               <div class="giant-word-box" style="font-size:96px; padding:18px 52px;">國共第二次合作</div>
             </div>
           ` : ""}
@@ -1634,69 +1619,12 @@
       }
     },
 
+    // =======================================================================
+    // 第八章　歷史意義 (28–29)
+    // =======================================================================
     {
       num: 28,
       code: "28",
-      chapter: "第七章　從內戰走向抗戰",
-      title: "新四軍",
-      mood: "mood-ivory",
-      wings: [
-        { style: "right: 0; top: 0; width: 41%; height: 100%; background: #7d90a0; clip-path: polygon(14% 0%, 100% 0%, 100% 100%, 2% 100%);" }
-      ],
-      steps: 2,
-      render(elVis, elNar) {
-        elVis.innerHTML = "";
-        elNar.innerHTML = `
-          <div class="juice-slide-header pos-tl">
-            <span class="jsh-num">28</span>
-            <h2 class="jsh-title">新四軍</h2>
-          </div>
-
-          <div class="reorg-showcase">
-            ${buildCard({
-              posStyle: "position:relative; width:100%;",
-              cut: "cut-c",
-              backing: "backing-vermilion",
-              meta: "1937年10月",
-              paragraphs: [
-                "留在南方的紅軍游擊隊改編為<span class='hl-ochre'>國民革命軍新編第四軍</span>，由<span class='hl-red'>葉挺</span>擔任軍長。"
-              ],
-              step: 0
-            })}
-
-            <div class="reorg-transform-diagram" data-step="1">
-              <div class="reorg-box before">
-                <span class="reorg-kicker">改編前（南方八省）</span>
-                <div class="reorg-unit-name">南方紅軍<br>游擊隊</div>
-              </div>
-              <div class="reorg-arrow-mid">➔</div>
-              <div class="reorg-box after">
-                <span class="reorg-kicker">1937年10月・大江南北抗戰</span>
-                <div class="reorg-unit-name">國民革命軍<span class="hl-red">新編第四軍</span></div>
-                <div class="reorg-commander">軍長：葉挺</div>
-              </div>
-            </div>
-          </div>
-
-          ${buildPhotoFlat({
-            src: "assets/hist_new4th_yeting.webp",
-            caption: "新四軍軍長葉挺（右一）與新四軍將領合影",
-            kind: "photo",
-            posStyle: "right: 58px; top: 152px; width: 580px; height: 420px;",
-            rot: 1.3,
-            medallion: { big: "10月", sub: "1937 新四軍", cls: "ochre" },
-            step: 0
-          })}
-        `;
-      }
-    },
-
-    // =======================================================================
-    // 第八章　歷史意義 (29–30)
-    // =======================================================================
-    {
-      num: 29,
-      code: "29",
       chapter: "第八章　歷史意義",
       title: "結束對峙",
       mood: "mood-dark",
@@ -1711,33 +1639,29 @@
         `;
         elNar.innerHTML = `
           <div class="juice-slide-header pos-bl">
-            <span class="jsh-num">29</span>
+            <span class="jsh-num">28</span>
             <h2 class="jsh-title">結束對峙</h2>
           </div>
 
-          ${buildCard({
-            posStyle: "left: 52px; top: 128px; width: 780px;",
-            cut: "cut-a",
-            backing: "backing-ochre",
-            paragraphs: [
-              "<span class='hl-red'>西安事變的和平解決</span>，促使國共兩黨由<span class='hl-line'>武裝對立</span>走向<span class='hl-ochre'>合作</span>。"
-            ],
-            extraHTML: `
-              <div style="margin-top:22px; display:flex; align-items:center; gap:18px; font-family:var(--font-ui); font-size:22px; font-weight:900;">
-                <span style="background:#2b2826; color:#f5f1e6; padding:8px 18px;">十年內戰對立（1927–1936）</span>
-                <span style="color:#dd331e; font-size:32px;">➔</span>
-                <span style="background:#dd331e; color:#f5f1e6; padding:8px 18px;">走向國共合作</span>
-              </div>
-            `,
-            step: 1
-          })}
+          <article class="french-newspaper-sheet" data-step="1" data-anim="spin-paper" style="position:absolute; left:52px; top:128px; width:790px; z-index:25;">
+            <div class="np-masthead">
+              <span class="np-paper-name">歷史意義 · 第壹章</span>
+              <span class="np-date-stamp">1936 — 1937</span>
+            </div>
+            <p class="card-body-p"><span class='hl-red'>西安事變的和平解決</span>，促使國共兩黨由<span class='hl-line'>武裝對立</span>走向<span class='hl-ochre'>合作</span>。</p>
+            <div style="margin-top:20px; display:flex; align-items:center; gap:18px; font-family:var(--font-ui); font-size:22px; font-weight:900;">
+              <span style="background:#2b2826; color:#f5f1e6; padding:8px 18px;">十年內戰對立（1927–1936）</span>
+              <span style="color:#dd331e; font-size:32px;">➔</span>
+              <span style="background:#dd331e; color:#f5f1e6; padding:8px 18px;">走向國共合作</span>
+            </div>
+          </article>
         `;
       }
     },
 
     {
-      num: 30,
-      code: "30",
+      num: 29,
+      code: "29",
       chapter: "第八章　歷史意義",
       title: "一致抗日",
       mood: "mood-vermilion",
@@ -1750,7 +1674,7 @@
         elVis.innerHTML = "";
         elNar.innerHTML = `
           <div class="juice-slide-header pos-tl">
-            <span class="jsh-num">30</span>
+            <span class="jsh-num">29</span>
             <h2 class="jsh-title">一致抗日</h2>
           </div>
 
@@ -1764,15 +1688,13 @@
             step: 0
           })}
 
-          ${buildCard({
-            posStyle: "left: 52px; top: 226px; width: 780px;",
-            cut: "cut-d",
-            backing: "backing-ochre",
-            paragraphs: [
-              "<span class='hl-red'>國共再度合作</span>，建立<span class='hl-ochre'>抗日民族統一戰線</span>，為中國<span class='hl-line'>抗戰勝利奠定基礎</span>。"
-            ],
-            step: 1
-          })}
+          <article class="french-newspaper-sheet" data-step="1" data-anim="spin-paper" style="position:absolute; left:52px; top:226px; width:780px; z-index:25;">
+            <div class="np-masthead">
+              <span class="np-paper-name">全民族抗戰序幕</span>
+              <span class="np-date-stamp">1937 · 終章</span>
+            </div>
+            <p class="card-body-p"><span class='hl-red'>國共再度合作</span>，建立<span class='hl-ochre'>抗日民族統一戰線</span>，為中國<span class='hl-line'>抗戰勝利奠定基礎</span>。</p>
+          </article>
         `;
       }
     }
@@ -1996,18 +1918,45 @@
     const startBtn = document.getElementById("btn-prologue-start");
     if (startBtn) startBtn.addEventListener("click", () => goToSlide(1, 0));
 
-    // Reveal step-gated elements ([data-step])
+    // Reveal step-gated elements ([data-step]) with varied choreography
     const allStepEls = stageEl.querySelectorAll("[data-step]");
     allStepEls.forEach((el) => {
       const req = Number(el.dataset.step || 0);
       const visible = curStep >= req;
       el.style.display = visible ? "" : "none";
       if (visible && (animateScene || req === curStep)) {
-        gsap.fromTo(
-          el,
-          { opacity: 0, y: 22, rotate: -0.8 },
-          { opacity: 1, y: 0, rotate: 0, duration: 0.52, ease: "power3.out" }
-        );
+        const animType = el.dataset.anim || "";
+        if (animType === "stamp") {
+          gsap.fromTo(
+            el,
+            { opacity: 0, scale: 1.38, rotate: -4 },
+            { opacity: 1, scale: 1, rotate: 0, duration: 0.45, ease: "back.out(1.7)" }
+          );
+        } else if (animType === "spin-paper") {
+          gsap.fromTo(
+            el,
+            { opacity: 0, scale: 0.35, rotate: -14, y: 40 },
+            { opacity: 1, scale: 1, rotate: 0, y: 0, duration: 0.72, ease: "power3.out" }
+          );
+        } else if (animType === "rush-left") {
+          gsap.fromTo(
+            el,
+            { opacity: 0, x: -75 },
+            { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }
+          );
+        } else if (animType === "rush-right") {
+          gsap.fromTo(
+            el,
+            { opacity: 0, x: 75 },
+            { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }
+          );
+        } else {
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 22, rotate: -0.8 },
+            { opacity: 1, y: 0, rotate: 0, duration: 0.52, ease: "power3.out" }
+          );
+        }
       }
     });
 
@@ -2084,8 +2033,8 @@
     }
 
     // Update Bottom Timeline & Quick Jump State
-    sitNum.textContent = slide.num === 0 ? "序幕" : `${slide.code} / 30`;
-    const pct = slide.num === 0 ? 0 : ((slide.num - 1) / 29) * 100;
+    sitNum.textContent = slide.num === 0 ? "序幕" : `${slide.code} / 29`;
+    const pct = slide.num === 0 ? 0 : ((slide.num - 1) / 28) * 100;
     timelineRailFill.style.width = `${pct}%`;
 
     const msBtns = timelineNodesEl.querySelectorAll(".tl-ms-btn");
@@ -2216,7 +2165,8 @@
     "assets/hist_return_nanjing.webp", "assets/bg_12_court.webp", "assets/hist_pardon_doc.webp", "assets/hist_zxl_house_arrest.webp",
     "assets/hist_yhc_portrait.webp", "assets/hist_yhc_family.webp", "assets/hist_77_lugouqiao.webp", "assets/hist_lushan_speech.webp",
     "assets/hist_8th_soldiers.webp", "assets/hist_8th_zhude.webp", "assets/hist_manifesto_doc.webp", "assets/hist_mao_manifesto.webp",
-    "assets/hist_united_flags.webp", "assets/hist_new4th_yeting.webp", "assets/hist_peace_wall.webp", "assets/hist_wuhan_rally.webp"
+    "assets/hist_united_flags.webp", "assets/hist_new4th_yeting.webp", "assets/hist_peace_wall.webp", "assets/hist_wuhan_rally.webp",
+    "assets/cks_climb.webp", "assets/cks_barefoot.webp", "assets/hist_81_manifesto.webp"
   ];
   setTimeout(() => {
     PRELOAD_ASSETS.forEach((u, i) => {
