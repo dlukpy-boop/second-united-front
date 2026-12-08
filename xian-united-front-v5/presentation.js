@@ -703,7 +703,7 @@
       },
       render(elVis, elNar) {
         elVis.innerHTML = `
-          <div class="diorama-standee brain-base-pose" id="s02-base-pose" data-anim="rush-left" style="left: 4%; bottom: 0; height: 79%; z-index: 15; transform-origin: 54% 21%;">
+          <div class="diorama-standee brain-base-pose" id="s02-base-pose" data-anim="paper-slide-left" style="left: 4%; bottom: 0; height: 79%; z-index: 15; transform-origin: 54% 21%;">
             <img src="assets/cks_forehead.webp" alt="蔣介石" />
           </div>
         `;
@@ -2705,6 +2705,12 @@
         { opacity: 0, x: -165 },
         { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" }
       );
+    } else if (animType === "paper-slide-left") {
+      gsap.fromTo(
+        el,
+        { opacity: 1, x: -620 },
+        { opacity: 1, x: 0, duration: 0.8, ease: "power2.out", overwrite: "auto" }
+      );
     } else if (animType === "rush-left") {
       gsap.fromTo(
         el,
@@ -2780,6 +2786,7 @@
       const card = document.getElementById("s02-card");
       if (basePose && pointer && brain && card) {
         gsap.set(card, { opacity: 1, x: 0 });
+        gsap.killTweensOf(basePose);
         gsap.set(basePose, { opacity: 1, visibility: "visible", scale: 1, x: 0, y: 0 });
         gsap.set(pointer, { autoAlpha: curStep > 0 ? 1 : 0 });
         gsap.set(brain, { autoAlpha: curStep > 0 ? 1 : 0, scale: 1 });
