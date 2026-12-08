@@ -2284,3 +2284,174 @@ html, body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Local artwork updates for scenes 02 and 08. */
+.brain-cutaway {
+  position: absolute;
+  left: 55px;
+  top: 183px;
+  width: 602px;
+  z-index: 22;
+  pointer-events: none;
+}
+.brain-cutaway img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 9px 9px rgba(17, 15, 14, 0.26));
+}
+.luoyang-plaque {
+  left: 24%;
+  bottom: 10%;
+  height: 35%;
+  z-index: 9;
+}
+.luoyang-gifts {
+  right: 27%;
+  bottom: 1%;
+  height: 22%;
+  z-index: 17;
+}
+
+/* Scene 18. Position and motion use separate layers so the original art keeps its proportions. */
+.arrivals-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(to bottom, transparent 76%, rgba(85, 49, 27, 0.10) 100%),
+    radial-gradient(ellipse at 48% 64%, #f5ead1, #e9d9bc 62%, #d4c09e 100%);
+}
+.arrivals-heading {
+  z-index: 26;
+  color: var(--ink);
+  pointer-events: none;
+}
+.arrivals-heading .jsh-title { color: var(--ink); }
+.arrivals-toy {
+  position: absolute;
+  z-index: 2;
+  left: 300px;
+  top: 325px;
+  width: 900px;
+  pointer-events: none;
+  filter: drop-shadow(9px 13px 12px rgba(82, 46, 28, 0.24));
+}
+.arrivals-toy img { display: block; width: 100%; height: auto; }
+.arrivals-person { position: absolute; inset: 0; pointer-events: none; }
+.arrivals-person[hidden], .arrivals-controls [hidden] { display: none; }
+.arrivals-figure, .arrivals-tag {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: block;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.arrivals-figure:disabled, .arrivals-tag:disabled { pointer-events: none; }
+.arrivals-figure {
+  position: absolute;
+  z-index: 4;
+  left: calc(var(--slot) - 48px);
+  top: 293px;
+  width: 96px;
+  height: 238px;
+  transform-origin: var(--pin) 98%;
+}
+.arrivals-figure img {
+  position: absolute;
+  width: auto;
+  height: 100%;
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+  pointer-events: none;
+  filter: drop-shadow(4px 5px 2px rgba(63, 35, 21, .29));
+}
+.arrivals-socket {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--slot) - 16px);
+  top: 525px;
+  width: 32px;
+  height: 10px;
+  border: 1px solid #834d31;
+  border-radius: 50%;
+  background: #362622;
+  box-shadow: 0 2px 0 #c39463, inset 0 2px 3px #170f09;
+}
+.arrivals-tag-position {
+  position: absolute;
+  z-index: 5;
+  top: 147px;
+  left: calc(var(--tag) - 87px);
+  width: 174px;
+  text-align: center;
+}
+.arrivals-tag {
+  margin-inline: auto;
+  width: 166px;
+  height: 230px;
+  transform-origin: 50% 15%;
+}
+.arrivals-tag img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(3px 4px 2px rgba(63, 35, 21, .15));
+}
+.is-settled .arrivals-tag { animation: arrivals-drift var(--cycle) ease-in-out infinite; }
+@keyframes arrivals-drift {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: 1.15deg; }
+  75% { rotate: -1.15deg; }
+}
+.arrivals-date {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 3px 10px 4px;
+  color: #38271e;
+  background: #f8ebcf;
+  box-shadow: 2px 2px #ac8659;
+  font: 800 26px/1.2 var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.arrivals-note {
+  position: absolute;
+  left: 46px;
+  bottom: 23px;
+  z-index: 25;
+  margin: 0;
+  color: #583e2e;
+  font: 700 21px/1.35 var(--font-serif);
+}
+.arrivals-controls {
+  position: absolute;
+  right: 43px;
+  bottom: 23px;
+  z-index: 27;
+  display: flex;
+  gap: 9px;
+}
+.arrivals-controls button {
+  padding: 5px 12px;
+  border: 1px solid #765640;
+  border-radius: 1px;
+  box-shadow: 2px 2px #99794f;
+  background: #f8ebcf;
+  color: #36271f;
+  font: 700 21px/1.35 var(--font-serif);
+  cursor: pointer;
+}
+.arrivals-figure:focus-visible, .arrivals-tag:focus-visible, .arrivals-controls button:focus-visible {
+  outline: 3px solid #1b4e76;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-settled .arrivals-tag { animation: none; }
+}

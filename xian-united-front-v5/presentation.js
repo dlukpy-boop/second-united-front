@@ -428,7 +428,7 @@
       },
       render(elVis, elNar) {
         elVis.innerHTML = `
-          <div class="diorama-standee" data-anim="rush-left" style="left: 4%; bottom: 0; height: 79%; z-index: 15;">
+          <div class="diorama-standee brain-base-pose" data-anim="rush-left" style="left: 4%; bottom: 0; height: 79%; z-index: 15;">
             <img src="assets/cks_forehead.webp" alt="蔣介石" />
           </div>
         `;
@@ -438,17 +438,8 @@
             <h2 class="jsh-title">攘外必先安內</h2>
           </div>
 
-          <!-- 蔣介石腦袋透視放大效果：滿腦子「安內」「剿共」「滅共」 -->
-          <div class="brain-xray-wrap" data-step="1" data-anim="brain-pop">
-            <div class="brain-xray-connector" aria-hidden="true"></div>
-            <div class="brain-xray-bubble">
-              <div class="brain-xray-label">蔣介石腦內透視</div>
-              <span class="brain-word w-solid" style="left:36px; top:48px; font-size:50px; --rot:-9deg;">剿共！</span>
-              <span class="brain-word w-ink"   style="right:28px; top:66px; font-size:40px; --rot:8deg; animation-delay:0.25s;">安內</span>
-              <span class="brain-word w-red"   style="left:72px; top:126px; font-size:58px; --rot:-4deg; animation-delay:0.45s;">滅共！</span>
-              <span class="brain-word w-ink"   style="left:26px; bottom:34px; font-size:34px; --rot:6deg; animation-delay:0.15s;">先安內</span>
-              <span class="brain-word w-solid" style="right:30px; bottom:32px; font-size:38px; --rot:-7deg; animation-delay:0.55s;">剿共</span>
-            </div>
+          <div class="brain-cutaway" data-step="1" data-anim="brain-pop">
+            <img src="assets/cks_brain_cutaway.png" alt="蔣介石扶額，腦內以安內、剿共等字牌呈現先安內後攘外的政策" />
           </div>
 
           ${buildPhotoFlat({
@@ -757,32 +748,17 @@
             <img class="full-backdrop-img" src="assets/bg_01_luoyang.webp" alt="洛陽賀壽宴會廳" />
             <div class="full-backdrop-vignette"></div>
 
-            <!-- 洛陽賀壽喜慶裝飾（壽字屏風 ＋ 賀壽桌 ＋ 壽桃） -->
-            <div class="diorama-standee" style="right: 17%; bottom: 26%; height: 42%; z-index: 9; opacity: 0.94;">
-              <img src="assets/prop_shou_plaque.webp" alt="洛陽賀壽屏風" />
+            <div class="diorama-standee luoyang-plaque">
+              <img src="assets/prop_shou_plaque.webp" alt="洛陽賀壽壽牌" />
             </div>
-
-            <!-- 張學良：獻禮 ➔ 被拒後無力垂頭，禮盒跌落腳邊 -->
-            <div class="diorama-standee" data-anim="${isRejected ? "rush-left" : "rush-left"}" style="right: 34%; bottom: 4%; height: 67%; z-index: 15;">
+            <div class="diorama-standee" data-anim="rush-left" style="right: 30%; bottom: 4%; height: 65%; z-index: 15;">
               <img src="${isRejected ? "assets/zxl_droop.webp" : "assets/zxl_hold_gift.webp"}" alt="張學良" />
             </div>
-            ${isRejected ? `
-              <div class="diorama-standee" data-anim="box-drop" style="right: 26%; bottom: 3%; height: 22%; z-index: 17;">
-                <img src="assets/prop_gift_box.webp" alt="跌落在地上的賀壽禮盒" />
-              </div>
-            ` : ""}
-
-            <!-- 蔣介石：得意受壽 ➔ 嚴詞伸手拒絕（企喺賀壽桌後）＋衝前半步微震 -->
-            <div class="diorama-standee" data-anim="${isRejected ? "lunge" : "rush-right"}" style="right: 6.5%; bottom: ${isRejected ? "18%" : "4%"}; height: ${isRejected ? "55%" : "68%"}; z-index: 12;">
+            <div class="diorama-standee luoyang-gifts" ${isRejected ? 'data-anim="box-drop"' : ""}>
+              <img src="assets/luoyang_gifts.png" alt="賀壽禮盒" />
+            </div>
+            <div class="diorama-standee" data-anim="${isRejected ? "lunge" : "rush-right"}" style="right: 3%; bottom: ${isRejected ? "0" : "4%"}; height: ${isRejected ? "66%" : "68%"}; z-index: 12;">
               <img src="${isRejected ? "assets/cks_hand_refuse.webp" : "assets/cks_smug.webp"}" alt="蔣介石" style="${isRejected ? "transform: scaleX(-1);" : ""}" />
-            </div>
-
-            <!-- 洛陽賀壽桌與壽桃（放喺蔣介石身前自然遮掩半身） -->
-            <div class="diorama-standee" style="right: 3%; bottom: 2%; height: 27%; z-index: 14;">
-              <img src="assets/prop_shou_table.webp" alt="洛陽賀壽桌" />
-            </div>
-            <div class="diorama-standee" style="right: 16%; bottom: 24%; height: 14%; z-index: 16;">
-              <img src="assets/prop_peach_a.webp" alt="壽桃" />
             </div>
           </div>
         `;
@@ -793,12 +769,12 @@
             <h2 class="jsh-title">洛陽賀壽</h2>
           </div>
           ${buildCard({
-            posStyle: "left: 52px; top: 96px; width: 730px;",
+            posStyle: "left: 52px; top: 96px; width: 760px;",
             cut: "cut-a",
             backing: "backing-ochre",
             meta: "1936年10月｜洛陽",
             paragraphs: [
-              "蔣介石五十歲壽辰，各方軍政要員前往賀壽。",
+              "蔣介石五十歲壽辰，各方軍政要員前來道賀。",
               "張學良藉機勸諫蔣介石改變剿共政策，<span class='hl-red'>遭蔣嚴詞拒絕</span>。"
             ],
             step: 0
@@ -1299,41 +1275,10 @@
       code: "18",
       chapter: "第五章　戰與和",
       title: "各方代表抵達西安",
-      mood: "mood-slate",
+      mood: "mood-ivory",
       steps: 3,
-      render(elVis, elNar) {
-        elVis.innerHTML = renderGISMapSVG({
-          viewBox: "490 250 380 280",
-          ccp: ["shaanxi"],
-          focus: ["henan", "jiangsu"],
-          labels: ["shaanxi", "shanxi", "henan", "hubei", "gansu"],
-          pins: [
-            { lon: 108.94, lat: 34.26, label: "西安談判會場", pulse: true, dy: -20, fontSize: 17 }
-          ]
-        });
-
-        const reps = [
-          { date: "1936年12月17日", img: "assets/zel_coat.webp", name: "周恩來", desc: "<span class='hl-red'>周恩來</span>抵達西安，代表中共參與談判。", left: 56, step: 0 },
-          { date: "1936年12月20日", img: "assets/szw_cane.webp", name: "宋子文", desc: "<span class='hl-line'>宋子文</span>抵達西安，展開和平營救工作。", left: 568, step: 1 },
-          { date: "1936年12月22日", img: "assets/sml_stride.webp", name: "宋美齡", desc: "<span class='hl-ochre'>宋美齡</span>抵達西安，參與斡旋及談判。", left: 1080, step: 2 }
-        ];
-
-        elNar.innerHTML = `
-          <div class="juice-slide-header pos-tl">
-            <span class="jsh-num">18</span>
-            <h2 class="jsh-title" style="color:#141311;">各方代表抵達西安</h2>
-          </div>
-          ${reps.map((r, i) => `
-            <div data-step="${r.step}" data-anim="rush-left" style="position:absolute; left:${r.left}px; bottom:18px; width:462px; z-index:${24+i}; display:flex; flex-direction:column; align-items:center;">
-              <div style="background:var(--ivory); border:2px solid var(--ink); padding:15px 20px; box-shadow:8px 8px 0 var(--shadow-hard); margin-bottom:-14px; z-index:30; width:100%;">
-                <div style="font-family:var(--font-ui); font-size:16px; font-weight:800; color:var(--vermilion); margin-bottom:4px;">${r.date}</div>
-                <p style="font-size:27px; font-weight:700; line-height:1.42; color:var(--ink);">${r.desc}</p>
-              </div>
-              <img src="${r.img}" alt="${r.name}" style="height:415px; width:auto; object-fit:contain; filter:drop-shadow(0 14px 18px rgba(0,0,0,0.48));" />
-            </div>
-          `).join("")}
-        `;
-      }
+      inPlaceStep: true,
+      render: window.XianArrivals.render
     },
 
     // =======================================================================
@@ -2060,6 +2005,19 @@
     ctxDrawer.classList.add("open");
   }
 
+  function showArrivalPerson(person) {
+    const isOpen = openCtxKind === person.id;
+    closeContextDrawer();
+    if (isOpen) return;
+    openCtxKind = person.id;
+    ctxTag.textContent = "抵達西安";
+    ctxYear.textContent = person.date;
+    ctxTitle.textContent = person.name;
+    ctxBody.textContent = person.role;
+    ctxBacking.className = "ctx-card-backing " + (person.id === "zel" ? "is-ccp" : "is-jp");
+    ctxDrawer.classList.add("open");
+  }
+
   btnCtxJp.addEventListener("click", (e) => { e.stopPropagation(); toggleContextDrawer("jp"); });
   btnCtxCcp.addEventListener("click", (e) => { e.stopPropagation(); toggleContextDrawer("ccp"); });
   ctxClose.addEventListener("click", closeContextDrawer);
@@ -2306,6 +2264,7 @@
     if (tlTimer) { clearInterval(tlTimer); tlTimer = null; }
     const slide = SLIDES[curIdx];
     const keepDomInPlace = Boolean(slide.inPlaceStep && !animateScene);
+    if (slide.num !== 18) window.XianArrivals.leave();
 
     // Stage mood class (Slide 27 step 2 switches smoothly to mood-dark over full-bleed archival flags photo!)
     const activeMood = (slide.num === 27 && curStep >= 2) ? "mood-dark" : (slide.mood || "mood-dark");
@@ -2332,6 +2291,17 @@
       // Bind prologue start button if Slide 0
       const startBtn = document.getElementById("btn-prologue-start");
       if (startBtn) startBtn.addEventListener("click", () => goToSlide(1, 0));
+    }
+
+    if (slide.num === 2) {
+      visualStage.querySelector(".brain-base-pose").style.visibility = curStep === 0 ? "visible" : "hidden";
+    }
+    if (slide.num === 18) {
+      window.XianArrivals.sync(visualStage, curStep, animateScene, {
+        next: stepNext,
+        restart: () => goToSlide(curIdx, 0),
+        showPerson: showArrivalPerson
+      });
     }
 
     // Special In-Place Beat Transitions (Zero-Flash Choreography)
@@ -2536,6 +2506,7 @@
       closeJumpPopover();
       return;
     }
+    if (SLIDES[curIdx].num === 18 && e.code === "Space" && e.target.closest?.(".arrivals-controls button, .arrivals-stage button")) return;
     if (e.code === "Space" || e.key === "ArrowRight") {
       e.preventDefault();
       stepNext();
@@ -2570,7 +2541,8 @@
     "assets/scale_stand.webp", "assets/scale_beam.webp", "assets/scale_pan_left.webp", "assets/scale_pan_right.webp",
     "assets/scale_ne_map.webp", "assets/scale_cks_shout.webp", "assets/yanan_secret_duo.webp",
     "assets/hist_zxl_portrait.webp", "assets/bg_09_cave.webp",
-    "assets/bg_01_luoyang.webp", "assets/prop_shou_plaque.webp", "assets/prop_shou_table.webp", "assets/prop_peach_a.webp", "assets/prop_gift_box.webp",
+    "assets/bg_01_luoyang.webp", "assets/prop_shou_plaque.webp", "assets/luoyang_gifts.png", "assets/cks_brain_cutaway.png",
+    ...window.XianArrivals.assets,
     "assets/zxl_hold_gift.webp", "assets/zxl_droop.webp", "assets/cks_smug.webp", "assets/cks_hand_refuse.webp",
     "assets/yhc_stand.webp", "assets/zxl_awkward.webp", "assets/cks_angry_full.webp", "assets/hist_xian_trio.webp",
     "assets/bg_05_huaqing_d.webp", "assets/zxl_half_plead.webp", "assets/zxl_half_tears.webp", "assets/cks_half_forehead.webp",
