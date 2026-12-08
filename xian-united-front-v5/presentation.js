@@ -137,10 +137,39 @@
     return [(x - meta.xMin) * meta.scale, (meta.yMax - y) * meta.scale];
   }
 
+  // Exact GIS-aligned Ming Great Wall polyline (Shaanxi -> Shanxi -> Hebei/Yanshan -> Shanhaiguan on Bohai Sea)
+  const DEFAULT_GREAT_WALL_D =
+    "M581.1,402.7 L588.5,403.1 L599.1,401.1 L600.8,393.2 L605.7,396.3 L606.6,392.3 L609.9,382.2 L610.2,378.0 " +
+    "L622.1,369.6 L623.7,363.6 L629.5,366.5 L634.4,366.4 L639.9,362.6 L645.9,364.6 L654.1,348.3 L659.7,350.3 " +
+    "L666.7,345.5 L670.3,345.0 L673.9,347.2 L680.3,345.1 L684.4,342.2 L684.4,338.8 L687.4,344.3 L692.5,349.4 " +
+    "L692.3,355.1 L697.6,355.6 L698.2,361.6 L703.8,362.4 L707.1,360.9 L708.3,353.0 L729.9,341.3 L730.7,339.1 " +
+    "L738.1,340.3 L733.7,344.1 L735.8,348.8 L742.5,349.6 L753.9,344.8 L759.9,349.8 L766.3,350.6 L773.2,350.5 " +
+    "L774.9,347.6 L779.5,347.2 L782.7,352.1";
+
+  function measureTextPx(str, cjkPx) {
+    let total = 0;
+    for (const ch of String(str || "")) {
+      total += ch.charCodeAt(0) > 255 ? cjkPx : cjkPx * 0.58;
+    }
+    return total;
+  }
+
+  let gisSeq = 0;
+
   function renderGISMapSVG(cfg) {
-    // cfg: { viewBox: "x y w h", occ: [], focus: [], ccp: [], kmt: [], arrows: [], pins: [], showGW: bool, showSMR: bool }
+    // cfg: { viewBox, occ, occStep1, occSunCenter, occSunRadius, focus, ccp, kmt, arrows, pins, warFlags, showGW, gwLabel, showSMR, containerWidth, containerHeight }
+    gisSeq += 1;
     const vb = cfg.viewBox || "450 80 650 580";
+    const vbParts = vb.trim().split(/\s+/).map(Number);
+    const vbW = vbParts[2] || 650;
+    const vbH = vbParts[3] || 580;
+    const cW = cfg.containerWidth || 1600;
+    const cH = cfg.containerHeight || 900;
+    // Exact SVG units per rendered pixel (accounts for preserveAspectRatio="xMidYMid slice")
+    const u = 1 / Math.max(cW / vbW, cH / vbH);
+
     const occSet = new Set(cfg.occ || []);
+    const occStep1Set = new Set(cfg.occStep1 || []);
     const focusSet = new Set(cfg.focus || []);
     const ccpSet = new Set(cfg.ccp || []);
     const kmtSet = new Set(cfg.kmt || []);
@@ -151,19 +180,68 @@
 
     const provPaths = GIS.provinces.map((p) => {
       let cls = "gis-prov";
-      if (occSet.has(p.id)) cls += " occ";
-      else if (focusSet.has(p.id)) cls += " focus";
-      else if (ccpSet.has(p.id)) cls += " ccp";
-      else if (kmtSet.has(p.id)) cls += " kmt";
-      return `<path d="${p.d}" class="${cls}" />`;
+      if (!occSet.has(p.id)) {
+        if (focusSet.has(p.id)) cls += " focus";
+        else if (ccpSet.has(p.id)) cls += " ccp";
+        else if (kmtSet.has(p.id)) cls += " kmt";
+      }
+      return `<path d="${p.d}" data-prov-id="${p.id}" class="${cls}" />`;
     }).join("");
 
+    // Rising Sun War Flag (旭日軍旗間線) Clipped Directly Inside Occupied Territories
+    const rayAngles = Array.from({ length: 16 }, (_, i) => i * 22.5);
+    const [sunX, sunY] = cfg.occSunCenter || [846, 258];
+    const sunR = cfg.occSunRadius || 27;
+    const occProvsBase = GIS.provinces.filter((p) => occSet.has(p.id));
+    const occProvsStep1 = GIS.provinces.filter((p) => occStep1Set.has(p.id));
+    const clipBaseId = `occ-flag-base-${gisSeq}`;
+    const clipStep1Id = `occ-flag-step1-${gisSeq}`;
+
+    const warFlagRaysArtwork = `
+      <rect x="-400" y="-400" width="2200" height="1800" fill="#f7eed8" />
+      <g transform="translate(${sunX}, ${sunY})">
+        ${rayAngles.map((ang) => `<polygon points="0,0 -88.6,-900 88.6,-900" transform="rotate(${ang})" fill="#c42217" opacity="0.82" />`).join("")}
+        <circle cx="0" cy="0" r="${sunR}" fill="#bd1d13" />
+      </g>
+    `;
+
+    const occBaseSVG = occProvsBase.length
+      ? `
+        <g class="gis-occ-flag-zone">
+          <g clip-path="url(#${clipBaseId})">${warFlagRaysArtwork}</g>
+          ${occProvsBase.map((p) => `<path d="${p.d}" fill="none" stroke="#6e120c" stroke-width="${(2.3 * u).toFixed(2)}" stroke-linejoin="round" />`).join("")}
+        </g>
+      `
+      : "";
+
+    const occStep1SVG = occProvsStep1.length
+      ? `
+        <g class="gis-occ-flag-zone-step1" data-step="1">
+          <g clip-path="url(#${clipStep1Id})">${warFlagRaysArtwork}</g>
+          ${occProvsStep1.map((p) => `<path d="${p.d}" fill="none" stroke="#6e120c" stroke-width="${(2.3 * u).toFixed(2)}" stroke-linejoin="round" />`).join("")}
+        </g>
+      `
+      : "";
+
     const rivers = (GIS.rivers || []).map((r) =>
-      `<path d="${r.d}" fill="none" stroke="#5c8ca8" stroke-width="1.2" opacity="0.6" />`
+      `<path d="${r.d}" fill="none" stroke="#5c8ca8" stroke-width="${(2.6 * u).toFixed(2)}" opacity="0.58" />`
     ).join("");
 
+    const gwSources = (GIS.greatWall && GIS.greatWall.length) ? GIS.greatWall : [DEFAULT_GREAT_WALL_D];
     const gw = cfg.showGW
-      ? (GIS.greatWall || []).map((d) => `<path d="${d}" fill="none" stroke="#5a3820" stroke-width="2.4" stroke-dasharray="6 3" />`).join("")
+      ? gwSources.map((d) => `
+          <g class="gis-great-wall">
+            <path d="${d}" fill="none" stroke="rgba(249,243,228,0.9)" stroke-width="${(8.6 * u).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="${d}" fill="none" stroke="#4a3019" stroke-width="${(4.4 * u).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="${d}" fill="none" stroke="#3b2411" stroke-width="${(7.8 * u).toFixed(2)}" stroke-dasharray="${(4.2 * u).toFixed(2)} ${(7.2 * u).toFixed(2)}" />
+            <path d="${d}" fill="none" stroke="#deb162" stroke-width="${(1.8 * u).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        `).join("") + (cfg.gwLabel ? `
+          <g transform="translate(${cfg.gwLabel.x}, ${cfg.gwLabel.y}) rotate(${cfg.gwLabel.rot || 0})">
+            <rect x="${(-52 * u).toFixed(2)}" y="${(-13 * u).toFixed(2)}" width="${(104 * u).toFixed(2)}" height="${(24 * u).toFixed(2)}" rx="${(2 * u).toFixed(2)}" fill="rgba(246,236,214,0.92)" stroke="#4a3019" stroke-width="${(1.5 * u).toFixed(2)}" />
+            <text x="0" y="${(5 * u).toFixed(2)}" text-anchor="middle" fill="#4a3019" font-family="'Noto Serif TC', serif" font-size="${(16 * u).toFixed(2)}" font-weight="900" letter-spacing="${(1.5 * u).toFixed(2)}">萬里長城</text>
+          </g>
+        ` : "")
       : "";
 
     const smr = cfg.showSMR
@@ -176,11 +254,48 @@
 
     const provLabels = GIS.provinces
       .filter((p) => labelProvs.has(p.id))
-      .map((p) => `<text x="${p.cx}" y="${p.cy}" text-anchor="middle" class="gis-prov-lbl">${p.name_28_45}</text>`)
+      .map((p) => `<text x="${p.cx}" y="${p.cy}" text-anchor="middle" class="gis-prov-lbl" style="font-size:${(21 * u).toFixed(2)}px; stroke-width:${(4.8 * u).toFixed(2)}px;">${p.name_28_45}</text>`)
       .join("");
 
+    const warFlags = (cfg.warFlags || []).map((wf, idx) => {
+      const [fx, fy] = (wf.x !== undefined && wf.y !== undefined) ? [wf.x, wf.y] : projectLonLat(wf.lon, wf.lat);
+      const sc = u * (wf.scale || 1);
+      const clipId = `wf-clip-${gisSeq}-${idx}`;
+      const stepAttr = wf.step !== undefined ? `data-step="${wf.step}"` : "";
+      const clothPath = "M 1.5,-80 C 24,-87 48,-72 72,-79 L 70,-33 C 47,-26 24,-41 1.5,-34 Z";
+      const raysSVG = rayAngles.map((ang) =>
+        `<polygon points="0,0 -4.8,-58 4.8,-58" transform="rotate(${ang})" fill="#b91d14" />`
+      ).join("");
+      return `
+        <g transform="translate(${fx.toFixed(1)}, ${fy.toFixed(1)})">
+          <g transform="scale(${sc.toFixed(4)})">
+            <g class="gis-war-flag" ${stepAttr}>
+              <defs>
+                <clipPath id="${clipId}"><path d="${clothPath}" /></clipPath>
+              </defs>
+              <ellipse cx="4" cy="2" rx="22" ry="6.5" fill="rgba(22, 15, 11, 0.36)" />
+              <g transform="rotate(-9)">
+                <path d="${clothPath}" transform="translate(4, 5)" fill="rgba(20, 14, 10, 0.42)" />
+                <path d="${clothPath}" fill="#fcf7eb" stroke="#fcf7eb" stroke-width="6.5" stroke-linejoin="round" />
+                <g clip-path="url(#${clipId})">
+                  <rect x="-10" y="-95" width="96" height="75" fill="#f6ecd5" />
+                  <g transform="translate(29, -56.5)">
+                    ${raysSVG}
+                    <circle cx="0" cy="0" r="11.2" fill="#b91d14" />
+                  </g>
+                </g>
+                <path d="${clothPath}" fill="none" stroke="#241a13" stroke-width="1.9" stroke-linejoin="round" />
+                <rect x="-2.4" y="-83" width="4.8" height="86" rx="2" fill="#633c1d" stroke="#1e150f" stroke-width="1.6" />
+                <circle cx="0" cy="-86.5" r="5.2" fill="#eab949" stroke="#1e150f" stroke-width="1.6" />
+              </g>
+            </g>
+          </g>
+        </g>
+      `;
+    }).join("");
+
     const arrows = (cfg.arrows || []).map((a, idx) => {
-      const pts = a.pts.map(([lo, la]) => projectLonLat(lo, la));
+      const pts = a.pts.map((pt) => Array.isArray(pt) ? projectLonLat(pt[0], pt[1]) : [pt.x, pt.y]);
       let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
       if (pts.length === 2) {
         const mx = (pts[0][0] + pts[1][0]) / 2 + (a.curveX || 0);
@@ -189,25 +304,103 @@
       } else {
         for (let i = 1; i < pts.length; i++) d += ` L${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)}`;
       }
-      const color = a.color || "#d92b1e";
-      return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${a.width || 3.8}" stroke-linecap="round" marker-end="url(#arr-${color === '#1d4d8c' ? 'blue' : 'red'})" class="gis-anim-arrow" data-idx="${idx}" />`;
+      const color = a.color || "#b3180e";
+      const sw = (a.pxWidth ? a.pxWidth * u : (a.width || 4.2)).toFixed(2);
+      const inkW = (Number(sw) + 8.4 * u).toFixed(2);
+      const haloW = (Number(sw) + 5.6 * u).toFixed(2);
+      const stepAttr = a.step !== undefined ? `data-step="${a.step}"` : "";
+      let badgeSVG = "";
+      if (a.badge) {
+        const [bx, by] = (a.badge.x !== undefined) ? [a.badge.x, a.badge.y] : projectLonLat(a.badge.lon, a.badge.lat);
+        const bText = a.badge.text;
+        const bw = (measureTextPx(bText, 19) + 22) * u;
+        const bh = 30 * u;
+        badgeSVG = `
+          <g transform="translate(${bx.toFixed(1)}, ${by.toFixed(1)})">
+            <rect x="${(-bw / 2 + 3 * u).toFixed(2)}" y="${(-bh / 2 + 3 * u).toFixed(2)}" width="${bw.toFixed(2)}" height="${bh.toFixed(2)}" fill="rgba(18,13,10,0.45)" />
+            <rect x="${(-bw / 2).toFixed(2)}" y="${(-bh / 2).toFixed(2)}" width="${bw.toFixed(2)}" height="${bh.toFixed(2)}" fill="#a81b12" stroke="#f7ebd2" stroke-width="${(1.8 * u).toFixed(2)}" />
+            <text x="0" y="${(6.5 * u).toFixed(2)}" text-anchor="middle" fill="#fff8eb" font-family="'Noto Serif TC', serif" font-size="${(18.5 * u).toFixed(2)}" font-weight="900">${bText}</text>
+          </g>
+        `;
+      }
+      return `
+        <g class="gis-arrow-group" ${stepAttr}>
+          <path d="${d}" fill="none" stroke="rgba(32,22,16,0.55)" stroke-width="${inkW}" stroke-linecap="round" />
+          <path d="${d}" fill="none" stroke="rgba(252,247,235,0.96)" stroke-width="${haloW}" stroke-linecap="round" />
+          <path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" marker-end="url(#arr-${color === '#1d4d8c' ? 'blue' : 'red'})" class="gis-anim-arrow" data-idx="${idx}" />
+          ${badgeSVG}
+        </g>
+      `;
     }).join("");
 
+    // Clean 1930s Republic Parchment & Ink Cartographic Callout Plaques
     const pins = (cfg.pins || []).map((pin) => {
-      const [x, y] = projectLonLat(pin.lon, pin.lat);
-      const col = pin.color || "#e0341e";
+      const [x, y] = (pin.x !== undefined && pin.y !== undefined) ? [pin.x, pin.y] : projectLonLat(pin.lon, pin.lat);
+      const kind = pin.kind || (pin.color === "#1d4d8c" ? "city" : "incident");
       const dx = pin.dx || 0;
-      const dy = pin.dy || -16;
-      const fSize = pin.fontSize || 16.5;
-      const boxW = pin.label.length * (fSize + 2.5) + 22;
-      const boxH = fSize + 14;
+      const dy = pin.dy || -18;
+      const stepAttr = pin.step !== undefined ? `data-step="${pin.step}"` : "";
+
+      const theme = kind === "pass"
+        ? { accent: "#6b3414", face: "#f6e7c4", border: "#332010", text: "#21160d", tagText: "#ffe9a6" }
+        : kind === "city"
+          ? { accent: "#1d4470", face: "#fbf4e3", border: "#201a15", text: "#1a1612", tagText: "#f8f3e6" }
+          : { accent: "#b31d14", face: "#fbf4e3", border: "#241914", text: "#1f1612", tagText: "#fff7ea" };
+
+      const fPx = pin.screenFont || 23;
+      const tagPx = 18;
+      const padX = 16;
+      const labelW = measureTextPx(pin.label, fPx) + padX * 2;
+      const tagW = pin.tag ? (measureTextPx(pin.tag, tagPx) + 20) : 8;
+      const totalW = (tagW + labelW) * u;
+      const boxH = (fPx + 17) * u;
+      const leftX = -totalW / 2;
+      const topY = -boxH / 2;
+
+      const dist = Math.hypot(dx, dy);
+      const leaderSVG = dist > 14 * u
+        ? `<line x1="0" y1="0" x2="${dx.toFixed(1)}" y2="${dy.toFixed(1)}" stroke="rgba(250,244,230,0.9)" stroke-width="${(4.6 * u).toFixed(2)}" stroke-linecap="round" />
+           <line x1="0" y1="0" x2="${dx.toFixed(1)}" y2="${dy.toFixed(1)}" stroke="${theme.border}" stroke-width="${(2.0 * u).toFixed(2)}" stroke-linecap="round" />`
+        : "";
+
+      let markerSVG = "";
+      if (kind === "pass") {
+        // Simple, crisp cartographic pass node on the Great Wall
+        const s = (8.8 * u).toFixed(2);
+        const sIn = (3.8 * u).toFixed(2);
+        markerSVG = `
+          <rect x="${-s}" y="${-s}" width="${(17.6 * u).toFixed(2)}" height="${(17.6 * u).toFixed(2)}" fill="#f6e7c4" stroke="#332010" stroke-width="${(2.6 * u).toFixed(2)}" />
+          <rect x="${-sIn}" y="${-sIn}" width="${(7.6 * u).toFixed(2)}" height="${(7.6 * u).toFixed(2)}" fill="#7a3214" />
+        `;
+      } else if (kind === "city") {
+        markerSVG = `
+          <circle cx="0" cy="0" r="${(9.2 * u).toFixed(2)}" fill="#fbf5e6" stroke="#1d4470" stroke-width="${(2.6 * u).toFixed(2)}" />
+          <circle cx="0" cy="0" r="${(3.8 * u).toFixed(2)}" fill="#1d4470" />
+        `;
+      } else {
+        markerSVG = `
+          ${pin.pulse ? `<circle cx="0" cy="0" r="${(18 * u).toFixed(2)}" class="gis-pulse-ring" />` : ""}
+          <circle cx="0" cy="0" r="${(9.8 * u).toFixed(2)}" fill="#fbf5e6" stroke="#b31d14" stroke-width="${(2.8 * u).toFixed(2)}" />
+          <circle cx="0" cy="0" r="${(4.5 * u).toFixed(2)}" fill="#b31d14" />
+        `;
+      }
+
+      const tagBlockWidth = tagW * u;
+      const labelCenterX = leftX + tagBlockWidth + (labelW * u) / 2;
+
       return `
-        <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
-          ${pin.pulse ? `<circle cx="0" cy="0" r="15" class="gis-pulse-ring" />` : ""}
-          <circle cx="0" cy="0" r="6" fill="${col}" stroke="#ffffff" stroke-width="2.2" />
+        <g class="gis-pin-callout" ${stepAttr} transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+          ${leaderSVG}
+          ${markerSVG}
           <g transform="translate(${dx}, ${dy})">
-            <rect x="${-boxW / 2}" y="${-boxH + 4}" width="${boxW}" height="${boxH}" rx="4" fill="#141311" stroke="#efb92e" stroke-width="1.5" />
-            <text x="0" y="${-boxH / 2 + 10}" text-anchor="middle" fill="#f5f1e6" font-family="Noto Sans TC, sans-serif" font-size="${fSize}" font-weight="800">${pin.label}</text>
+            <rect x="${(leftX + 4.5 * u).toFixed(2)}" y="${(topY + 4.5 * u).toFixed(2)}" width="${totalW.toFixed(2)}" height="${boxH.toFixed(2)}" fill="rgba(18, 13, 9, 0.48)" />
+            <rect x="${leftX.toFixed(2)}" y="${topY.toFixed(2)}" width="${totalW.toFixed(2)}" height="${boxH.toFixed(2)}" fill="${theme.face}" stroke="${theme.border}" stroke-width="${(2.3 * u).toFixed(2)}" />
+            <rect x="${leftX.toFixed(2)}" y="${topY.toFixed(2)}" width="${tagBlockWidth.toFixed(2)}" height="${boxH.toFixed(2)}" fill="${theme.accent}" />
+            ${pin.tag ? `
+              <line x1="${(leftX + tagBlockWidth).toFixed(2)}" y1="${topY.toFixed(2)}" x2="${(leftX + tagBlockWidth).toFixed(2)}" y2="${(topY + boxH).toFixed(2)}" stroke="${theme.border}" stroke-width="${(1.8 * u).toFixed(2)}" />
+              <text x="${(leftX + tagBlockWidth / 2).toFixed(2)}" y="${(tagPx * 0.36 * u).toFixed(2)}" text-anchor="middle" fill="${theme.tagText}" font-family="'Noto Serif TC', serif" font-size="${(tagPx * u).toFixed(2)}" font-weight="900">${pin.tag}</text>
+            ` : ""}
+            <text x="${labelCenterX.toFixed(2)}" y="${(fPx * 0.36 * u).toFixed(2)}" text-anchor="middle" fill="${theme.text}" font-family="'Noto Serif TC', serif" font-size="${(fPx * u).toFixed(2)}" font-weight="900">${pin.label}</text>
           </g>
         </g>
       `;
@@ -217,26 +410,31 @@
       <div class="gis-stage-box">
         <svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice">
           <defs>
-            <radialGradient id="gisOcean" cx="55%" cy="48%" r="70%">
-              <stop offset="0%" stop-color="#d5e3ea" />
-              <stop offset="100%" stop-color="#adc4d2" />
+            <radialGradient id="gisOcean" cx="58%" cy="50%" r="72%">
+              <stop offset="0%" stop-color="#d2e0e8" />
+              <stop offset="100%" stop-color="#a6becd" />
             </radialGradient>
-            <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d92b1e" />
+            ${occProvsBase.length ? `<clipPath id="${clipBaseId}">${occProvsBase.map((p) => `<path d="${p.d}" />`).join("")}</clipPath>` : ""}
+            ${occProvsStep1.length ? `<clipPath id="${clipStep1Id}">${occProvsStep1.map((p) => `<path d="${p.d}" />`).join("")}</clipPath>` : ""}
+            <marker id="arr-red" viewBox="0 0 10 10" refX="7.2" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b3180e" />
             </marker>
-            <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="7.2" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4d8c" />
             </marker>
           </defs>
           <rect x="-500" y="-500" width="2400" height="2000" fill="url(#gisOcean)" />
-          <path d="${GIS.landPath}" fill="#e2dac8" stroke="#8a7f6f" stroke-width="0.9" />
+          <path d="${GIS.landPath}" fill="#e2d9c5" stroke="#857968" stroke-width="${(2.2 * u).toFixed(2)}" />
           ${provPaths}
+          ${occBaseSVG}
+          ${occStep1SVG}
           ${rivers}
           ${jidong}
           ${gw}
           ${smr}
           ${provLabels}
           ${arrows}
+          ${warFlags}
           ${pins}
         </svg>
       </div>
@@ -371,40 +569,112 @@
       },
       render(elVis, elNar) {
         elVis.innerHTML = renderGISMapSVG({
-          viewBox: "540 70 550 430",
-          occ: ["heilongjiang", "jilin", "liaoning", "jehol"],
-          focus: ["hebei", "chahaer"],
-          labels: ["jilin", "jehol", "chahaer", "suiyuan", "hebei", "shanxi", "shandong"],
-          showGW: false,
+          viewBox: "495 132 560 315",
+          occ: ["heilongjiang", "jilin", "liaoning"],
+          occStep1: ["jehol"],
+          occSunCenter: [846, 258],
+          occSunRadius: 27,
+          focus: ["jehol", "hebei", "chahaer"],
+          labels: ["liaoning", "jehol", "suiyuan", "hebei", "shanxi", "shandong"],
+          showGW: true,
+          gwLabel: { x: 622, y: 368, rot: -16 },
           showSMR: false,
           showJidong: false,
           arrows: [
-            { pts: [[123.43, 41.8], [119.75, 40.0]], curveY: -14, color: "#d92b1e", width: 5.0 },
-            { pts: [[119.75, 40.0], [117.2, 39.1]], curveY: 12, color: "#d92b1e", width: 4.6 }
+            { pts: [[123.43, 41.8], { x: 791.0, y: 344.5 }], curveY: -8, color: "#b3180e", pxWidth: 9.5, step: 1 },
+            {
+              pts: [{ x: 773.5, y: 353.8 }, [117.35, 38.82]],
+              curveY: 8,
+              color: "#b3180e",
+              pxWidth: 9.5,
+              step: 1,
+              badge: { x: 753, y: 391, text: "1933年後・推進關內" }
+            }
           ],
           pins: [
-            { lon: 123.43, lat: 41.8, label: "瀋陽（九一八）", pulse: true, dx: 46, dy: -22, fontSize: 18 },
-            { lon: 119.75, lat: 40.0, label: "山海關", color: "#141311", dx: 54, dy: 38, fontSize: 18 },
-            { lon: 116.4, lat: 39.9, label: "北平", color: "#1d4d8c", dx: -38, dy: -20, fontSize: 18 }
+            { lon: 123.43, lat: 41.8, kind: "incident", label: "瀋陽（九一八）", pulse: true, dx: 58, dy: -12, screenFont: 24 },
+            { x: 781.8, y: 350.8, kind: "pass", label: "山海關", dx: 48, dy: 28, screenFont: 24 },
+            { lon: 116.4, lat: 39.9, kind: "city", label: "北平", dx: -42, dy: -17, screenFont: 24 }
           ]
         });
         elNar.innerHTML = `
-          <div style="position:absolute; left:0; right:0; bottom:0; height:150px; background:linear-gradient(to top, rgba(12,12,14,0.72) 0%, rgba(12,12,14,0) 100%); pointer-events:none; z-index:18;"></div>
-          ${hangingPlaqueHTML({ date: "1931.9.18", place: "中國東北", style: "right: 48px;", alert: true, step: 0 })}
+          <div style="position:absolute; left:0; right:0; bottom:0; height:145px; background:linear-gradient(to top, rgba(12,12,14,0.68) 0%, rgba(12,12,14,0) 100%); pointer-events:none; z-index:18;"></div>
+
+          <!-- 右上進取版大型舞台吊牌（第 0 拍亮 1931 九一八，第 1 拍展開 1933 推進關內副牌） -->
+          <div class="hanging-date-plaque is-hero" data-step="0" data-anim="drop-plaque" style="right: 44px;">
+            <div class="hdp-cords" aria-hidden="true"><span></span><span></span></div>
+            <div class="hdp-board is-alert">
+              <div class="hdp-hero-kicker">
+                <span>侵華起點・九一八事變</span>
+                <span class="hdp-hero-kicker-tag">民國二十年</span>
+              </div>
+              <div class="hdp-hero-main">
+                <span class="hdp-hero-year">1931</span>
+                <div class="hdp-hero-md">
+                  <span class="hdp-hero-day">9月18日</span>
+                  <span class="hdp-hero-loc">中國東北・瀋陽</span>
+                </div>
+              </div>
+            </div>
+            <div class="hdp-hero-subbar" data-step="1" data-anim="rush-right">
+              <span class="sub-yr">1933年後</span>
+              <span>越過長城 ➔ 向山海關以內推進</span>
+            </div>
+          </div>
+
           <div class="juice-slide-header pos-br">
             <span class="jsh-num" style="color:#efb92e;">01</span>
             <h2 class="jsh-title" style="color:#f5f1e6; text-shadow:0 5px 24px rgba(0,0,0,0.85);">日本侵華</h2>
           </div>
+
+          <!-- 左上主文卡：第 0 拍先出「國共分裂→內戰→乘機侵華」引子，第 1 拍接九一八與入關進程 -->
           ${buildCard({
-            posStyle: "left: 48px; top: 126px; width: 730px;",
+            posStyle: "left: 44px; top: 82px; width: 675px;",
             cut: "cut-a",
             backing: "backing-vermilion",
-            meta: "1931年9月18日後｜中國東北",
-            paragraphs: [
-              "<span class='hl-red nw'>九一八事變</span>後，日本侵佔東北，<br/>並於<span class='nw'>1933年後</span>逐步向<span class='hl-ochre nw'>山海關以內</span>推進。"
-            ],
-            step: 1
+            extraHTML: `
+              <div class="date-chip-row" style="margin-bottom:14px;">
+                <span class="date-chip">1927 國共分裂・內戰</span>
+                <span class="date-chip is-red">1931 日本乘機侵華</span>
+              </div>
+              <p class="card-body-p">國共分裂後，中國陷入內戰，日本<span class='hl-red nw'>乘機侵華。</span></p>
+              <p class="card-body-p" data-step="1"><span class='hl-red nw'>九一八事變</span>後，日本侵佔東北，並於<span class='nw'>1933年後</span>逐步向<span class='hl-ochre nw'>山海關以內</span><span class='nw'>推進。</span></p>
+            `,
+            step: 0
           })}
+
+          <!-- 左下復古軍事地圖圖例 -->
+          <div class="gis-map-legend">
+            <span class="gml-title">地圖圖例</span>
+            <span class="gml-item">
+              <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true">
+                <rect x="2" y="2" width="24" height="16" fill="#f6ecd5" stroke="#231a14" stroke-width="1.6"/>
+                <g transform="translate(11,10)" fill="#b91d14">
+                  <polygon points="0,0 -1.6,-9 1.6,-9"/><polygon points="0,0 -1.6,-9 1.6,-9" transform="rotate(45)"/>
+                  <polygon points="0,0 -1.6,-9 1.6,-9" transform="rotate(90)"/><polygon points="0,0 -1.6,-9 1.6,-9" transform="rotate(135)"/>
+                  <polygon points="0,0 -1.6,-9 1.6,-9" transform="rotate(180)"/><polygon points="0,0 -1.6,-9 1.6,-9" transform="rotate(225)"/>
+                  <polygon points="0,0 -1.6,-9 1.6,-9" transform="rotate(270)"/><polygon points="0,0 -1.6,-9 1.6,-9" transform="rotate(315)"/>
+                  <circle cx="0" cy="0" r="3.6"/>
+                </g>
+              </svg>
+              <span>日軍佔領區</span>
+            </span>
+            <span class="gml-item">
+              <svg width="30" height="18" viewBox="0 0 30 18" aria-hidden="true">
+                <line x1="2" y1="11" x2="28" y2="11" stroke="#4a3019" stroke-width="4"/>
+                <line x1="2" y1="9" x2="28" y2="9" stroke="#3b2411" stroke-width="7" stroke-dasharray="4 5"/>
+                <line x1="2" y1="11" x2="28" y2="11" stroke="#deb162" stroke-width="1.6"/>
+              </svg>
+              <span>萬里長城・山海關</span>
+            </span>
+            <span class="gml-item">
+              <svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true">
+                <line x1="2" y1="8" x2="21" y2="8" stroke="#c41e14" stroke-width="4" stroke-linecap="round"/>
+                <polygon points="19,3 27,8 19,13" fill="#c41e14"/>
+              </svg>
+              <span>日軍推進方向</span>
+            </span>
+          </div>
         `;
       }
     },
@@ -1494,8 +1764,8 @@
                 { pts: [[108.94, 34.26], [118.78, 32.06]], curveY: -45, color: "#1d4d8c", width: 5.2 }
               ],
               pins: [
-                { lon: 108.94, lat: 34.26, label: "12.25 離開西安", color: "#d92b1e", dx: -10, dy: -22, fontSize: 17 },
-                { lon: 118.78, lat: 32.06, label: "12.26 抵達南京", color: "#1d4d8c", pulse: true, dx: 0, dy: 30, fontSize: 16 }
+                { lon: 108.94, lat: 34.26, kind: "incident", tag: "12.25", label: "離開西安", dx: -12, dy: -24 },
+                { lon: 118.78, lat: 32.06, kind: "city", tag: "12.26", label: "抵達南京", pulse: true, dx: 58, dy: 14 }
               ]
             })}
           </div>
@@ -1686,7 +1956,7 @@
           </div>
         `;
         elNar.innerHTML = `
-          ${hangingPlaqueHTML({ date: "1937.7.7", place: "北平・盧溝橋", style: "left: 52px; top: 146px;", alert: true, step: 0 })}
+          ${hangingPlaqueHTML({ date: "1937.7.7", place: "北平・盧溝橋", style: "left: 332px;", alert: true, step: 0 })}
           <div class="juice-slide-header pos-bl">
             <span class="jsh-num">24</span>
             <h2 class="jsh-title">七七事變</h2>
@@ -1696,10 +1966,12 @@
             <div class="framed-photo-inner">
               ${renderGISMapSVG({
                 viewBox: "620 220 310 240",
+                containerWidth: 460,
+                containerHeight: 255,
                 occ: ["heilongjiang", "jilin", "liaoning", "jehol"],
                 focus: ["hebei", "chahaer", "shanxi"],
                 showGW: true,
-                pins: [{ lon: 116.22, lat: 39.85, label: "宛平城・盧溝橋", pulse: true, dy: -20, fontSize: 16 }]
+                pins: [{ lon: 116.22, lat: 39.85, kind: "incident", label: "宛平城・盧溝橋", pulse: true, dy: -36, screenFont: 17 }]
               })}
             </div>
             <div class="framed-photo-cap"><span>1937.7.7 全面抗戰爆發點</span></div>
@@ -2138,15 +2410,16 @@
   });
 
   // 3. Context Emblem Drawer (日本侵華 / 中共動向 / Slide 18 人物介紹)
-  function setDrawerPhoto(photo) {
+  function setDrawerPhoto(photo, fallbackCap = "") {
     if (!ctxPhotoWrap || !ctxPhotoImg || !ctxPhotoCap) return;
-    if (photo && photo.src) {
-      ctxPhotoImg.src = photo.src;
-      ctxPhotoImg.alt = photo.caption || "";
-      ctxPhotoCap.textContent = photo.caption || "";
-      ctxPhotoWrap.dataset.zoomSrc = photo.src;
-      ctxPhotoWrap.dataset.zoomCap = photo.caption || "";
-      ctxPhotoWrap.dataset.zoomKind = photo.kind || "photo";
+    const norm = typeof photo === "string" ? { src: photo, caption: fallbackCap, kind: "photo" } : photo;
+    if (norm && norm.src) {
+      ctxPhotoImg.src = norm.src;
+      ctxPhotoImg.alt = norm.caption || "";
+      ctxPhotoCap.textContent = norm.caption || "";
+      ctxPhotoWrap.dataset.zoomSrc = norm.src;
+      ctxPhotoWrap.dataset.zoomCap = norm.caption || "";
+      ctxPhotoWrap.dataset.zoomKind = norm.kind || "photo";
       ctxPhotoWrap.style.cursor = "zoom-in";
       ctxPhotoWrap.hidden = false;
     } else {
@@ -2178,7 +2451,7 @@
     ctxYear.textContent = data.year || "";
     ctxTitle.textContent = data.title || "";
     ctxBody.textContent = data.body || "";
-    setDrawerPhoto(data.photo || null);
+    setDrawerPhoto(data.photo || null, data.photoCap || "");
     btnCtxJp.setAttribute("aria-expanded", String(kind === "jp"));
     btnCtxCcp.setAttribute("aria-expanded", String(kind === "ccp"));
     ctxDrawer.classList.add("open");
@@ -2366,6 +2639,10 @@
   }
 
   function runElementAnim(el, animType) {
+    if (typeof SVGElement !== "undefined" && el instanceof SVGElement) {
+      gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.46, ease: "power2.out" });
+      return;
+    }
     if (animType === "stamp") {
       gsap.fromTo(
         el,
@@ -2387,11 +2664,14 @@
         { opacity: 1, scale: 1, rotate: targetRot, y: 0, duration: 0.88, ease: "back.out(1.22)" }
       );
     } else if (animType === "drop-plaque") {
-      gsap.fromTo(
-        el,
-        { opacity: 0, y: -155, rotate: -4 },
-        { opacity: 1, y: 0, rotate: 0, duration: 0.78, ease: "bounce.out" }
-      );
+      gsap.timeline()
+        .fromTo(
+          el,
+          { opacity: 1, yPercent: -106, y: 0, rotate: -2.2 },
+          { opacity: 1, yPercent: 0, y: 0, rotate: 0.9, duration: 0.65, ease: "power3.out" }
+        )
+        .to(el, { rotate: -0.45, duration: 0.22, ease: "sine.inOut" })
+        .to(el, { rotate: 0, duration: 0.2, ease: "sine.out" });
     } else if (animType === "lunge") {
       gsap.fromTo(
         el,
