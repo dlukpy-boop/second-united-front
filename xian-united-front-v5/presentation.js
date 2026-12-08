@@ -703,7 +703,7 @@
       },
       render(elVis, elNar) {
         elVis.innerHTML = `
-          <div class="diorama-standee brain-base-pose" data-anim="rush-left" style="left: 4%; bottom: 0; height: 79%; z-index: 15;">
+          <div class="diorama-standee brain-base-pose" id="s02-base-pose" data-anim="rush-left" style="left: 4%; bottom: 0; height: 79%; z-index: 15; transform-origin: 54% 21%;">
             <img src="assets/cks_forehead.webp" alt="蔣介石" />
           </div>
         `;
@@ -713,7 +713,18 @@
             <h2 class="jsh-title">攘外必先安內</h2>
           </div>
 
-          <div class="brain-cutaway" data-step="1" data-anim="brain-pop">
+          <!-- 短指示線：點擊下一步時先指向蔣介石頭部，再以頭部為中心局部放大 -->
+          <svg class="s02-head-pointer" id="s02-head-pointer" viewBox="0 0 240 120" fill="none" aria-hidden="true">
+            <circle cx="24" cy="78" r="14" fill="rgba(239, 185, 46, 0.28)" stroke="#efb92e" stroke-width="2.5" />
+            <circle cx="24" cy="78" r="6" fill="#efb92e" stroke="#141311" stroke-width="2" />
+            <path id="s02-pointer-path" d="M 32 72 L 92 32 L 198 32" stroke="#141311" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="s02-pointer-path-inner" d="M 32 72 L 92 32 L 198 32" stroke="#f7cf47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="114" y="6" width="114" height="34" rx="2" fill="#141311" stroke="#f7cf47" stroke-width="2" />
+            <text x="171" y="29" text-anchor="middle" fill="#f7cf47" font-family="'Noto Serif TC', serif" font-size="18" font-weight="900" letter-spacing="2">先安內構想</text>
+          </svg>
+
+          <!-- 新版大腦圖：局部推近蔣介石頭部後對準同一位置揭示 -->
+          <div class="brain-cutaway" id="s02-brain-cutaway">
             <img src="assets/cks_brain_cutaway.png" alt="蔣介石扶額，腦內以安內、剿共等字牌呈現先安內後攘外的政策" />
           </div>
 
@@ -722,22 +733,22 @@
             caption: "蔣介石親筆「安內攘外」手稿",
             kind: "doc",
             contain: true,
-            posStyle: "right: 68px; top: 96px; width: 575px; height: 645px;",
+            posStyle: "right: 54px; top: 96px; width: 525px; height: 635px;",
             rot: 1.2,
-            medallion: { big: "國策", sub: "1931–36", cls: "ochre" },
+            medallion: { big: "國策", sub: "1931–36", cls: "ochre is-spin-hero" },
             step: 0
           })}
 
-          ${buildCard({
-            posStyle: "left: 290px; top: 418px; width: 665px;",
-            cut: "cut-b",
-            backing: "backing-ochre",
-            paragraphs: [
-              "國共分裂後，中國陷入內戰，日本<span class='nw'>乘機侵華。</span>",
-              "蔣介石堅持<span class='hl-ochre nw'>「攘外必先安內」</span>，集中兵力圍剿紅軍，對日軍的進逼<span class='nw'>一再退讓。</span>"
-            ],
-            step: 1
-          })}
+          <article class="collage-card cut-b interactive" id="s02-card" data-step="0" style="left: 486px; top: 454px; width: 615px; z-index: 25;">
+            <div class="card-stack">
+              <div class="card-shadow" aria-hidden="true"></div>
+              <div class="card-backing backing-ochre" aria-hidden="true"></div>
+              <div class="card-face">
+                <p class="card-body-p"><span class='nw'>蔣介石</span>堅持<span class='hl-ochre nw'>「攘外必先安內」</span>，集中兵力圍剿紅軍，對日軍的<span class='nw'>進逼</span><span class='nw'>一再退讓。</span></p>
+                <p class="card-body-p">日軍其後逐步向<span class='hl-red nw'>關內</span>（<span class='nw'>山海關以內</span>）<span class='nw'>推進。</span></p>
+              </div>
+            </div>
+          </article>
         `;
       }
     },
@@ -2761,9 +2772,52 @@
       if (startBtn) startBtn.addEventListener("click", () => goToSlide(1, 0));
     }
 
+    if (window._s02Tl) { window._s02Tl.kill(); window._s02Tl = null; }
     if (slide.num === 2) {
-      const basePose = visualStage.querySelector(".brain-base-pose");
-      if (basePose) basePose.style.visibility = curStep === 0 ? "visible" : "hidden";
+      const basePose = document.getElementById("s02-base-pose");
+      const pointer = document.getElementById("s02-head-pointer");
+      const brain = document.getElementById("s02-brain-cutaway");
+      const card = document.getElementById("s02-card");
+      if (basePose && pointer && brain && card) {
+        if (curStep === 0) {
+          gsap.set(basePose, { opacity: 1, visibility: "visible", scale: 1, x: 0, y: 0 });
+          gsap.set(pointer, { opacity: 0, visibility: "hidden", x: 0 });
+          gsap.set(brain, { opacity: 0, visibility: "hidden", scale: 0.9 });
+          gsap.set(card, { left: "486px", top: "454px", width: "615px", opacity: 1, x: 0 });
+        } else {
+          const tl = gsap.timeline();
+          window._s02Tl = tl;
+          tl.to(card, { opacity: 0, x: 24, duration: 0.2, ease: "power2.in" }, 0)
+            .set(card, { left: "716px", top: "454px", width: "615px" }, 0.22)
+            .fromTo(
+              pointer,
+              { opacity: 0, visibility: "visible", x: -16 },
+              { opacity: 1, visibility: "visible", x: 0, duration: 0.3, ease: "power2.out" },
+              0.08
+            )
+            .to(
+              basePose,
+              { scale: 1.56, x: 46, y: 34, duration: 0.54, ease: "power2.inOut" },
+              0.42
+            )
+            .to(pointer, { opacity: 0, duration: 0.24, ease: "power2.in" }, 0.62)
+            .set(pointer, { visibility: "hidden" }, 0.88)
+            .fromTo(
+              brain,
+              { opacity: 0, visibility: "visible", scale: 0.9 },
+              { opacity: 1, visibility: "visible", scale: 1, duration: 0.44, ease: "power2.out" },
+              0.82
+            )
+            .to(basePose, { opacity: 0, duration: 0.34, ease: "power2.out" }, 0.88)
+            .set(basePose, { visibility: "hidden" }, 1.24)
+            .fromTo(
+              card,
+              { opacity: 0, x: 28 },
+              { opacity: 1, x: 0, duration: 0.46, ease: "power3.out" },
+              1.48
+            );
+        }
+      }
     }
     if (slide.num === 18) {
       window.XianArrivals.sync(visualStage, curStep, animateScene, {
