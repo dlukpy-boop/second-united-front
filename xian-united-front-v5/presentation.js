@@ -713,7 +713,7 @@
             <h2 class="jsh-title">攘外必先安內</h2>
           </div>
 
-          <!-- 短指示線：點擊下一步時先指向蔣介石頭部，再以頭部為中心局部放大 -->
+          <button id="s02-head-hover" class="s02-head-hover" aria-label="放大蔣介石大腦圖"></button>
           <svg class="s02-head-pointer" id="s02-head-pointer" viewBox="0 0 240 120" fill="none" aria-hidden="true">
             <circle cx="24" cy="78" r="14" fill="rgba(239, 185, 46, 0.28)" stroke="#efb92e" stroke-width="2.5" />
             <circle cx="24" cy="78" r="6" fill="#efb92e" stroke="#141311" stroke-width="2" />
@@ -724,7 +724,7 @@
           </svg>
 
           <!-- 新版大腦圖：局部推近蔣介石頭部後對準同一位置揭示 -->
-          <div class="brain-cutaway" id="s02-brain-cutaway">
+          <div class="brain-cutaway" id="s02-brain-cutaway" tabindex="0" aria-label="放大蔣介石大腦圖">
             <img src="assets/cks_brain_cutaway.png" alt="蔣介石扶額，腦內以安內、剿共等字牌呈現先安內後攘外的政策" />
           </div>
 
@@ -739,7 +739,7 @@
             step: 0
           })}
 
-          <article class="collage-card cut-b interactive" id="s02-card" data-step="0" style="left: 486px; top: 454px; width: 615px; z-index: 25;">
+          <article class="collage-card cut-b interactive" id="s02-card" data-step="0" style="left: 54px; bottom: 38px; width: 720px; z-index: 25;">
             <div class="card-stack">
               <div class="card-shadow" aria-hidden="true"></div>
               <div class="card-backing backing-ochre" aria-hidden="true"></div>
@@ -2779,44 +2779,26 @@
       const brain = document.getElementById("s02-brain-cutaway");
       const card = document.getElementById("s02-card");
       if (basePose && pointer && brain && card) {
-        if (curStep === 0) {
-          gsap.set(basePose, { opacity: 1, visibility: "visible", scale: 1, x: 0, y: 0 });
-          gsap.set(pointer, { opacity: 0, visibility: "hidden", x: 0 });
-          gsap.set(brain, { opacity: 0, visibility: "hidden", scale: 0.9 });
-          gsap.set(card, { left: "486px", top: "454px", width: "615px", opacity: 1, x: 0 });
-        } else {
-          const tl = gsap.timeline();
-          window._s02Tl = tl;
-          tl.to(card, { opacity: 0, x: 24, duration: 0.2, ease: "power2.in" }, 0)
-            .set(card, { left: "716px", top: "454px", width: "615px" }, 0.22)
-            .fromTo(
-              pointer,
-              { opacity: 0, visibility: "visible", x: -16 },
-              { opacity: 1, visibility: "visible", x: 0, duration: 0.3, ease: "power2.out" },
-              0.08
-            )
-            .to(
-              basePose,
-              { scale: 1.56, x: 46, y: 34, duration: 0.54, ease: "power2.inOut" },
-              0.42
-            )
-            .to(pointer, { opacity: 0, duration: 0.24, ease: "power2.in" }, 0.62)
-            .set(pointer, { visibility: "hidden" }, 0.88)
-            .fromTo(
-              brain,
-              { opacity: 0, visibility: "visible", scale: 0.9 },
-              { opacity: 1, visibility: "visible", scale: 1, duration: 0.44, ease: "power2.out" },
-              0.82
-            )
-            .to(basePose, { opacity: 0, duration: 0.34, ease: "power2.out" }, 0.88)
-            .set(basePose, { visibility: "hidden" }, 1.24)
-            .fromTo(
-              card,
-              { opacity: 0, x: 28 },
-              { opacity: 1, x: 0, duration: 0.46, ease: "power3.out" },
-              1.48
-            );
+        gsap.set(card, { opacity: 1, x: 0 });
+        gsap.set(basePose, { opacity: 1, visibility: "visible", scale: 1, x: 0, y: 0 });
+        gsap.set(pointer, { autoAlpha: curStep > 0 ? 1 : 0 });
+        gsap.set(brain, { autoAlpha: curStep > 0 ? 1 : 0, scale: 1 });
+        if (curStep > 0) {
+          window._s02Tl = gsap.timeline()
+            .fromTo(pointer, { clipPath: "inset(0 100% 0 0)" },
+              { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" })
+            .fromTo(brain, { autoAlpha: 0, y: 12 },
+              { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" });
         }
+        const head = document.getElementById("s02-head-hover");
+        const zoomBrain = (scale) => gsap.to(brain, { scale, duration: 0.4, overwrite: "auto", ease: "power2.out" });
+        [head, brain].forEach((target) => {
+          if (!target) return;
+          target.onpointerenter = () => { if (curStep > 0) zoomBrain(1.16); };
+          target.onpointerleave = () => zoomBrain(1);
+          target.onfocus = () => { if (curStep > 0) zoomBrain(1.16); };
+          target.onblur = () => zoomBrain(1);
+        });
       }
     }
     if (slide.num === 18) {
