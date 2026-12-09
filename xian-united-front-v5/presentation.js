@@ -765,7 +765,7 @@
       inPlaceStep: true,
       render(elVis, elNar) {
         elVis.innerHTML = `
-          <div class="diorama-standee" data-anim="rush-left" style="left: 3.5%; bottom: 0; height: 78%; z-index: 15;">
+          <div class="diorama-standee" data-anim="paper-slide-left" style="left: 3.5%; bottom: 0; height: 78%; z-index: 15;">
             <img src="assets/mao_explain.webp" alt="毛澤東" />
           </div>
         `;
@@ -2717,7 +2717,7 @@
     } else if (animType === "march-logo-enter") {
       gsap.fromTo(
         el,
-        { opacity: 1, x: -930, y: 0, rotate: -3 },
+        { opacity: 1, x: 1200, y: 0, rotate: 3 },
         { opacity: 1, x: 0, y: 0, rotate: 0, duration: 0.8, ease: "power2.out", overwrite: "auto" }
       );
     } else if (animType === "paper-slide-left") {
