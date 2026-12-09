@@ -683,7 +683,7 @@
       num: 2,
       code: "02",
       chapter: "第一章　國難當前",
-      title: "攘外必先安內",
+      title: "先安內後攘外",
       mood: "mood-kmt",
       wings: [
         { style: "right: 5%; top: 8%; width: 43%; height: 79%; background: #f2efe3; clip-path: polygon(2% 1%, 99% 0%, 100% 98%, 0% 95%);" },
@@ -710,15 +710,15 @@
         elNar.innerHTML = `
           <div class="juice-slide-header pos-tl">
             <span class="jsh-num">02</span>
-            <h2 class="jsh-title">攘外必先安內</h2>
+            <h2 class="jsh-title">先安內後攘外</h2>
           </div>
 
           <button id="s02-head-hover" class="s02-head-hover" aria-label="放大蔣介石大腦圖"></button>
           <svg class="s02-head-pointer" id="s02-head-pointer" viewBox="0 0 400 220" style="width:400px; height:220px;" fill="none" aria-hidden="true">
-            <circle cx="24" cy="78" r="14" fill="rgba(239, 185, 46, 0.28)" stroke="#efb92e" stroke-width="2.5" />
-            <circle cx="24" cy="78" r="6" fill="#efb92e" stroke="#141311" stroke-width="2" />
-            <path id="s02-pointer-path" d="M 32 78 L 180 116 L 326 180" stroke="#141311" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path id="s02-pointer-path-inner" d="M 32 78 L 180 116 L 326 180" stroke="#f7cf47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="24" cy="44" r="14" fill="rgba(239, 185, 46, 0.28)" stroke="#efb92e" stroke-width="2.5" />
+            <circle cx="24" cy="44" r="6" fill="#efb92e" stroke="#141311" stroke-width="2" />
+            <path id="s02-pointer-path" d="M 32 44 L 180 100 L 326 180" stroke="#141311" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="s02-pointer-path-inner" d="M 32 44 L 180 100 L 326 180" stroke="#f7cf47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
 
           <!-- 新版大腦圖：局部推近蔣介石頭部後對準同一位置揭示 -->
@@ -816,8 +816,8 @@
         year: "1935.11 — 12",
         title: "策動「華北五省自治」",
         body: "日軍扶植「冀東防共自治政府」，企圖使河北、察哈爾、綏遠、山西、山東脫離中央，直接激起北平學生怒吼。",
-        photo: "assets/photo_students.webp",
-        photoCap: "1935年12月9日・北平愛國學生抗日救國遊行"
+        photo: "assets/jidong_government_user.webp",
+        photoCap: "冀東防共自治政府門前歷史照片"
       },
       render(elVis, elNar) {
         elVis.innerHTML = `
@@ -832,16 +832,15 @@
             <span class="jsh-num">04</span>
             <h2 class="jsh-title">一二九運動</h2>
           </div>
+          ${hangingPlaqueHTML({ date: "1935 年 12 月 9 日", place: "北平", style: "right: 52px;", step: 0 })}
           ${buildCard({
             posStyle: "right: 48px; bottom: 44px; width: 850px;",
             cut: "cut-d",
             backing: "backing-vermilion",
-            meta: "1935年12月9日｜北平",
             paragraphs: [
-              "<span class='nw'>1935年12月9日</span>，北平學生上街請願，要求政府改變<span class='hl-line nw'>「攘外必先安內」</span>政策，出兵抗日。",
-              "學生請願是當時抗日救亡運動的一環，各界亦<span class='nw'>紛紛響應。</span>"
+              "日本企圖推動<span class='hl-red nw'>華北自治</span>。北平學生上街示威，反對華北自治，要求國民政府<span class='hl-ochre nw'>停止內戰、一致抗日</span>。",
+              "一二九運動推動了各地的抗日救亡運動。"
             ],
-            quote: "「停止內戰，一致抗日！」",
             step: 1
           })}
         `;
