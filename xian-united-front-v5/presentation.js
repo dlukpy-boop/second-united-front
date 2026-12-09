@@ -983,8 +983,8 @@
               { lon: 108.94, lat: 34.26, label: "西安（東北軍・十七路軍）", emblem: "kmt", color: "#1d4d8c", dx: 48, dy: 24, fontSize: 16 }
             ]
           })}</div>
-          <div class="diorama-standee" data-anim="rush-left" style="left: 3.5%; bottom: 0; height: 67%; z-index: 18;">
-            <img src="assets/zxl_think.webp" alt="張學良沉思轉變立場" />
+          <div class="diorama-standee" data-anim="rise-shake" style="left: 3.5%; bottom: 0; height: 67%; z-index: 18;">
+            <img src="assets/zxl_crossed_arms_user.png" alt="張學良沉思轉變立場" />
           </div>
         `;
         elNar.innerHTML = `
@@ -2734,6 +2734,13 @@
         { opacity: 1, x: 1200, y: 0, rotate: 3 },
         { opacity: 1, x: 0, y: 0, rotate: 0, duration: 0.8, ease: "power2.out", overwrite: "auto" }
       );
+    } else if (animType === "rise-shake") {
+      gsap.timeline()
+        .fromTo(el, { opacity: 1, y: 780, x: 0, rotation: 0 },
+          { y: 0, duration: 1.05, ease: "power2.out" }, 0)
+        .to(el, { x: -4, rotation: -0.7, duration: 0.1 }, 0)
+        .to(el, { x: 4, rotation: 0.7, duration: 0.1, repeat: 5, yoyo: true, ease: "sine.inOut" }, 0.1)
+        .to(el, { x: 0, rotation: 0, duration: 0.25, ease: "power2.out" }, 0.7);
     } else if (animType === "paper-slide-right") {
       gsap.fromTo(el, { opacity: 1, x: 620 },
         { opacity: 1, x: 0, duration: 0.8, ease: "power2.out", overwrite: "auto" });
