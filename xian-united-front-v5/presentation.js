@@ -63,7 +63,7 @@
   function syncFuseFilm(slide, step) {
     const image = document.getElementById("fuse-animation");
     if (!image) return;
-    const src = slide.num === 12 && step >= 1 ? "assets/fuse_explosion.webp" : "assets/fuse_loop_" + (slide.num-8) + ".webp";
+    const src = "assets/fuse_loop_" + (slide.num-8) + ".webp";
     if (!image.getAttribute("src").startsWith(src)) image.src=src;
   }
 
@@ -1379,6 +1379,7 @@
           </div>
         `;
         elNar.innerHTML = `
+          <img class="s13-opening-explosion" src="assets/fuse_explosion.webp" alt="" aria-hidden="true">
           <!-- 實物雙繩木吊牌：同晚保留 1936.12.12，由「凌晨・華清池」原地換成「凌晨・驪山」 -->
           <div class="hanging-date-plaque" data-step="0" data-anim="drop-plaque" style="right: 48px;">
             <div class="hdp-cords" aria-hidden="true"><span></span><span></span></div>
