@@ -2910,7 +2910,7 @@
       }
       if (gifts8) {
         gifts8.style.height = "auto";
-        gifts8.style.width = (68 * 950 / 946 * 180 / 950) + "%";
+        gifts8.style.width = (visualStage.clientHeight * 0.68 * 180 / 946 * 1536 / 1425) + "px";
         const giftImg = gifts8.querySelector("img");
         giftImg.style.width = "100%";
         giftImg.style.height = "auto";
