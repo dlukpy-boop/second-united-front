@@ -1098,24 +1098,23 @@
         `;
         elNar.innerHTML = `
           ${fuseTimelineHTML(0)}
+          ${hangingPlaqueHTML({date:"1936 年 10 月",place:"洛陽",style:"left:52px; --symmetric-cords:1;",step:0})}
           <div class="juice-slide-header pos-bl">
             <span class="jsh-num">08</span>
             <h2 class="jsh-title">洛陽賀壽</h2>
           </div>
           ${buildCard({
-            posStyle: "left: 52px; top: 96px; width: 770px;",
+            posStyle: "left: 52px; top: 215px; width: 770px;",
             cut: "cut-a",
             backing: "backing-ochre",
-            meta: "1936年10月｜洛陽",
             paragraphs: [
-              "<span class='nw'>蔣介石</span>五十歲壽辰，各方軍政要員<span class='nw'>前往賀壽。</span>",
-              "<span class='nw'>張學良</span>藉機勸諫改變剿共政策，<span class='hl-red nw'>遭蔣嚴詞拒絕。</span>"
+              "<span class='nw'>蔣介石</span>五十歲壽辰，各方軍政要員前往賀壽，<span class='nw'>張學良</span>藉機勸諫改變剿共政策。"
             ],
             step: 0
           })}
           <div class="giant-stamp-card" data-step="1" data-anim="stamp" style="left: 52px; top: 472px;">
             <div class="giant-word-box ochre">苦諫</div>
-            <div class="giant-sub-strip">以理相勸，遭蔣拒絕。</div>
+            <div class="giant-sub-strip">張學良以理相勸，遭蔣嚴詞拒絕。</div>
           </div>
         `;
       }
