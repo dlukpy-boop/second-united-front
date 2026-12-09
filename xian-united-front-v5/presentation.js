@@ -985,6 +985,7 @@
           })}</div>
           <div class="diorama-standee" data-anim="rise-shake" style="left: 3.5%; bottom: 0; height: 83%; z-index: 18;">
             <img src="assets/zxl_crossed_arms_user.png" alt="張學良沉思轉變立場" />
+            <div class="char-tag-pill" style="bottom:14px;font-size:25px;">張學良</div>
           </div>
         `;
         elNar.innerHTML = `
@@ -1021,11 +1022,6 @@
       mood: "mood-dark",
       steps: 2,
       inPlaceStep: true,
-      ccp: {
-        year: "1936.04.09",
-        title: "延安天主堂徹夜密談",
-        body: "周恩來代表中共赴延安與親自駕機前往的張學良徹夜長談，雙方達成停止內戰、互派常駐代表及共同抗日的初步共識。"
-      },
       render(elVis, elNar) {
         elVis.innerHTML = `
           <div class="full-backdrop-wrap">
@@ -1033,6 +1029,8 @@
             <div class="full-backdrop-vignette"></div>
             <div class="diorama-standee" style="right: 3%; bottom: 0; height: 66%; z-index: 13;">
               <img src="assets/yanan_secret_duo.webp" alt="張學良與周恩來延安秘密會談" />
+              <div class="char-tag-pill" style="left:27%;bottom:20px;font-size:25px;">張學良</div>
+              <div class="char-tag-pill" style="left:74%;bottom:20px;font-size:25px;">周恩來</div>
             </div>
           </div>
         `;
@@ -1048,7 +1046,7 @@
             meta: "1936年4月｜延安",
             paragraphs: [
               "<span class='nw'>1936年4月</span>，<span class='hl-red nw'>張學良</span>與<span class='hl-red nw'>周恩來</span>在延安秘密會談，商討<span class='hl-ochre nw'>停止內戰、共同抗日</span>。",
-              "雙方同意停止衝突，互派代表。"
+              "周恩來代表中共與張學良徹夜長談，雙方達成<span class='hl-ochre'>停止衝突、互派常駐代表及共同抗日</span>的初步共識。"
             ],
             step: 1
           })}
