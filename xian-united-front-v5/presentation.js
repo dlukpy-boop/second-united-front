@@ -1122,15 +1122,15 @@
           </div>
         `;
         elNar.innerHTML = `
-            <div class="diorama-standee scene09-character" data-step="0" data-anim="paper-rise" style="left: 47%; bottom: 3%; height: 48%; z-index: 30;">
+            <div class="diorama-standee scene09-character" data-step="0" data-anim="paper-rise" style="left: 47%; bottom: 3%; height: 38.4%; z-index: 32;">
               <img src="assets/yhc_half_thinking9.png" alt="楊虎城" />
               <div class="char-tag-pill" style="left:12%;top:70%;bottom:auto;transform:none;font-size:25px;">楊虎城</div>
             </div>
-            <div class="diorama-standee scene09-character" data-step="0" data-anim="rush-left" style="left: 25%; bottom: 3%; height: 48%; z-index: 31;">
+            <div class="diorama-standee scene09-character" data-step="0" data-anim="rush-left" style="left: 25%; bottom: 3%; height: 38.4%; z-index: 31;">
               <img src="assets/zxl_half_awkward9.png" alt="張學良" />
               <div class="char-tag-pill" style="left:12%;top:70%;bottom:auto;transform:none;font-size:25px;">張學良</div>
             </div>
-            <div class="diorama-standee scene09-character" data-step="0" data-anim="paper-slide-right" style="left: 72%; bottom: 3%; height: 58%; z-index: 32;">
+            <div class="diorama-standee scene09-character" data-step="0" data-anim="paper-slide-right" style="left: 66%; bottom: 3%; height: 58%; z-index: 33;">
               <img src="assets/cks_angry9.png" alt="蔣介石軍裝督師" />
               <div class="char-tag-pill" style="left:12%;top:70%;bottom:auto;transform:none;font-size:25px;">蔣介石</div>
             </div>
@@ -1196,7 +1196,7 @@
 
 
           <button id="huaqing-info-open" aria-expanded="false" aria-controls="huaqing-info" style="position:absolute;left:52px;top:405px;z-index:35;pointer-events:auto;background:#f4e8ce;border:2px solid #302319;padding:10px 18px;font:800 25px var(--font-serif);cursor:pointer;">華清池・今昔 ＋</button>
-          <section id="huaqing-info" hidden role="dialog" aria-modal="true" aria-label="華清池介紹與今昔對照" style="position:absolute;inset:0;z-index:70;pointer-events:auto;">
+          <section id="huaqing-info" hidden role="dialog" aria-modal="true" aria-label="華清池介紹與今昔對照" style="position:absolute;inset:0;z-index:70;pointer-events:auto;transform:scale(.88);transform-origin:center;border:3px solid #3c3023;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.5);overflow:hidden;background:#f2e7cf;">
             <img src="assets/huaqing_intro_updated.png" alt="華清池景觀" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
             <button id="huaqing-info-close" style="position:absolute;right:35px;top:30px;z-index:3;font:800 24px var(--font-serif);padding:8px 16px;cursor:pointer;">關閉 ×</button>
             <div style="position:absolute;left:40px;top:45px;width:630px;box-sizing:border-box;padding:20px 24px;background:rgba(248,240,220,.94);border:2px solid #403224;box-shadow:6px 7px rgba(30,22,13,.25);color:#211b16;font:600 27px/1.5 var(--font-serif);">
