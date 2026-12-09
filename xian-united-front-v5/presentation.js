@@ -56,23 +56,58 @@
   }
 
   // Chapter 3 (Slides 08–12) Burning Fuse Bomb Countdown Timeline
+  let fuseVideo = null;
+  let fuseFrame = 0;
   function fuseTimelineHTML(activeIdx) {
     const dates = ["10月31日", "12月4日", "12月", "12月9日", "12月11日"];
-    const positions = [18, 40, 64, 84, 98];
-    const index = Math.max(0, Math.min(4, activeIdx));
-    const current = positions[index];
-    const previous = positions[Math.max(0, index - 1)];
-    return `<div class="paper-fuse" style="--burn:${current}%;--previous:${previous}%;" aria-label="兵諫倒數，${dates[index]}">
-      <div class="paper-fuse-art">
-        <div class="paper-fuse-rope">
-          <img src="assets/01_rope.png" alt="" class="paper-rope intact">
-          <img src="assets/02_charred_rope.png" alt="" class="paper-rope charred">
-          <img src="assets/03_flame.png" alt="" class="paper-flame">
-        </div>
-        <img src="assets/04_paper_bomb.png" alt="剪紙炸彈" class="paper-bomb ${index >= 3 ? "near-end" : ""}">
-      </div>
-      <div class="paper-fuse-dates">${dates.map((date, i) => `<span class="${i === index ? "active" : ""}">${date}</span>`).join("")}</div>
+    return `<div class="paper-fuse video-fuse" data-index="${activeIdx}">
+      <canvas id="fuse-film" width="640" height="360" aria-label="燃燒引信倒數"></canvas>
+      <div class="paper-fuse-dates">${dates.map((date,i)=>`<span class="${i===activeIdx?"active":""}">${date}</span>`).join("")}</div>
     </div>`;
+  }
+  function syncFuseFilm(slide, step) {
+    cancelAnimationFrame(fuseFrame);
+    if (fuseVideo) { fuseVideo.pause(); fuseVideo.removeAttribute("src"); fuseVideo.load(); }
+    const canvas = document.getElementById("fuse-film");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d", { willReadFrequently:true });
+    const video = document.createElement("video");
+    fuseVideo = video;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.src = "assets/bomb_material.mp4";
+    const index = Math.max(0, Math.min(4, slide.num - 8));
+    const starts = [0.15,1.1,2.25,3.4,4.1];
+    const explode = index === 4 && step >= 1;
+    const start = explode ? 4.65 : starts[index];
+    const end = explode ? 7.8 : Math.min(start + 0.55,4.65);
+    const paint = () => {
+      if (video.readyState >= 2 && !video.seeking) {
+        ctx.drawImage(video,0,0,640,360);
+        const frame = ctx.getImageData(0,0,640,360);
+        const pixels = frame.data;
+        for (let i=0;i<pixels.length;i+=4) {
+          const r=pixels[i], g=pixels[i+1], b=pixels[i+2];
+          const dominance = g-Math.max(r,b);
+          if (dominance > 12 && g > 55) {
+            pixels[i+3] = Math.round(255*(1-Math.min(1,(dominance-12)/32)));
+            pixels[i+1] = Math.min(g,Math.max(r,b)+12);
+          }
+        }
+        ctx.putImageData(frame,0,0);
+        if (video.currentTime >= end) {
+          if (explode) { video.pause(); return; }
+          video.currentTime = start;
+        }
+      }
+      fuseFrame=requestAnimationFrame(paint);
+    };
+    video.onloadedmetadata = () => {
+      video.currentTime=start;
+      video.play().catch(()=>{});
+      paint();
+    };
   }
 
   // Authentic Republic-Era Extra Broadsheet Newspaper Builder (Spin-In for Ch. 7–8)
@@ -1130,17 +1165,17 @@
           </div>
         `;
         elNar.innerHTML = `
-            <div class="diorama-standee" data-step="0" data-anim="paper-rise" style="left: 30%; bottom: 3%; height: 48%; z-index: 30;">
+            <div class="diorama-standee scene09-character" data-step="0" data-anim="paper-rise" style="left: 47%; bottom: 3%; height: 48%; z-index: 30;">
               <img src="assets/yhc_half_thinking9.png" alt="楊虎城" />
-              <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">楊虎城</div>
+              <div class="char-tag-pill" style="left:12%;top:70%;bottom:auto;transform:none;font-size:25px;">楊虎城</div>
             </div>
-            <div class="diorama-standee" data-step="0" data-anim="rush-left" style="left: 49%; bottom: 3%; height: 48%; z-index: 31;">
+            <div class="diorama-standee scene09-character" data-step="0" data-anim="rush-left" style="left: 25%; bottom: 3%; height: 48%; z-index: 31;">
               <img src="assets/zxl_half_awkward9.png" alt="張學良" />
-              <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">張學良</div>
+              <div class="char-tag-pill" style="left:12%;top:70%;bottom:auto;transform:none;font-size:25px;">張學良</div>
             </div>
-            <div class="diorama-standee" data-step="0" data-anim="paper-slide-right" style="left: 72%; bottom: 3%; height: 52%; z-index: 32;">
+            <div class="diorama-standee scene09-character" data-step="0" data-anim="paper-slide-right" style="left: 72%; bottom: 3%; height: 58%; z-index: 32;">
               <img src="assets/cks_angry9.png" alt="蔣介石軍裝督師" />
-              <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">蔣介石</div>
+              <div class="char-tag-pill" style="left:12%;top:70%;bottom:auto;transform:none;font-size:25px;">蔣介石</div>
             </div>
           ${fuseTimelineHTML(1)}
           ${hangingPlaqueHTML({date:"1936 年 12 月 4 日",place:"西安",style:"left:52px; --symmetric-cords:1;",step:0})}
@@ -1158,7 +1193,7 @@
             step: 0
           })}
           ${buildCard({
-            posStyle: "left: 495px; top: 185px; width: 630px;",
+            posStyle: "left: 495px; top: 205px; width: 730px;",
             cut: "cut-c",
             backing: "backing-vermilion",
             paragraphs: [
@@ -2852,6 +2887,8 @@
         showPerson: showArrivalPerson
       });
     }
+
+    syncFuseFilm(slide, curStep);
 
     // Special In-Place Beat Transitions (Zero-Flash Choreography — keeps slow-push continuous!)
     if (slide.hasScale) {

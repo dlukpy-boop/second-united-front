@@ -3012,3 +3012,8 @@ html, body {
 .paper-fuse-dates { color:#342a20;text-shadow:none; }
 .paper-fuse-dates .active { color:#b82b1f; }
 .paper-bomb.near-end { animation:none; }
+
+.video-fuse { width:580px;height:155px;padding:0 12px 10px;overflow:hidden; }
+.video-fuse canvas { display:block;width:580px;height:145px;object-fit:cover;object-position:center; }
+.video-fuse .paper-fuse-dates { position:absolute;bottom:8px;left:18px;right:18px;padding-right:0;font-size:19px; }
+.scene09-character > img { filter:drop-shadow(2px 0 0 #f6efdf) drop-shadow(-2px 0 0 #f6efdf) drop-shadow(0 2px 0 #f6efdf) drop-shadow(0 -2px 0 #f6efdf) drop-shadow(4px 7px 4px rgba(0,0,0,.35)); }
