@@ -1039,11 +1039,11 @@
             <span class="jsh-num">07</span>
             <h2 class="jsh-title">秘密會談</h2>
           </div>
+          ${hangingPlaqueHTML({date:"1936 年 4 月",place:"延安",style:"right:52px; --symmetric-cords:1;",step:0})}
           ${buildCard({
             posStyle: "left: 48px; top: 102px; width: 750px;",
             cut: "cut-b",
             backing: "backing-vermilion",
-            meta: "1936年4月｜延安",
             paragraphs: [
               "<span class='nw'>1936年4月</span>，<span class='hl-red nw'>張學良</span>與<span class='hl-red nw'>周恩來</span>在延安秘密會談，商討<span class='hl-ochre nw'>停止內戰、共同抗日</span>。",
               "周恩來代表中共與張學良徹夜長談，雙方達成<span class='hl-ochre'>停止衝突、互派常駐代表及共同抗日</span>的初步共識。"
