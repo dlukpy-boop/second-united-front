@@ -1089,7 +1089,7 @@
             <div class="diorama-standee luoyang-gifts" id="s08-gifts" style="visibility:hidden;">
               <img src="assets/birthday_gift_user.png" alt="賀壽禮盒" />
             </div>
-            <div class="diorama-standee" id="s08-cks-wrap" data-anim="rush-right" style="right: 3%; bottom: 4%; height: 68%; z-index: 12;">
+            <div class="diorama-standee" id="s08-cks-wrap" data-anim="rush-right" style="right: 3%; bottom: 4%; height: 72%; z-index: 12;">
               <img id="s08-cks-img" src="assets/cks_smug.webp" alt="蔣介石" />
               <div class="char-tag-pill" style="left:0;top:27%;bottom:auto;transform:translateX(-35%);font-size:25px;">蔣介石</div>
             </div>
@@ -2936,7 +2936,7 @@
         if (changed) cks8.src = cSrc;
         cks8.style.transform = isRejected ? "scaleX(-1)" : "";
         cks8Wrap.style.bottom = isRejected ? "3%" : "4%";
-        cks8Wrap.style.height = isRejected ? "70%" : "68%";
+        cks8Wrap.style.height = isRejected ? "70%" : "72%";
         if (isRejected && changed && !animateScene) {
           runElementAnim(cks8Wrap, "lunge");
         }
