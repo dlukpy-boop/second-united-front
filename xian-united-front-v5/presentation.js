@@ -771,7 +771,7 @@
         elVis.innerHTML = `
           <div class="diorama-standee" data-anim="paper-slide-left" style="left: 3.5%; bottom: 0; height: 78%; z-index: 15;">
             <img src="assets/mao_explain.webp" alt="毛澤東" />
-            <div class="char-tag-pill" style="left:48%;top:36%;bottom:auto;transform:none;font-size:25px;">毛澤東</div>
+            <div class="char-tag-pill" style="left:84%;top:13%;bottom:auto;transform:none;font-size:25px;">毛澤東</div>
           </div>
         `;
         elNar.innerHTML = `
@@ -891,7 +891,7 @@
             </div>
             <div class="diorama-standee" data-step="0" data-anim="paper-rise" style="left: 35%; bottom: 4%; height: 72%; z-index: 26;">
               <img src="assets/yhc_stand.webp" alt="楊虎城" />
-              <div class="char-tag-pill" style="left:18%;top:37%;bottom:auto;transform:none;font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
+              <div class="char-tag-pill" style="left:0;top:37%;bottom:auto;transform:translateX(-65%);font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
             </div>
             <div class="dilemma-scale-stage" id="dilemma-scale-stage" style="left:66%;z-index:30;bottom: 14px; width: 580px; height: 390px;">
               <div class="scale-layer scale-beam-layer" id="scale-beam">
@@ -1029,14 +1029,15 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img slow-push" src="assets/bg_09_cave.webp" alt="延安夜談場景" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee" style="right: 3%; bottom: 0; height: 66%; z-index: 13;">
+
+          </div>
+        `;
+        elNar.innerHTML = `
+            <div class="diorama-standee" style="right: 3%; bottom: 0; height: 66%; z-index: 30;">
               <img src="assets/yanan_secret_duo.webp" alt="張學良與周恩來延安秘密會談" />
               <div class="char-tag-pill" style="left:8%;top:32%;bottom:auto;transform:none;font-size:25px;">張學良</div>
               <div class="char-tag-pill" style="left:82%;top:32%;bottom:auto;transform:none;font-size:25px;">周恩來</div>
             </div>
-          </div>
-        `;
-        elNar.innerHTML = `
           <div class="juice-slide-header pos-bl">
             <span class="jsh-num">07</span>
             <h2 class="jsh-title">秘密會談</h2>
