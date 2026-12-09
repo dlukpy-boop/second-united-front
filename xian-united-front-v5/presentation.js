@@ -1141,20 +1141,21 @@
           </div>
         `;
         elNar.innerHTML = `
-            <div class="diorama-standee" data-step="0" data-anim="rush-left" style="left: 4.5%; bottom: 4%; height: 61%; z-index: 30;">
-              <img src="assets/yhc_stand.webp" alt="楊虎城" />
+            <div class="diorama-standee" data-step="0" data-anim="paper-rise" style="left: 29%; bottom: 3%; height: 64%; z-index: 30;">
+              <img src="assets/yhc_serious.webp" alt="楊虎城" />
               <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">楊虎城</div>
             </div>
-            <div class="diorama-standee" data-step="0" data-anim="rush-left" style="left: 19%; bottom: 4%; height: 63%; z-index: 31;">
-              <img src="assets/zxl_awkward.webp" alt="張學良" />
+            <div class="diorama-standee" data-step="0" data-anim="rush-left" style="left: 44%; bottom: 3%; height: 64%; z-index: 31;">
+              <img src="assets/zxl_crossed_arms_user.png" alt="張學良" />
               <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">張學良</div>
             </div>
-            <div class="diorama-standee" data-step="0" data-anim="lunge" style="left: 36.5%; bottom: 3%; height: 67%; z-index: 32;">
+            <div class="diorama-standee" data-step="0" data-anim="paper-slide-right" style="left: 65%; bottom: 3%; height: 69%; z-index: 32;">
               <img src="assets/cks_angry_full.webp" alt="蔣介石軍裝督師" />
               <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">蔣介石</div>
             </div>
           ${fuseTimelineHTML(1)}
-          <div class="juice-slide-header pos-bl">
+          ${hangingPlaqueHTML({date:"1936 年 12 月 4 日",place:"西安",style:"left:52px;top:105px; --symmetric-cords:1;",step:0})}
+          <div class="juice-slide-header pos-tl" style="left:52px;top:62px;">
             <span class="jsh-num">09</span>
             <h2 class="jsh-title">親赴西安</h2>
           </div>
@@ -1163,15 +1164,14 @@
             caption: "西安事變前，張學良、楊虎城與蔣介石合影（左至右）",
             kind: "photo",
             imgClass: "face-top",
-            posStyle: "right: 46px; top: 196px; width: 495px; height: 274px;",
+            posStyle: "left: 52px; top: 345px; width: 350px; height: 220px;",
             rot: 1.0,
             step: 0
           })}
           ${buildCard({
-            posStyle: "right: 46px; top: 512px; width: 700px;",
+            posStyle: "left: 495px; top: 185px; width: 630px;",
             cut: "cut-c",
             backing: "backing-vermilion",
-            meta: "1936年12月4日｜西安",
             paragraphs: [
               "<span class='nw'>蔣介石</span>親赴西安督師，要求<span class='hl-red nw'>張學良</span>及<span class='hl-red nw'>楊虎城</span>繼續<span class='hl-ochre nw'>圍剿紅軍。</span>"
             ],
