@@ -708,6 +708,7 @@
         elVis.innerHTML = `
           <div class="diorama-standee brain-base-pose" id="s02-base-pose" data-anim="paper-slide-left" style="left: 4%; bottom: 0; height: 79%; z-index: 15; transform-origin: 54% 21%;">
             <img src="assets/cks_forehead.webp" alt="蔣介石" />
+            <div class="char-tag-pill" style="left:0;top:36%;bottom:auto;transform:translateX(-25%);font-size:25px;">蔣介石</div>
           </div>
         `;
         elNar.innerHTML = `
@@ -770,6 +771,7 @@
         elVis.innerHTML = `
           <div class="diorama-standee" data-anim="paper-slide-left" style="left: 3.5%; bottom: 0; height: 78%; z-index: 15;">
             <img src="assets/mao_explain.webp" alt="毛澤東" />
+            <div class="char-tag-pill" style="left:85%;top:25%;bottom:auto;transform:none;font-size:25px;">毛澤東</div>
           </div>
         `;
         elNar.innerHTML = `
@@ -885,11 +887,11 @@
         elNar.innerHTML = `
             <div class="diorama-standee" data-step="0" data-anim="paper-slide-right" style="right: 10%; bottom: 4%; height: 70%; z-index: 26;">
               <img src="assets/zxl_think.webp" alt="張學良沉思" />
-              <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">張學良・東北軍</div>
+              <div class="char-tag-pill" style="left:auto;right:-26px;top:27%;bottom:auto;transform:translateX(65%);font-size:23px;padding:7px 16px;">張學良・東北軍</div>
             </div>
             <div class="diorama-standee" data-step="0" data-anim="paper-rise" style="left: 35%; bottom: 4%; height: 72%; z-index: 26;">
               <img src="assets/yhc_stand.webp" alt="楊虎城" />
-              <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
+              <div class="char-tag-pill" style="left:-16px;top:30%;bottom:auto;transform:translateX(-75%);font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
             </div>
             <div class="dilemma-scale-stage" id="dilemma-scale-stage" style="left:66%;z-index:30;bottom: 14px; width: 580px; height: 390px;">
               <div class="scale-layer scale-beam-layer" id="scale-beam">
@@ -985,7 +987,7 @@
           })}</div>
           <div class="diorama-standee" data-anim="rise-shake" style="left: 3.5%; bottom: 0; height: 83%; z-index: 18;">
             <img src="assets/zxl_crossed_arms_user.png" alt="張學良沉思轉變立場" />
-            <div class="char-tag-pill" style="bottom:14px;font-size:25px;">張學良</div>
+            <div class="char-tag-pill" style="left:85%;top:29%;bottom:auto;transform:none;font-size:25px;">張學良</div>
           </div>
         `;
         elNar.innerHTML = `
@@ -1029,8 +1031,8 @@
             <div class="full-backdrop-vignette"></div>
             <div class="diorama-standee" style="right: 3%; bottom: 0; height: 66%; z-index: 13;">
               <img src="assets/yanan_secret_duo.webp" alt="張學良與周恩來延安秘密會談" />
-              <div class="char-tag-pill" style="left:27%;bottom:20px;font-size:25px;">張學良</div>
-              <div class="char-tag-pill" style="left:74%;bottom:20px;font-size:25px;">周恩來</div>
+              <div class="char-tag-pill" style="left:8%;top:32%;bottom:auto;transform:none;font-size:25px;">張學良</div>
+              <div class="char-tag-pill" style="left:82%;top:32%;bottom:auto;transform:none;font-size:25px;">周恩來</div>
             </div>
           </div>
         `;
@@ -1082,12 +1084,14 @@
             </div>
             <div class="diorama-standee" id="s08-zxl-wrap" data-anim="rush-left" style="right: 30%; bottom: 4%; height: 68%; z-index: 15;">
               <img id="s08-zxl-img" src="assets/zxl_hold_gift.webp" alt="張學良" />
+              <div class="char-tag-pill" style="left:0;top:25%;bottom:auto;transform:translateX(-70%);font-size:25px;">張學良</div>
             </div>
             <div class="diorama-standee luoyang-gifts" id="s08-gifts" style="visibility:hidden;">
               <img src="assets/birthday_gift_user.png" alt="賀壽禮盒" />
             </div>
             <div class="diorama-standee" id="s08-cks-wrap" data-anim="rush-right" style="right: 3%; bottom: 4%; height: 68%; z-index: 12;">
               <img id="s08-cks-img" src="assets/cks_smug.webp" alt="蔣介石" />
+              <div class="char-tag-pill" style="left:0;top:27%;bottom:auto;transform:translateX(-35%);font-size:25px;">蔣介石</div>
             </div>
           </div>
         `;
