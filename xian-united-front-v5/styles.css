@@ -2998,3 +2998,17 @@ html, body {
 @keyframes paper-fire-travel { from {left:var(--previous);} }
 @keyframes paper-bomb-sway { 0%,100% {rotate:0deg;} 35% {rotate:-1deg;} 70% {rotate:1deg;} }
 @media(prefers-reduced-motion:reduce) { .paper-fuse * {animation:none!important;} }
+
+/* Keep the fuse legible against scenery and join the rope to the bomb socket. */
+.paper-fuse {
+  box-sizing:content-box;
+  padding:10px 16px 12px;
+  background:#f4ead3;
+  border:2px solid #443627;
+  box-shadow:5px 6px 0 rgba(24,18,13,.3);
+}
+.paper-fuse-rope { right:60px;top:10px; }
+.paper-bomb { z-index:2; }
+.paper-fuse-dates { color:#342a20;text-shadow:none; }
+.paper-fuse-dates .active { color:#b82b1f; }
+.paper-bomb.near-end { animation:none; }
