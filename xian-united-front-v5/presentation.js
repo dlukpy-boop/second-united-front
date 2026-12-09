@@ -887,7 +887,7 @@
               <img src="assets/zxl_think.webp" alt="張學良沉思" />
               <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">張學良・東北軍</div>
             </div>
-            <div class="diorama-standee" data-step="0" data-anim="paper-delayed-left" style="left: 35%; bottom: 4%; height: 72%; z-index: 26;">
+            <div class="diorama-standee" data-step="0" data-anim="paper-rise" style="left: 35%; bottom: 4%; height: 72%; z-index: 26;">
               <img src="assets/yhc_stand.webp" alt="楊虎城" />
               <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
             </div>
@@ -2742,9 +2742,9 @@
     } else if (animType === "paper-slide-right") {
       gsap.fromTo(el, { opacity: 1, x: 620 },
         { opacity: 1, x: 0, duration: 0.8, ease: "power2.out", overwrite: "auto" });
-    } else if (animType === "paper-delayed-left") {
-      gsap.fromTo(el, { opacity: 1, x: -950 },
-        { opacity: 1, x: 0, delay: 0.85, duration: 0.8, ease: "power2.out", overwrite: "auto" });
+    } else if (animType === "paper-rise") {
+      gsap.fromTo(el, { opacity: 1, y: 780 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "power2.out", overwrite: "auto" });
     } else if (animType === "paper-slide-left") {
       gsap.fromTo(
         el,
