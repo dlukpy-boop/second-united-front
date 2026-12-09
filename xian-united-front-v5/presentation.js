@@ -859,13 +859,6 @@
       steps: 3,
       inPlaceStep: true,
       hasScale: true,
-      jp: {
-        year: "1931 — 1936",
-        title: "東北淪陷與東北軍抗日四因",
-        body: "日軍佔領東北三省後，東北軍將士流亡西北：除思鄉雪恥外，張學良亦懷殺父之仇（皇姑屯事件），加上東北軍減俸兩成及西安抗日宣傳活躍，官兵極為厭惡剿共內戰。",
-        photo: "assets/hist_zxl_yhc.webp",
-        photoCap: "張學良（東北軍）與楊虎城（西北軍第十七路軍）合影"
-      },
       render(elVis, elNar) {
         elVis.innerHTML = `
           <div class="full-backdrop-wrap">
@@ -876,7 +869,7 @@
 
 
             <!-- 右側張學良（收近天秤右側，與天秤構成同一視覺組） -->
-            <div class="diorama-standee" data-anim="rush-right" style="right: 10%; bottom: 4%; height: 61%; z-index: 14;">
+            <div class="diorama-standee" data-anim="rush-right" style="right: 10%; bottom: 4%; height: 70%; z-index: 14;">
               <img src="assets/zxl_think.webp" alt="張學良沉思" />
               <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">張學良・東北軍</div>
             </div>
@@ -886,7 +879,7 @@
           </div>
         `;
         elNar.innerHTML = `
-            <div class="diorama-standee" data-anim="rush-left" style="left: 35%; bottom: 4%; height: 59%; z-index: 26;">
+            <div class="diorama-standee" data-anim="rush-left" style="left: 35%; bottom: 4%; height: 70%; z-index: 26;">
               <img src="assets/yhc_stand.webp" alt="楊虎城" />
               <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
             </div>
@@ -927,11 +920,17 @@
 
           <!-- 東北軍抗日三因短標（第 1 拍跟左盤東北地圖同步現身） -->
           <div class="ne-factors-strip" style="width:315px;bottom:145px;" data-step="1" data-anim="rush-left">
-            <div class="ne-factor-chip" style="font-size:23px;padding:10px 14px;border-left:9px solid #c52b20;box-shadow:5px 5px 0 #b68c32;transform:rotate(-1deg);">張學良有殺父之仇</div>
+            <div class="ne-factor-chip" style="font-size:23px;padding:10px 14px;border-left:9px solid #c52b20;box-shadow:5px 5px 0 #b68c32;transform:rotate(-1deg);" id="s05-father-trigger" role="button" tabindex="0" aria-expanded="false">張學良有殺父之仇 ＋</div>
             <div class="ne-factor-chip" style="font-size:23px;padding:10px 14px;border-left:9px solid #c52b20;box-shadow:5px 5px 0 #b68c32;transform:rotate(-1deg);">東北軍減俸兩成</div>
             <div class="ne-factor-chip" style="font-size:23px;padding:10px 14px;border-left:9px solid #c52b20;box-shadow:5px 5px 0 #b68c32;transform:rotate(-1deg);">西安抗日宣傳活躍</div>
           </div>
 
+          <aside id="s05-father-detail" hidden style="position:absolute;left:38px;top:420px;width:365px;z-index:45;pointer-events:auto;background:#f5efdf;border:3px solid #302319;padding:14px;box-shadow:8px 9px 0 rgba(0,0,0,.5);color:#211b15;font-family:var(--font-serif);">
+            <button id="s05-father-close" aria-label="關閉皇姑屯補充" style="float:right;font-size:22px;cursor:pointer;">×</button>
+            <img src="assets/zhang_zuolin_user.webp" alt="張作霖歷史照片" style="width:100%;height:180px;object-fit:contain;">
+            <h3 style="font-size:27px;margin:8px 0;">張作霖與皇姑屯事件</h3>
+            <p style="font-size:23px;line-height:1.4;margin:0;">張作霖是張學良的父親。1928年，日軍在皇姑屯炸毀其乘坐的火車，張作霖遇害，令張學良對日軍懷有殺父之仇。</p>
+          </aside>
           <!-- 上方文卡：收窄居中並避開楊虎城、張學良頭部 -->
           <article class="collage-card cut-a interactive" style="left: 420px; top: 72px; width: 1080px; z-index:20;" data-step="0" data-anim="paper-slide-left">
             <div class="card-stack">
@@ -2836,6 +2835,20 @@
     // Special In-Place Beat Transitions (Zero-Flash Choreography — keeps slow-push continuous!)
     if (slide.hasScale) {
       updateSlide05Scale(curStep, animateScene);
+      const fatherTrigger = document.getElementById("s05-father-trigger");
+      const fatherDetail = document.getElementById("s05-father-detail");
+      const toggleFather = (open) => {
+        fatherDetail.hidden = !open;
+        fatherTrigger.setAttribute("aria-expanded", String(open));
+      };
+      fatherTrigger.onclick = () => toggleFather(fatherDetail.hidden);
+      fatherTrigger.onkeydown = (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleFather(fatherDetail.hidden);
+        }
+      };
+      document.getElementById("s05-father-close").onclick = () => toggleFather(false);
       const addWeight = (direction) => {
         if (scaleTween) { scaleTween.kill(); scaleTween = null; }
         scaleTween = gsap.to(scaleState, {
