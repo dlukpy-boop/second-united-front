@@ -57,33 +57,22 @@
 
   // Chapter 3 (Slides 08–12) Burning Fuse Bomb Countdown Timeline
   function fuseTimelineHTML(activeIdx) {
-    const nodes = [
-      { code: "08", label: "洛陽苦諫", pct: 18 },
-      { code: "09", label: "西安督師", pct: 40 },
-      { code: "10", label: "華清哭諫", pct: 64 },
-      { code: "11", label: "學生請願", pct: 84 },
-      { code: "12", label: "決定兵諫", pct: 98 }
-    ];
-    const cur = nodes[Math.max(0, Math.min(nodes.length - 1, activeIdx))];
-    const isCritical = activeIdx >= 3;
-    return `
-      <div class="fuse-timeline-bar" aria-label="兵諫倒數引信進度">
-        <div class="fuse-header">
-          <span>第三章・矛盾激化倒數</span>
-          <span style="color:${isCritical ? "#ff6842" : "#f2cf66"};">${activeIdx === 4 ? "臨界點！一觸即發" : "引信燃燒中…"}</span>
+    const dates = ["10月31日", "12月4日", "12月", "12月9日", "12月11日"];
+    const positions = [18, 40, 64, 84, 98];
+    const index = Math.max(0, Math.min(4, activeIdx));
+    const current = positions[index];
+    const previous = positions[Math.max(0, index - 1)];
+    return `<div class="paper-fuse" style="--burn:${current}%;--previous:${previous}%;" aria-label="兵諫倒數，${dates[index]}">
+      <div class="paper-fuse-art">
+        <div class="paper-fuse-rope">
+          <img src="assets/01_rope.png" alt="" class="paper-rope intact">
+          <img src="assets/02_charred_rope.png" alt="" class="paper-rope charred">
+          <img src="assets/03_flame.png" alt="" class="paper-flame">
         </div>
-        <div class="fuse-track-row">
-          <div class="fuse-rope-wrap">
-            <div class="fuse-burned" style="width:${cur.pct}%;"></div>
-            <div class="fuse-spark" style="left:${cur.pct}%;"></div>
-          </div>
-          <div class="fuse-bomb ${isCritical ? "is-critical" : ""}">12.12</div>
-        </div>
-        <div class="fuse-nodes-row">
-          ${nodes.map((n, i) => `<span class="fn-item ${i < activeIdx ? "done" : ""} ${i === activeIdx ? "active" : ""}">${n.code} ${n.label}</span>`).join("")}
-        </div>
+        <img src="assets/04_paper_bomb.png" alt="剪紙炸彈" class="paper-bomb ${index >= 3 ? "near-end" : ""}">
       </div>
-    `;
+      <div class="paper-fuse-dates">${dates.map((date, i) => `<span class="${i === index ? "active" : ""}">${date}</span>`).join("")}</div>
+    </div>`;
   }
 
   // Authentic Republic-Era Extra Broadsheet Newspaper Builder (Spin-In for Ch. 7–8)
