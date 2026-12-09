@@ -1180,14 +1180,14 @@
               <div class="full-backdrop-vignette"></div>
 
               <div class="diorama-standee" style="right: 3%; bottom: 0; height: 61%; z-index: 12;">
-                <img src="assets/cks_01_03_1.png" alt="蔣介石拒絕" />
+                <img id="cks-slide10-img" style="filter:drop-shadow(1.5px 0 0 #fff8e9) drop-shadow(-1.5px 0 0 #fff8e9) drop-shadow(0 1.5px 0 #fff8e9) drop-shadow(0 -1.5px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35));" src="assets/cks_half_forehead.webp" alt="蔣介石拒絕" />
               </div>
             </div>
           </div>
         `;
         elNar.innerHTML = `
               <div class="diorama-standee" style="right: 32%; bottom: 0; height: 61%; z-index: 35;">
-                <img id="zxl-slide10-img" src="assets/zxl_half_plead.webp" alt="張學良再三勸諫" />
+                <img id="zxl-slide10-img" style="filter:drop-shadow(1.5px 0 0 #fff8e9) drop-shadow(-1.5px 0 0 #fff8e9) drop-shadow(0 1.5px 0 #fff8e9) drop-shadow(0 -1.5px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35));" src="assets/zxl_half_plead.webp" alt="張學良再三勸諫" />
               </div>
           ${fuseTimelineHTML(2)}
           ${hangingPlaqueHTML({date:"1936 年 12 月上旬",place:"臨潼・華清池",style:"left:52px; --symmetric-cords:1;",step:0})}
@@ -2957,6 +2957,11 @@
       const hallLayer = document.getElementById("s10-hall-layer");
       const introCard = document.getElementById("s10-intro-card");
       const zxl10 = document.getElementById("zxl-slide10-img");
+      const cks10 = document.getElementById("cks-slide10-img");
+      if (cks10) {
+        const cksSrc = curStep >= 1 ? "assets/cks_01_03_1.png" : "assets/cks_half_forehead.webp";
+        if (!cks10.src.endsWith(cksSrc)) cks10.src = cksSrc;
+      }
       if (onsenLayer && hallLayer) {
         onsenLayer.classList.add("is-hidden");
         hallLayer.classList.remove("is-hidden");
