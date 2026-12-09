@@ -775,7 +775,7 @@
             <h2 class="jsh-title">八一宣言</h2>
           </div>
 
-          <img src="assets/long_march_logo.png" alt="長征途中" style="position:absolute;left:440px;top:205px;width:445px;height:135px;object-fit:contain;z-index:20;" data-step="0" />
+          <img src="assets/long_march_logo.png" alt="長征途中" data-anim="march-logo-enter" style="position:absolute;left:440px;top:205px;width:445px;height:135px;object-fit:contain;z-index:20;" data-step="0" />
           ${buildPhotoFlat({
             src: "assets/manifesto_user.webp",
             caption: "1935年・中共《抗日救國宣言》（《八一宣言》）原件",
@@ -2713,6 +2713,12 @@
         el,
         { opacity: 0, x: -165 },
         { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" }
+      );
+    } else if (animType === "march-logo-enter") {
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 28 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "power2.out", overwrite: "auto" }
       );
     } else if (animType === "paper-slide-left") {
       gsap.fromTo(
