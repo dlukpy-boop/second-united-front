@@ -1078,11 +1078,12 @@
 
             <div class="diorama-standee luoyang-plaque">
               <img src="assets/shou_plaque_transparent.png" alt="洛陽賀壽壽牌" />
+              <img src="assets/birthday_peach_a.png" alt="壽桃裝飾" style="position:absolute;right:-30%;bottom:-8%;height:34%;width:auto;" />
             </div>
             <div class="diorama-standee" id="s08-zxl-wrap" data-anim="rush-left" style="right: 30%; bottom: 4%; height: 68%; z-index: 15;">
               <img id="s08-zxl-img" src="assets/zxl_hold_gift.webp" alt="張學良" />
             </div>
-            <div class="diorama-standee luoyang-gifts" id="s08-gifts">
+            <div class="diorama-standee luoyang-gifts" id="s08-gifts" style="visibility:hidden;">
               <img src="assets/birthday_gift_user.png" alt="賀壽禮盒" />
             </div>
             <div class="diorama-standee" id="s08-cks-wrap" data-anim="rush-right" style="right: 3%; bottom: 4%; height: 68%; z-index: 12;">
@@ -2905,12 +2906,12 @@
       const isRejected = curStep >= 1;
       if (zxl8Wrap && !isRejected) {
         // Align visible head-to-foot heights, accounting for transparent bottom pixels.
-        zxl8Wrap.style.height = (68 * 950 / 946) + "%";
+        zxl8Wrap.style.height = (72 * 950 / 946) + "%";
         zxl8Wrap.style.bottom = "4%";
       }
       if (gifts8) {
         gifts8.style.height = "auto";
-        gifts8.style.width = (visualStage.clientHeight * 0.68 * 180 / 946 * 1536 / 1425) + "px";
+        gifts8.style.width = (visualStage.clientHeight * 0.72 * 180 / 946 * 1536 / 1425) + "px";
         const giftImg = gifts8.querySelector("img");
         giftImg.style.width = "100%";
         giftImg.style.height = "auto";
@@ -2935,10 +2936,11 @@
       }
       if (gifts8 && isRejected && !animateScene && gifts8.dataset.dropped !== "1") {
         gifts8.dataset.dropped = "1";
+        gsap.set(gifts8, { visibility: "visible" });
         runElementAnim(gifts8, "box-drop");
       } else if (gifts8 && !isRejected) {
         gifts8.dataset.dropped = "0";
-        gsap.set(gifts8, { y: 0, rotate: 0, opacity: 1 });
+        gsap.set(gifts8, { y: 0, rotate: 0, opacity: 0, visibility: "hidden" });
       }
     }
 
