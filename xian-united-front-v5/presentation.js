@@ -810,7 +810,7 @@
       chapter: "第一章　國難當前",
       title: "一二九運動",
       mood: "mood-dark",
-      steps: 2,
+      steps: 3,
       inPlaceStep: true,
       jp: {
         year: "1935.11 — 12",
@@ -833,6 +833,10 @@
             <h2 class="jsh-title">一二九運動</h2>
           </div>
           ${hangingPlaqueHTML({ date: "1935 年 12 月 9 日", place: "北平", style: "right: 52px;", step: 0 })}
+          <figure data-step="2" data-anim="paper-slide-left" style="position:absolute;left:38px;top:90px;width:500px;margin:0;z-index:24;background:#f5efdf;border:3px solid #28231d;padding:10px;box-shadow:8px 10px 0 rgba(0,0,0,.5);pointer-events:auto;">
+            <img src="assets/north_china_1935_user.webp" alt="1935年東北及華北形勢示意圖" style="display:block;width:100%;height:450px;object-fit:contain;">
+            <figcaption style="font:700 22px/1.4 var(--font-serif);color:#25211c;margin-top:8px;">日軍已佔領東北及熱河，並進一步威脅華北。紅色斜線顯示日本企圖推動「華北五省自治」的範圍。</figcaption>
+          </figure>
           ${buildCard({
             posStyle: "right: 48px; bottom: 44px; width: 850px;",
             cut: "cut-d",
@@ -876,11 +880,11 @@
           </div>
         `;
         elNar.innerHTML = `
-            <div class="diorama-standee" data-anim="rush-right" style="right: 10%; bottom: 4%; height: 70%; z-index: 26;">
+            <div class="diorama-standee" data-step="0" data-anim="paper-slide-right" style="right: 10%; bottom: 4%; height: 70%; z-index: 26;">
               <img src="assets/zxl_think.webp" alt="張學良沉思" />
               <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">張學良・東北軍</div>
             </div>
-            <div class="diorama-standee" data-anim="rush-left" style="left: 35%; bottom: 4%; height: 72%; z-index: 26;">
+            <div class="diorama-standee" data-step="0" data-anim="paper-slide-left" style="left: 35%; bottom: 4%; height: 72%; z-index: 26;">
               <img src="assets/yhc_stand.webp" alt="楊虎城" />
               <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
             </div>
@@ -2722,6 +2726,9 @@
         { opacity: 1, x: 1200, y: 0, rotate: 3 },
         { opacity: 1, x: 0, y: 0, rotate: 0, duration: 0.8, ease: "power2.out", overwrite: "auto" }
       );
+    } else if (animType === "paper-slide-right") {
+      gsap.fromTo(el, { opacity: 1, x: 620 },
+        { opacity: 1, x: 0, duration: 0.8, ease: "power2.out", overwrite: "auto" });
     } else if (animType === "paper-slide-left") {
       gsap.fromTo(
         el,
