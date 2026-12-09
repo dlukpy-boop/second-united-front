@@ -876,7 +876,7 @@
 
 
             <!-- 右側張學良（收近天秤右側，與天秤構成同一視覺組） -->
-            <div class="diorama-standee" data-anim="rush-right" style="right: 22%; bottom: 4%; height: 61%; z-index: 14;">
+            <div class="diorama-standee" data-anim="rush-right" style="right: 10%; bottom: 4%; height: 61%; z-index: 14;">
               <img src="assets/zxl_think.webp" alt="張學良沉思" />
               <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">張學良・東北軍</div>
             </div>
@@ -886,30 +886,27 @@
           </div>
         `;
         elNar.innerHTML = `
-            <div class="diorama-standee" data-anim="rush-left" style="left: 23%; bottom: 4%; height: 59%; z-index: 26;">
+            <div class="diorama-standee" data-anim="rush-left" style="left: 35%; bottom: 4%; height: 59%; z-index: 26;">
               <img src="assets/yhc_stand.webp" alt="楊虎城" />
               <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
             </div>
-            <div class="dilemma-scale-stage" id="dilemma-scale-stage" style="z-index:30;bottom: 14px; width: 580px; height: 390px;">
+            <div class="dilemma-scale-stage" id="dilemma-scale-stage" style="left:62%;z-index:30;bottom: 14px; width: 580px; height: 390px;">
               <div class="scale-layer scale-beam-layer" id="scale-beam">
                 <img class="scale-part" src="assets/scale_beam.webp" alt="天秤橫樑" />
               </div>
               <div class="scale-pan-group" id="scale-pan-left">
                 <img class="scale-part" src="assets/scale_pan_left.webp" alt="天秤左托盤" />
-                <img class="scale-item-ne" id="scale-item-ne" src="assets/scale_ne_map.webp" alt="東北地圖：渴望抗日、收復失地" />
+                <img class="scale-item-ne" id="scale-item-ne" role="button" tabindex="0" aria-label="增加抗日一側重量" style="pointer-events:auto;cursor:pointer;" src="assets/scale_ne_map.webp" alt="東北地圖：渴望抗日、收復失地" />
               </div>
               <div class="scale-pan-group" id="scale-pan-right">
                 <img class="scale-part" src="assets/scale_pan_right.webp" alt="天秤右托盤" />
-                <img class="scale-item-cks" id="scale-item-cks" src="assets/scale_cks_shout.webp" alt="蔣介石雙手高喊剿共" />
+                <img class="scale-item-cks" id="scale-item-cks" role="button" tabindex="0" aria-label="增加剿共一側重量" style="pointer-events:auto;cursor:pointer;" src="assets/scale_cks_shout.webp" alt="蔣介石雙手高喊剿共" />
               </div>
               <div class="scale-layer scale-stand-layer">
                 <img class="scale-part" src="assets/scale_stand.webp" alt="天秤支柱底座" />
               </div>
             </div>
-          <label style="position:absolute;right:45px;bottom:40px;z-index:40;pointer-events:auto;background:#f5efdf;color:#211b15;padding:9px 14px;font:700 20px var(--font-serif);border:2px solid #302319;">
-            天秤重量調整
-            <input id="s05-balance" type="range" min="-14" max="14" step="0.5" value="0" aria-label="調整天秤左右重量" style="display:block;width:190px;">
-          </label>
+
           <div class="juice-slide-header pos-bl" style="left: 32px; bottom: 18px;">
             <span class="jsh-num">05</span>
             <h2 class="jsh-title">東北軍的困境</h2>
@@ -2839,15 +2836,27 @@
     // Special In-Place Beat Transitions (Zero-Flash Choreography — keeps slow-push continuous!)
     if (slide.hasScale) {
       updateSlide05Scale(curStep, animateScene);
-      const balance = document.getElementById("s05-balance");
-      if (balance) {
-        balance.value = curStep === 1 ? "-10.5" : curStep >= 2 ? "8.2" : "0";
-        balance.oninput = () => {
-          if (scaleTween) { scaleTween.kill(); scaleTween = null; }
-          scaleState.angle = Number(balance.value);
-          setScaleAngle(scaleState.angle);
+      const addWeight = (direction) => {
+        if (scaleTween) { scaleTween.kill(); scaleTween = null; }
+        scaleTween = gsap.to(scaleState, {
+          angle: Math.max(-14, Math.min(14, scaleState.angle + direction * 4)),
+          duration: 0.55,
+          ease: "power2.out",
+          onUpdate: () => setScaleAngle(scaleState.angle)
+        });
+      };
+      [["scale-item-ne", -1], ["scale-item-cks", 1]].forEach(([id, direction]) => {
+        const item = document.getElementById(id);
+        if (!item) return;
+        item.onclick = (event) => { event.stopPropagation(); addWeight(direction); };
+        item.onkeydown = (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            event.stopPropagation();
+            addWeight(direction);
+          }
         };
-      }
+      });
     }
 
     if (slide.num === 8) {
