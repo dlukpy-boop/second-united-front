@@ -400,6 +400,9 @@
               <line x1="${(leftX + tagBlockWidth).toFixed(2)}" y1="${topY.toFixed(2)}" x2="${(leftX + tagBlockWidth).toFixed(2)}" y2="${(topY + boxH).toFixed(2)}" stroke="${theme.border}" stroke-width="${(1.8 * u).toFixed(2)}" />
               <text x="${(leftX + tagBlockWidth / 2).toFixed(2)}" y="${(tagPx * 0.36 * u).toFixed(2)}" text-anchor="middle" fill="${theme.tagText}" font-family="'Noto Serif TC', serif" font-size="${(tagPx * u).toFixed(2)}" font-weight="900">${pin.tag}</text>
             ` : ""}
+            ${pin.emblem ? `<svg x="${leftX - 42 * u}" y="${-19 * u}" width="${38 * u}" height="${38 * u}" viewBox="0 0 40 40">
+              ${pin.emblem === "ccp" ? document.querySelector("#btn-ctx-ccp svg").innerHTML : '<circle cx="20" cy="20" r="19" fill="#174a91" stroke="#f5efdf" stroke-width="2"/>' + Array.from({length:12}, (_,i) => '<polygon points="20,4 17,15 23,15" fill="white" transform="rotate('+i*30+' 20 20)"/>').join("") + '<circle cx="20" cy="20" r="8" fill="white" stroke="#174a91" stroke-width="1.2"/>'}
+            </svg>` : ""}
             <text x="${labelCenterX.toFixed(2)}" y="${(fPx * 0.36 * u).toFixed(2)}" text-anchor="middle" fill="${theme.text}" font-family="'Noto Serif TC', serif" font-size="${(fPx * u).toFixed(2)}" font-weight="900">${pin.label}</text>
           </g>
         </g>
@@ -966,20 +969,20 @@
       },
       render(elVis, elNar) {
         elVis.innerHTML = `
-          ${renderGISMapSVG({
+          <div class="s06-map-motion" style="position:absolute;inset:0;">${renderGISMapSVG({
             viewBox: "310 176 580 390",
             occ: ["heilongjiang", "jilin", "liaoning", "jehol"],
             ccp: ["shaanxi"],
             focus: ["gansu"],
             showGW: true,
             arrows: [
-              { pts: [[108.94, 34.26], [109.49, 36.59]], curveX: -18, curveY: 0, color: "#1d4d8c", width: 4.5 }
+              { pts: [[108.94, 34.26], [109.49, 36.59]], curveX: -10, curveY: -3, color: "#1d4d8c", pxWidth: 5 }
             ],
             pins: [
-              { lon: 109.49, lat: 36.59, label: "陝北（紅軍）", pulse: true, dx: 28, dy: -20, fontSize: 17 },
-              { lon: 108.94, lat: 34.26, label: "西安（東北軍・十七路軍）", color: "#1d4d8c", dx: 48, dy: 24, fontSize: 16 }
+              { lon: 109.49, lat: 36.59, label: "陝北（紅軍）", emblem: "ccp", pulse: true, dx: 28, dy: -20, fontSize: 17 },
+              { lon: 108.94, lat: 34.26, label: "西安（東北軍・十七路軍）", emblem: "kmt", color: "#1d4d8c", dx: 48, dy: 24, fontSize: 16 }
             ]
-          })}
+          })}</div>
           <div class="diorama-standee" data-anim="rush-left" style="left: 3.5%; bottom: 0; height: 67%; z-index: 18;">
             <img src="assets/zxl_think.webp" alt="張學良沉思轉變立場" />
           </div>
@@ -989,12 +992,17 @@
             <span class="jsh-num">06</span>
             <h2 class="jsh-title" style="color:#141311;">由剿共到聯共</h2>
           </div>
+          ${hangingPlaqueHTML({date:"1935 至 1936 年",place:"陝北",style:"right:52px; --symmetric-cords:1;",step:0})}
+          <style>
+            .s06-map-motion .gis-anim-arrow { stroke-dasharray:10 6; animation:s06-route 1.3s linear infinite; }
+            @keyframes s06-route { to { stroke-dashoffset:-32; } }
+          </style>
           <!-- 文卡下移拉開與左上主標題距離，日期完全唔會撞入標題尾字 -->
           ${buildCard({
-            posStyle: "left: 485px; top: 146px; width: 790px;",
+            posStyle: "left: 290px; bottom: 35px; width: 650px;",
             cut: "cut-c",
             backing: "backing-ochre",
-            meta: "1935至1936年｜陝北",
+
             paragraphs: [
               "東北軍圍剿紅軍屢次受挫。",
               "<span class='nw'>張學良</span>逐漸<span class='hl-ochre nw'>改變立場</span>，開始秘密接觸中共。"
