@@ -604,7 +604,7 @@
           <div style="position:absolute; left:0; right:0; bottom:0; height:145px; background:linear-gradient(to top, rgba(12,12,14,0.68) 0%, rgba(12,12,14,0) 100%); pointer-events:none; z-index:18;"></div>
 
           <!-- 右上進取版大型舞台吊牌（第 0 拍亮 1931 九一八，第 1 拍展開 1933 推進關內副牌） -->
-          <div class="hanging-date-plaque is-hero" data-step="0" data-anim="drop-plaque" style="right: 44px;">
+          <div class="hanging-date-plaque is-hero" data-step="0" data-anim="drop-plaque" style="right:44px;width:520px; --symmetric-cords:1;">
             <div class="hdp-cords" aria-hidden="true"><span></span><span></span></div>
             <div class="hdp-board is-alert">
               <div class="hdp-hero-kicker">
@@ -619,7 +619,7 @@
                 </div>
               </div>
             </div>
-            <div class="hdp-hero-subbar" data-step="1" data-anim="rush-right">
+            <div class="hdp-hero-subbar" style="position:absolute;left:0;right:0;top:100%;box-sizing:border-box;" data-step="1" data-anim="rush-right">
               <span class="sub-yr">1933年後</span>
               <span>越過長城 ➔ 向山海關以內推進</span>
             </div>
