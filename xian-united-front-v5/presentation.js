@@ -833,9 +833,9 @@
             <h2 class="jsh-title">一二九運動</h2>
           </div>
           ${hangingPlaqueHTML({ date: "1935 年 12 月 9 日", place: "北平", style: "right: 52px;", step: 0 })}
-          <figure data-step="2" data-anim="paper-slide-left" style="position:absolute;left:38px;top:90px;width:500px;margin:0;z-index:24;background:#f5efdf;border:3px solid #28231d;padding:10px;box-shadow:8px 10px 0 rgba(0,0,0,.5);pointer-events:auto;">
-            <img src="assets/north_china_1935_user.webp" alt="1935年東北及華北形勢示意圖" style="display:block;width:100%;height:450px;object-fit:contain;">
-            <figcaption style="font:700 22px/1.4 var(--font-serif);color:#25211c;margin-top:8px;">日軍已佔領東北及熱河，並進一步威脅華北。紅色斜線顯示日本企圖推動「華北五省自治」的範圍。</figcaption>
+          <figure data-step="2" data-anim="paper-slide-left" style="position:absolute;left:38px;top:150px;width:500px;margin:0;z-index:24;background:#f5efdf;border:3px solid #28231d;padding:10px;box-shadow:8px 10px 0 rgba(0,0,0,.5);pointer-events:auto;">
+            <img src="assets/north_china_1935_user.webp" alt="1935年東北及華北形勢示意圖" style="display:block;width:100%;height:410px;object-fit:contain;">
+            <figcaption style="font:700 22px/1.4 var(--font-serif);color:#25211c;margin-top:8px;">日軍已佔領東北及熱河，進一步威脅華北。<br>紅色斜線顯示日本企圖推動<br><span style="white-space:nowrap;">「華北五省自治」的範圍。</span></figcaption>
           </figure>
           ${buildCard({
             posStyle: "right: 48px; bottom: 44px; width: 850px;",
