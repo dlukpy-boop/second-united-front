@@ -1168,19 +1168,14 @@
       chapter: "第三章　苦諫與哭諫",
       title: "再三勸諫",
       mood: "mood-dark",
-      steps: 3,
+      steps: 2,
       inPlaceStep: true,
       render(elVis, elNar) {
         elVis.innerHTML = `
           <div class="full-backdrop-wrap">
             <!-- 第 0 拍：華清池簡介（暫用溫泉背景 ＋ 左側地點簡介） -->
-            <div class="s10-layer" id="s10-onsen-layer">
-              <img class="full-backdrop-img slow-push" src="assets/bg_huaqing_onsen.webp" alt="華清池溫泉背景" />
-              <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(16,14,12,0.52) 0%, rgba(16,14,12,0.12) 55%, rgba(16,14,12,0) 100%); pointer-events:none;"></div>
-            </div>
-
             <!-- 第 1–2 拍：華清池五間廳（連續慢推鏡唔重置，第 2 拍原地張學良變喊） -->
-            <div class="s10-layer is-hidden" id="s10-hall-layer">
+            <div class="s10-layer" id="s10-hall-layer">
               <img class="full-backdrop-img slow-push" src="assets/bg_05_huaqing_d.webp" alt="華清池五間廳日景" />
               <div class="full-backdrop-vignette"></div>
               <div class="diorama-standee" style="right: 32%; bottom: 0; height: 61%; z-index: 14;">
@@ -1199,21 +1194,28 @@
             <h2 class="jsh-title">再三勸諫</h2>
           </div>
 
-          <!-- 第 0 拍左側華清池簡介卡 -->
-          <div id="s10-intro-card">
-            ${buildCard({
-              posStyle: "left: 48px; top: 96px; width: 700px;",
-              cut: "cut-a",
-              backing: "backing-ochre",
-              meta: "歷史地點簡介｜陝西臨潼・華清池",
-              paragraphs: [
-                "<span class='hl-red nw'>華清池</span>位於西安臨潼驪山北麓，自古以溫泉與唐代皇家行宮聞名。",
-                "<span class='nw'>1936年12月</span>，蔣介石赴西安督戰，<span class='nw'>下榻園內</span><span class='hl-ochre nw'>「五間廳」</span>作為行轅。"
-              ],
-              step: 0
-            })}
-          </div>
 
+          <button id="huaqing-info-open" aria-expanded="false" aria-controls="huaqing-info" style="position:absolute;left:52px;top:405px;z-index:35;pointer-events:auto;background:#f4e8ce;border:2px solid #302319;padding:10px 18px;font:800 25px var(--font-serif);cursor:pointer;">華清池・今昔 ＋</button>
+          <section id="huaqing-info" hidden role="dialog" aria-modal="true" aria-label="華清池介紹與今昔對照" style="position:absolute;inset:0;z-index:70;pointer-events:auto;">
+            <img src="assets/huaqing_intro_updated.png" alt="華清池景觀介紹插畫，右下為蔣介石浸溫泉創作彩蛋" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+            <button id="huaqing-info-close" style="position:absolute;right:35px;top:30px;z-index:3;font:800 24px var(--font-serif);padding:8px 16px;cursor:pointer;">關閉 ×</button>
+            <div style="position:absolute;left:48px;top:75px;width:480px;padding:24px;background:rgba(248,240,220,.96);border:2px solid #403224;box-shadow:7px 8px rgba(30,22,13,.3);color:#211b16;font:600 28px/1.55 var(--font-serif);">
+              <h3 style="font-size:42px;margin:0 0 12px;">華清池</h3>
+              <p style="margin:0 0 16px;">位於西安臨潼驪山北麓，自古以溫泉與唐代皇家行宮聞名。</p>
+              <p style="margin:0;">1936年，蔣介石下榻園內「五間廳」，作為行轅。</p>
+              <p style="font-size:18px;margin:16px 0 0;">背景為教學插畫，右下浸溫泉人物為創作彩蛋。</p>
+            </div>
+            <div style="position:absolute;left:580px;right:45px;top:155px;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+              ${[
+                ["huaqing_historical.jpg","歷史影像・五間廳","來源圖片標示為1936年"],
+                ["huaqing_present.jpg","現今面貌・五間廳","現代照片，來源文章刊於2018年"]
+              ].map(([file,title,caption])=>`<figure style="margin:0;background:#f6edda;padding:12px;border:2px solid #382d21;box-shadow:6px 8px rgba(30,22,13,.35);" data-zoom-src="assets/${file}" data-zoom-cap="${title}" data-zoom-kind="photo">
+                <img src="assets/${file}" alt="${title}" style="display:block;width:100%;height:285px;object-fit:contain;background:#e8dcc5;cursor:zoom-in;">
+                <figcaption style="color:#211b16;font:800 27px/1.4 var(--font-serif);margin-top:10px;">${title}<span style="display:block;font-size:17px;font-weight:500;">${caption}</span></figcaption>
+              </figure>`).join("")}
+            </div>
+            <a href="https://www.sohu.com/a/241393201_100213080" target="_blank" rel="noopener" style="position:absolute;left:600px;top:590px;padding:5px 10px;background:#f6edda;color:#302519;font:600 17px var(--font-serif);">今昔照片來源・小南《懷古之旅》</a>
+          </section>
           <!-- 第 1–2 拍主文卡 -->
           ${buildCard({
             posStyle: "left: 52px; top: 96px; width: 750px;",
@@ -1224,10 +1226,10 @@
               "<span class='nw'>蔣介石</span>下榻西安臨潼<span class='hl-ochre nw'>華清池</span>指揮剿共。",
               "<span class='nw'>張學良</span>懇求停止內戰、共同抗日，<span class='nw'>情緒激動</span>，仍遭拒絕。"
             ],
-            step: 1
+            step: 0
           })}
 
-          <div class="giant-stamp-card" data-step="2" data-anim="stamp" style="left: 52px; top: 472px;">
+          <div class="giant-stamp-card" data-step="1" data-anim="stamp" style="left: 52px; top: 472px;">
             <div class="giant-word-box">哭諫</div>
             <div class="giant-sub-strip">以情相求，仍遭拒絕。</div>
           </div>
@@ -2935,19 +2937,35 @@
     }
 
     if (slide.num === 10) {
+      const infoOpen = document.getElementById("huaqing-info-open");
+      const infoClose = document.getElementById("huaqing-info-close");
+      const infoPanel = document.getElementById("huaqing-info");
+      if (infoOpen && infoPanel && infoClose) {
+        const setInfo = (open) => {
+          infoPanel.hidden = !open;
+          infoOpen.setAttribute("aria-expanded", String(open));
+          (open ? infoClose : infoOpen).focus();
+        };
+        infoOpen.onclick = (event) => { event.stopPropagation(); setInfo(true); };
+        infoClose.onclick = (event) => { event.stopPropagation(); setInfo(false); };
+        infoPanel.onkeydown = (event) => {
+          if (event.key === "Escape") { event.stopPropagation(); setInfo(false); }
+        };
+      }
+
       const onsenLayer = document.getElementById("s10-onsen-layer");
       const hallLayer = document.getElementById("s10-hall-layer");
       const introCard = document.getElementById("s10-intro-card");
       const zxl10 = document.getElementById("zxl-slide10-img");
       if (onsenLayer && hallLayer) {
-        onsenLayer.classList.toggle("is-hidden", curStep >= 1);
-        hallLayer.classList.toggle("is-hidden", curStep === 0);
+        onsenLayer.classList.add("is-hidden");
+        hallLayer.classList.remove("is-hidden");
       }
       if (introCard) {
         introCard.style.display = curStep === 0 ? "" : "none";
       }
       if (zxl10) {
-        const targetSrc = curStep >= 2 ? "assets/zxl_half_tears.webp" : "assets/zxl_half_plead.webp";
+        const targetSrc = curStep >= 1 ? "assets/zxl_half_tears.webp" : "assets/zxl_half_plead.webp";
         if (!zxl10.src.endsWith(targetSrc)) {
           zxl10.src = targetSrc;
           gsap.fromTo(zxl10, { scale: 0.96 }, { scale: 1, duration: 0.32, ease: "power2.out" });
