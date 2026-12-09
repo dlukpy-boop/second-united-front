@@ -873,19 +873,24 @@
             <div class="full-backdrop-vignette"></div>
 
             <!-- 左側楊虎城（避開左上合照與上方文卡，面孔完整無遮擋） -->
-            <div class="diorama-standee" data-anim="rush-left" style="left: 21.5%; bottom: 4%; height: 59%; z-index: 14;">
-              <img src="assets/yhc_stand.webp" alt="楊虎城" />
-              <div class="char-tag-pill">楊虎城・西北軍</div>
-            </div>
+
 
             <!-- 右側張學良（收近天秤右側，與天秤構成同一視覺組） -->
-            <div class="diorama-standee" data-anim="rush-right" style="right: 11.5%; bottom: 4%; height: 61%; z-index: 14;">
+            <div class="diorama-standee" data-anim="rush-right" style="right: 22%; bottom: 4%; height: 61%; z-index: 14;">
               <img src="assets/zxl_think.webp" alt="張學良沉思" />
-              <div class="char-tag-pill">張學良・東北軍</div>
+              <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">張學良・東北軍</div>
             </div>
 
             <!-- 中下方四層分層天秤（支柱底座徹底清邊、橫樑旋轉、兩側托盤永遠水平） -->
-            <div class="dilemma-scale-stage" id="dilemma-scale-stage" style="bottom: 14px; width: 580px; height: 390px;">
+
+          </div>
+        `;
+        elNar.innerHTML = `
+            <div class="diorama-standee" data-anim="rush-left" style="left: 23%; bottom: 4%; height: 59%; z-index: 26;">
+              <img src="assets/yhc_stand.webp" alt="楊虎城" />
+              <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
+            </div>
+            <div class="dilemma-scale-stage" id="dilemma-scale-stage" style="z-index:30;bottom: 14px; width: 580px; height: 390px;">
               <div class="scale-layer scale-beam-layer" id="scale-beam">
                 <img class="scale-part" src="assets/scale_beam.webp" alt="天秤橫樑" />
               </div>
@@ -901,12 +906,13 @@
                 <img class="scale-part" src="assets/scale_stand.webp" alt="天秤支柱底座" />
               </div>
             </div>
-          </div>
-        `;
-        elNar.innerHTML = `
+          <label style="position:absolute;right:45px;bottom:40px;z-index:40;pointer-events:auto;background:#f5efdf;color:#211b15;padding:9px 14px;font:700 20px var(--font-serif);border:2px solid #302319;">
+            天秤重量調整
+            <input id="s05-balance" type="range" min="-14" max="14" step="0.5" value="0" aria-label="調整天秤左右重量" style="display:block;width:190px;">
+          </label>
           <div class="juice-slide-header pos-bl" style="left: 32px; bottom: 18px;">
-            <span class="jsh-num" style="font-size:32px;">05</span>
-            <h2 class="jsh-title" style="font-size:40px;">東北軍的困境</h2>
+            <span class="jsh-num">05</span>
+            <h2 class="jsh-title">東北軍的困境</h2>
           </div>
 
           <!-- 左上直幅歷史原照：全張按比例放入，保留兩人完整面孔，單行圖說 -->
@@ -923,20 +929,20 @@
           })}
 
           <!-- 東北軍抗日三因短標（第 1 拍跟左盤東北地圖同步現身） -->
-          <div class="ne-factors-strip" data-step="1" data-anim="rush-left">
-            <div class="ne-factor-chip">張學良有殺父之仇</div>
-            <div class="ne-factor-chip">東北軍減俸兩成</div>
-            <div class="ne-factor-chip">西安抗日宣傳活躍</div>
+          <div class="ne-factors-strip" style="width:315px;bottom:145px;" data-step="1" data-anim="rush-left">
+            <div class="ne-factor-chip" style="font-size:23px;padding:10px 14px;border-left:9px solid #c52b20;box-shadow:5px 5px 0 #b68c32;transform:rotate(-1deg);">張學良有殺父之仇</div>
+            <div class="ne-factor-chip" style="font-size:23px;padding:10px 14px;border-left:9px solid #c52b20;box-shadow:5px 5px 0 #b68c32;transform:rotate(-1deg);">東北軍減俸兩成</div>
+            <div class="ne-factor-chip" style="font-size:23px;padding:10px 14px;border-left:9px solid #c52b20;box-shadow:5px 5px 0 #b68c32;transform:rotate(-1deg);">西安抗日宣傳活躍</div>
           </div>
 
           <!-- 上方文卡：收窄居中並避開楊虎城、張學良頭部 -->
-          <article class="collage-card cut-a interactive" style="left: 465px; top: 72px; width: 760px;" data-step="0">
+          <article class="collage-card cut-a interactive" style="left: 420px; top: 72px; width: 1080px; z-index:20;" data-step="0" data-anim="paper-slide-left">
             <div class="card-stack">
               <div class="card-shadow" aria-hidden="true"></div>
               <div class="card-backing backing-slate" aria-hidden="true"></div>
               <div class="card-face" style="padding: 18px 26px;">
-                <p class="card-body-p" data-step="1" style="font-size:31px;">東北失陷後，<span class='hl-red nw'>張學良</span>和<span class='hl-red nw'>東北軍</span>將士希望<span class='hl-ochre nw'>抗日，收復故土</span>。</p>
-                <p class="card-body-p" data-step="2" style="font-size:31px;"><span class='nw'>1936年初</span>，蔣介石卻命令<span class='nw'>張學良</span>、<span class='hl-line nw'>楊虎城</span><span class='hl-red nw'>圍剿紅軍</span>。</p>
+                <p class="card-body-p" data-step="0" style="font-size:31px;">東北失陷後，<span class='hl-red nw'>張學良</span>和<span class='hl-red nw'>東北軍</span>將士希望<span class='hl-ochre nw'>抗日，收復故土</span>。</p>
+                <p class="card-body-p" data-step="0" style="font-size:31px;"><span class='nw'>1936年初</span>，蔣介石卻命令<span class='nw'>張學良</span>、<span class='hl-line nw'>楊虎城</span><span class='hl-red nw'>圍剿紅軍</span>。</p>
               </div>
             </div>
           </article>
@@ -2833,6 +2839,15 @@
     // Special In-Place Beat Transitions (Zero-Flash Choreography — keeps slow-push continuous!)
     if (slide.hasScale) {
       updateSlide05Scale(curStep, animateScene);
+      const balance = document.getElementById("s05-balance");
+      if (balance) {
+        balance.value = curStep === 1 ? "-10.5" : curStep >= 2 ? "8.2" : "0";
+        balance.oninput = () => {
+          if (scaleTween) { scaleTween.kill(); scaleTween = null; }
+          scaleState.angle = Number(balance.value);
+          setScaleAngle(scaleState.angle);
+        };
+      }
     }
 
     if (slide.num === 8) {
