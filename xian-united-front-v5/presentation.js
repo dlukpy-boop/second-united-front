@@ -932,7 +932,7 @@
 
           <aside id="s05-father-detail" hidden style="position:absolute;left:38px;top:145px;width:525px;z-index:45;pointer-events:auto;background:#f5efdf;border:3px solid #302319;padding:20px;box-shadow:8px 9px 0 rgba(0,0,0,.5);color:#211b15;font-family:var(--font-serif);">
             <button id="s05-father-close" aria-label="關閉皇姑屯補充" style="float:right;font-size:22px;cursor:pointer;">×</button>
-            <img src="assets/zhang_zuolin_portrait.webp" alt="張作霖歷史照片" style="width:100%;height:225px;object-fit:contain;">
+            <img src="assets/zhang_zuolin_verified_042348.webp" alt="張作霖歷史照片" style="width:100%;height:225px;object-fit:contain;">
             <h3 style="font-size:36px;margin:8px 0;">張作霖與皇姑屯事件</h3>
             <p style="font-size:31px;line-height:1.4;margin:0;">張作霖是張學良的父親。1928年，日軍在皇姑屯炸毀其乘坐的火車，張作霖遇害，令張學良對日軍懷有殺父之仇。</p>
           </aside>
