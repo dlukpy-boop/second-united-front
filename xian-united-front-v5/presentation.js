@@ -57,14 +57,24 @@
 
   // Chapter 3 (Slides 08–12) Burning Fuse Bomb Countdown Timeline
   function fuseTimelineHTML(activeIdx) {
-    const dates = ["10月31日","12月4日","12月","12月9日","12月11日"];
-    return `<div class="paper-fuse optimized-fuse"><img id="fuse-animation" src="assets/fuse_loop_${activeIdx}.webp" alt="燃燒引信"><div class="paper-fuse-dates">${dates.map((d,i)=>`<span class="${i===activeIdx?"active":""}">${d}</span>`).join("")}</div></div>`;
+    const dates=["10月31日","12月4日","12月","12月9日","12月11日"];
+    const progress=[15,32,49,66,81][activeIdx];
+    return `<div class="paper-fuse collage-fuse" style="--flame-x:${progress}%;">
+      <img class="collage-fuse-base" src="assets/fuse_collage_base.webp" alt="">
+      <img class="collage-fuse-char" src="assets/fuse_collage_base.webp" alt="">
+      <div class="collage-fire-position"><img src="assets/fuse_collage_fire.webp" alt="燃燒火頭"></div>
+      <img id="fuse-animation" class="collage-fuse-explosion" hidden alt="爆炸">
+      <div class="paper-fuse-dates">${dates.map((date,i)=>`<span class="${i===activeIdx?"active":""}">${date}</span>`).join("")}</div>
+    </div>`;
   }
   function syncFuseFilm(slide, step) {
-    const image = document.getElementById("fuse-animation");
-    if (!image) return;
-    const src = slide.num === 12 && step >= 2 ? "assets/fuse_explosion.webp" : "assets/fuse_loop_" + (slide.num-8) + ".webp";
-    if (!image.getAttribute("src").startsWith(src)) image.src=src;
+    const image=document.getElementById("fuse-animation");
+    if(!image)return;
+    const explode=slide.num===12 && step>=2;
+    image.hidden=!explode;
+    image.parentElement.classList.toggle("has-exploded",explode);
+    if(explode && !image.getAttribute("src")) image.src="assets/fuse_explosion.webp";
+    if(!explode)image.removeAttribute("src");
   }
 
   // Authentic Republic-Era Extra Broadsheet Newspaper Builder (Spin-In for Ch. 7–8)
@@ -1180,7 +1190,7 @@
               <div class="full-backdrop-vignette"></div>
 
               <div class="diorama-standee" style="right: 3%; bottom: 0; height: 61%; z-index: 12;">
-                <img id="cks-slide10-img" style="filter:drop-shadow(1.5px 0 0 #fff8e9) drop-shadow(-1.5px 0 0 #fff8e9) drop-shadow(0 1.5px 0 #fff8e9) drop-shadow(0 -1.5px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35));" src="assets/cks_half_forehead.webp" alt="蔣介石拒絕" />
+                <img id="cks-slide10-img" style="filter:drop-shadow(3px 0 0 #fff8e9) drop-shadow(-3px 0 0 #fff8e9) drop-shadow(0 3px 0 #fff8e9) drop-shadow(0 -3px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35));" src="assets/cks_half_forehead.webp" alt="蔣介石拒絕" />
               </div>
             </div>
           </div>
@@ -2959,7 +2969,7 @@
       const zxl10 = document.getElementById("zxl-slide10-img");
       const cks10 = document.getElementById("cks-slide10-img");
       if (cks10) {
-        const cksSrc = curStep >= 1 ? "assets/cks_01_03_1.png" : "assets/cks_half_forehead.webp";
+        const cksSrc = curStep >= 1 ? "assets/cks_01_03_1_revised.png" : "assets/cks_half_forehead.webp";
         if (!cks10.src.endsWith(cksSrc)) cks10.src = cksSrc;
       }
       if (onsenLayer && hallLayer) {
@@ -2970,6 +2980,11 @@
         introCard.style.display = curStep === 0 ? "" : "none";
       }
       if (zxl10) {
+        zxl10.parentElement.style.height = curStep >= 1 ? "69%" : "61%";
+        zxl10.parentElement.style.bottom = "0";
+        zxl10.style.filter = curStep >= 1
+          ? "drop-shadow(3px 0 0 #fff8e9) drop-shadow(-3px 0 0 #fff8e9) drop-shadow(0 3px 0 #fff8e9) drop-shadow(0 -3px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35))"
+          : "drop-shadow(1.5px 0 0 #fff8e9) drop-shadow(-1.5px 0 0 #fff8e9) drop-shadow(0 1.5px 0 #fff8e9) drop-shadow(0 -1.5px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35))";
         const targetSrc = curStep >= 1 ? "assets/zxl_tears_revised10.png" : "assets/zxl_half_plead.webp";
         if (!zxl10.src.endsWith(targetSrc)) {
           zxl10.src = targetSrc;
