@@ -1178,16 +1178,17 @@
             <div class="s10-layer" id="s10-hall-layer">
               <img class="full-backdrop-img slow-push" src="assets/bg_05_huaqing_d.webp" alt="華清池五間廳日景" />
               <div class="full-backdrop-vignette"></div>
-              <div class="diorama-standee" style="right: 32%; bottom: 0; height: 61%; z-index: 14;">
-                <img id="zxl-slide10-img" src="assets/zxl_half_plead.webp" alt="張學良再三勸諫" />
-              </div>
+
               <div class="diorama-standee" style="right: 3%; bottom: 0; height: 61%; z-index: 12;">
-                <img src="assets/cks_half_forehead.webp" alt="蔣介石拒絕" />
+                <img src="assets/cks_01_03_1.png" alt="蔣介石拒絕" />
               </div>
             </div>
           </div>
         `;
         elNar.innerHTML = `
+              <div class="diorama-standee" style="right: 32%; bottom: 0; height: 61%; z-index: 35;">
+                <img id="zxl-slide10-img" src="assets/zxl_half_plead.webp" alt="張學良再三勸諫" />
+              </div>
           ${fuseTimelineHTML(2)}
           ${hangingPlaqueHTML({date:"1936 年 12 月上旬",place:"臨潼・華清池",style:"left:52px; --symmetric-cords:1;",step:0})}
           <div class="juice-slide-header pos-bl">
@@ -2964,7 +2965,7 @@
         introCard.style.display = curStep === 0 ? "" : "none";
       }
       if (zxl10) {
-        const targetSrc = curStep >= 1 ? "assets/zxl_half_tears.webp" : "assets/zxl_half_plead.webp";
+        const targetSrc = curStep >= 1 ? "assets/zxl_tears_revised10.png" : "assets/zxl_half_plead.webp";
         if (!zxl10.src.endsWith(targetSrc)) {
           zxl10.src = targetSrc;
           gsap.fromTo(zxl10, { scale: 0.96 }, { scale: 1, duration: 0.32, ease: "power2.out" });
