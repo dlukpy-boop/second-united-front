@@ -708,7 +708,7 @@
         elVis.innerHTML = `
           <div class="diorama-standee brain-base-pose" id="s02-base-pose" data-anim="paper-slide-left" style="left: 4%; bottom: 0; height: 79%; z-index: 15; transform-origin: 54% 21%;">
             <img src="assets/cks_forehead.webp" alt="蔣介石" />
-            <div class="char-tag-pill" style="left:0;top:36%;bottom:auto;transform:translateX(-25%);font-size:25px;">蔣介石</div>
+            <div class="char-tag-pill" style="left:24%;top:36%;bottom:auto;transform:none;font-size:25px;">蔣介石</div>
           </div>
         `;
         elNar.innerHTML = `
@@ -771,7 +771,7 @@
         elVis.innerHTML = `
           <div class="diorama-standee" data-anim="paper-slide-left" style="left: 3.5%; bottom: 0; height: 78%; z-index: 15;">
             <img src="assets/mao_explain.webp" alt="毛澤東" />
-            <div class="char-tag-pill" style="left:85%;top:25%;bottom:auto;transform:none;font-size:25px;">毛澤東</div>
+            <div class="char-tag-pill" style="left:48%;top:36%;bottom:auto;transform:none;font-size:25px;">毛澤東</div>
           </div>
         `;
         elNar.innerHTML = `
@@ -891,7 +891,7 @@
             </div>
             <div class="diorama-standee" data-step="0" data-anim="paper-rise" style="left: 35%; bottom: 4%; height: 72%; z-index: 26;">
               <img src="assets/yhc_stand.webp" alt="楊虎城" />
-              <div class="char-tag-pill" style="left:-16px;top:30%;bottom:auto;transform:translateX(-75%);font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
+              <div class="char-tag-pill" style="left:18%;top:37%;bottom:auto;transform:none;font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
             </div>
             <div class="dilemma-scale-stage" id="dilemma-scale-stage" style="left:66%;z-index:30;bottom: 14px; width: 580px; height: 390px;">
               <div class="scale-layer scale-beam-layer" id="scale-beam">
@@ -987,7 +987,7 @@
           })}</div>
           <div class="diorama-standee" data-anim="rise-shake" style="left: 3.5%; bottom: 0; height: 83%; z-index: 18;">
             <img src="assets/zxl_crossed_arms_user.png" alt="張學良沉思轉變立場" />
-            <div class="char-tag-pill" style="left:85%;top:29%;bottom:auto;transform:none;font-size:25px;">張學良</div>
+            <div class="char-tag-pill" data-step="1" style="left:65%;top:65%;bottom:auto;transform:none;font-size:25px;">張學良</div>
           </div>
         `;
         elNar.innerHTML = `
@@ -1138,18 +1138,22 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img slow-push" src="assets/bg_02_xian_off.webp" alt="西安督師場景" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee" data-anim="rush-left" style="left: 4.5%; bottom: 4%; height: 61%; z-index: 11;">
-              <img src="assets/yhc_stand.webp" alt="楊虎城" />
-            </div>
-            <div class="diorama-standee" data-anim="rush-left" style="left: 19%; bottom: 4%; height: 63%; z-index: 12;">
-              <img src="assets/zxl_awkward.webp" alt="張學良" />
-            </div>
-            <div class="diorama-standee" data-anim="lunge" style="left: 36.5%; bottom: 3%; height: 67%; z-index: 14;">
-              <img src="assets/cks_angry_full.webp" alt="蔣介石軍裝督師" />
-            </div>
+
           </div>
         `;
         elNar.innerHTML = `
+            <div class="diorama-standee" data-step="0" data-anim="rush-left" style="left: 4.5%; bottom: 4%; height: 61%; z-index: 30;">
+              <img src="assets/yhc_stand.webp" alt="楊虎城" />
+              <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">楊虎城</div>
+            </div>
+            <div class="diorama-standee" data-step="0" data-anim="rush-left" style="left: 19%; bottom: 4%; height: 63%; z-index: 31;">
+              <img src="assets/zxl_awkward.webp" alt="張學良" />
+              <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">張學良</div>
+            </div>
+            <div class="diorama-standee" data-step="0" data-anim="lunge" style="left: 36.5%; bottom: 3%; height: 67%; z-index: 32;">
+              <img src="assets/cks_angry_full.webp" alt="蔣介石軍裝督師" />
+              <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">蔣介石</div>
+            </div>
           ${fuseTimelineHTML(1)}
           <div class="juice-slide-header pos-bl">
             <span class="jsh-num">09</span>
