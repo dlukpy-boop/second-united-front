@@ -771,7 +771,6 @@
         elVis.innerHTML = `
           <div class="diorama-standee" data-anim="paper-slide-left" style="left: 3.5%; bottom: 0; height: 78%; z-index: 15;">
             <img src="assets/mao_explain.webp" alt="毛澤東" />
-            <div class="char-tag-pill" style="left:84%;top:13%;bottom:auto;transform:none;font-size:25px;">毛澤東</div>
           </div>
         `;
         elNar.innerHTML = `
