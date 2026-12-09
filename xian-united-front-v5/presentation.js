@@ -1130,15 +1130,15 @@
           </div>
         `;
         elNar.innerHTML = `
-            <div class="diorama-standee" data-step="0" data-anim="paper-rise" style="left: 30%; bottom: 12%; height: 48%; z-index: 30;">
+            <div class="diorama-standee" data-step="0" data-anim="paper-rise" style="left: 30%; bottom: 3%; height: 48%; z-index: 30;">
               <img src="assets/yhc_half_thinking9.png" alt="楊虎城" />
               <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">楊虎城</div>
             </div>
-            <div class="diorama-standee" data-step="0" data-anim="rush-left" style="left: 49%; bottom: 12%; height: 48%; z-index: 31;">
+            <div class="diorama-standee" data-step="0" data-anim="rush-left" style="left: 49%; bottom: 3%; height: 48%; z-index: 31;">
               <img src="assets/zxl_half_awkward9.png" alt="張學良" />
               <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">張學良</div>
             </div>
-            <div class="diorama-standee" data-step="0" data-anim="paper-slide-right" style="left: 72%; bottom: 12%; height: 55%; z-index: 32;">
+            <div class="diorama-standee" data-step="0" data-anim="paper-slide-right" style="left: 72%; bottom: 3%; height: 52%; z-index: 32;">
               <img src="assets/cks_angry9.png" alt="蔣介石軍裝督師" />
               <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">蔣介石</div>
             </div>
