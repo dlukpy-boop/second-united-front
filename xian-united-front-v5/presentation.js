@@ -717,12 +717,12 @@
           <svg class="s02-head-pointer" id="s02-head-pointer" viewBox="0 0 300 120" style="width:300px;" fill="none" aria-hidden="true">
             <circle cx="24" cy="78" r="14" fill="rgba(239, 185, 46, 0.28)" stroke="#efb92e" stroke-width="2.5" />
             <circle cx="24" cy="78" r="6" fill="#efb92e" stroke="#141311" stroke-width="2" />
-            <path id="s02-pointer-path" d="M 32 78 L 112 96 L 252 96" stroke="#141311" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path id="s02-pointer-path-inner" d="M 32 78 L 112 96 L 252 96" stroke="#f7cf47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="s02-pointer-path" d="M 32 78 L 132 56 L 260 80" stroke="#141311" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="s02-pointer-path-inner" d="M 32 78 L 132 56 L 260 80" stroke="#f7cf47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
 
           <!-- 新版大腦圖：局部推近蔣介石頭部後對準同一位置揭示 -->
-          <div class="brain-cutaway" id="s02-brain-cutaway" style="left:250px;" tabindex="0" aria-label="放大蔣介石大腦圖">
+          <div class="brain-cutaway" id="s02-brain-cutaway" style="left:390px; top:170px; width:360px;" tabindex="0" aria-label="放大蔣介石大腦圖">
             <img src="assets/cks_brain_cutaway.png" alt="蔣介石扶額，腦內以安內、剿共等字牌呈現先安內後攘外的政策" />
           </div>
 
