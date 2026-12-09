@@ -1197,24 +1197,23 @@
 
           <button id="huaqing-info-open" aria-expanded="false" aria-controls="huaqing-info" style="position:absolute;left:52px;top:405px;z-index:35;pointer-events:auto;background:#f4e8ce;border:2px solid #302319;padding:10px 18px;font:800 25px var(--font-serif);cursor:pointer;">華清池・今昔 ＋</button>
           <section id="huaqing-info" hidden role="dialog" aria-modal="true" aria-label="華清池介紹與今昔對照" style="position:absolute;inset:0;z-index:70;pointer-events:auto;">
-            <img src="assets/huaqing_intro_updated.png" alt="華清池景觀介紹插畫，右下為蔣介石浸溫泉創作彩蛋" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+            <img src="assets/huaqing_intro_updated.png" alt="華清池景觀" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
             <button id="huaqing-info-close" style="position:absolute;right:35px;top:30px;z-index:3;font:800 24px var(--font-serif);padding:8px 16px;cursor:pointer;">關閉 ×</button>
-            <div style="position:absolute;left:48px;top:75px;width:480px;padding:24px;background:rgba(248,240,220,.96);border:2px solid #403224;box-shadow:7px 8px rgba(30,22,13,.3);color:#211b16;font:600 28px/1.55 var(--font-serif);">
-              <h3 style="font-size:42px;margin:0 0 12px;">華清池</h3>
-              <p style="margin:0 0 16px;">位於西安臨潼驪山北麓，自古以溫泉與唐代皇家行宮聞名。</p>
-              <p style="margin:0;">1936年，蔣介石下榻園內「五間廳」，作為行轅。</p>
-              <p style="font-size:18px;margin:16px 0 0;">背景為教學插畫，右下浸溫泉人物為創作彩蛋。</p>
+            <div style="position:absolute;left:40px;top:45px;width:630px;box-sizing:border-box;padding:20px 24px;background:rgba(248,240,220,.94);border:2px solid #403224;box-shadow:6px 7px rgba(30,22,13,.25);color:#211b16;font:600 27px/1.5 var(--font-serif);">
+              <h3 style="font-size:40px;margin:0 0 10px;">華清池</h3>
+              <p style="margin:0 0 12px;">位於西安臨潼驪山北麓，以溫泉聞名。唐玄宗擴建此處為皇家行宮，稱為「華清宮」。</p>
+              <p style="margin:0 0 12px;">唐玄宗與楊貴妃曾在此生活、沐浴。白居易《長恨歌》以「春寒賜浴華清池」描寫這段故事。</p>
+              <p style="margin:0;">1936年，蔣介石下榻園內「五間廳」，作為行轅；這裏亦成為西安事變的重要現場。</p>
             </div>
-            <div style="position:absolute;left:580px;right:45px;top:155px;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div style="position:absolute;left:40px;top:440px;width:630px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
               ${[
-                ["huaqing_historical.jpg","歷史影像・五間廳","來源圖片標示為1936年"],
-                ["huaqing_present.jpg","現今面貌・五間廳","現代照片，來源文章刊於2018年"]
-              ].map(([file,title,caption])=>`<figure style="margin:0;background:#f6edda;padding:12px;border:2px solid #382d21;box-shadow:6px 8px rgba(30,22,13,.35);" data-zoom-src="assets/${file}" data-zoom-cap="${title}" data-zoom-kind="photo">
-                <img src="assets/${file}" alt="${title}" style="display:block;width:100%;height:285px;object-fit:contain;background:#e8dcc5;cursor:zoom-in;">
-                <figcaption style="color:#211b16;font:800 27px/1.4 var(--font-serif);margin-top:10px;">${title}<span style="display:block;font-size:17px;font-weight:500;">${caption}</span></figcaption>
+                ["huaqing_historical.jpg","昔・五間廳"],
+                ["huaqing_present.jpg","今・五間廳"]
+              ].map(([file,title])=>`<figure style="margin:0;background:#f6edda;padding:9px;border:2px solid #382d21;box-shadow:5px 6px rgba(30,22,13,.25);" data-zoom-src="assets/${file}" data-zoom-cap="${title}" data-zoom-kind="photo">
+                <img src="assets/${file}" alt="${title}" style="display:block;width:100%;height:220px;object-fit:contain;background:#e8dcc5;cursor:zoom-in;">
+                <figcaption style="color:#211b16;font:800 25px/1.4 var(--font-serif);margin-top:6px;">${title}</figcaption>
               </figure>`).join("")}
             </div>
-            <a href="https://www.sohu.com/a/241393201_100213080" target="_blank" rel="noopener" style="position:absolute;left:600px;top:590px;padding:5px 10px;background:#f6edda;color:#302519;font:600 17px var(--font-serif);">今昔照片來源・小南《懷古之旅》</a>
           </section>
           <!-- 第 1–2 拍主文卡 -->
           ${buildCard({
