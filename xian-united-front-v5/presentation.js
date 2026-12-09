@@ -2900,8 +2900,21 @@
       const zxl8 = document.getElementById("s08-zxl-img");
       const cks8 = document.getElementById("s08-cks-img");
       const cks8Wrap = document.getElementById("s08-cks-wrap");
+      const zxl8Wrap = document.getElementById("s08-zxl-wrap");
       const gifts8 = document.getElementById("s08-gifts");
       const isRejected = curStep >= 1;
+      if (zxl8Wrap && !isRejected) {
+        // Align visible head-to-foot heights, accounting for transparent bottom pixels.
+        zxl8Wrap.style.height = (68 * 950 / 946) + "%";
+        zxl8Wrap.style.bottom = "4%";
+      }
+      if (gifts8) {
+        gifts8.style.height = "auto";
+        gifts8.style.width = (68 * 950 / 946 * 180 / 950) + "%";
+        const giftImg = gifts8.querySelector("img");
+        giftImg.style.width = "100%";
+        giftImg.style.height = "auto";
+      }
       if (zxl8) {
         const zSrc = isRejected ? "assets/zxl_droop.webp" : "assets/zxl_hold_gift.webp";
         if (!zxl8.src.endsWith(zSrc)) {
