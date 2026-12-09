@@ -1077,13 +1077,13 @@
             <div class="full-backdrop-vignette"></div>
 
             <div class="diorama-standee luoyang-plaque">
-              <img src="assets/prop_shou_plaque.webp" alt="洛陽賀壽壽牌" />
+              <img src="assets/shou_plaque_drive_updated.png" alt="洛陽賀壽壽牌" />
             </div>
-            <div class="diorama-standee" id="s08-zxl-wrap" data-anim="rush-left" style="right: 30%; bottom: 4%; height: 65%; z-index: 15;">
+            <div class="diorama-standee" id="s08-zxl-wrap" data-anim="rush-left" style="right: 30%; bottom: 4%; height: 68%; z-index: 15;">
               <img id="s08-zxl-img" src="assets/zxl_hold_gift.webp" alt="張學良" />
             </div>
             <div class="diorama-standee luoyang-gifts" id="s08-gifts">
-              <img src="assets/luoyang_gifts.png" alt="賀壽禮盒" />
+              <img src="assets/birthday_gift_user.png" alt="賀壽禮盒" />
             </div>
             <div class="diorama-standee" id="s08-cks-wrap" data-anim="rush-right" style="right: 3%; bottom: 4%; height: 68%; z-index: 12;">
               <img id="s08-cks-img" src="assets/cks_smug.webp" alt="蔣介石" />
@@ -3264,7 +3264,7 @@
     "assets/scale_stand.webp", "assets/scale_beam.webp", "assets/scale_pan_left.webp", "assets/scale_pan_right.webp",
     "assets/scale_ne_map.webp", "assets/scale_cks_shout.webp", "assets/yanan_secret_duo.webp",
     "assets/hist_zxl_portrait.webp", "assets/bg_09_cave.webp",
-    "assets/bg_01_luoyang.webp", "assets/prop_shou_plaque.webp", "assets/luoyang_gifts.png", "assets/cks_brain_cutaway.png",
+    "assets/bg_01_luoyang.webp", "assets/shou_plaque_drive_updated.png", "assets/birthday_gift_user.png", "assets/cks_brain_cutaway.png",
     ...window.XianArrivals.assets,
     "assets/zxl_hold_gift.webp", "assets/zxl_droop.webp", "assets/cks_smug.webp", "assets/cks_hand_refuse.webp",
     "assets/yhc_stand.webp", "assets/zxl_awkward.webp", "assets/cks_angry_full.webp", "assets/hist_xian_trio.webp",
