@@ -887,7 +887,7 @@
               <img src="assets/zxl_think.webp" alt="張學良沉思" />
               <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">張學良・東北軍</div>
             </div>
-            <div class="diorama-standee" data-step="0" data-anim="paper-slide-left" style="left: 35%; bottom: 4%; height: 72%; z-index: 26;">
+            <div class="diorama-standee" data-step="0" data-anim="paper-delayed-left" style="left: 35%; bottom: 4%; height: 72%; z-index: 26;">
               <img src="assets/yhc_stand.webp" alt="楊虎城" />
               <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
             </div>
@@ -983,7 +983,7 @@
               { lon: 108.94, lat: 34.26, label: "西安（東北軍・十七路軍）", emblem: "kmt", color: "#1d4d8c", dx: 48, dy: 24, fontSize: 16 }
             ]
           })}</div>
-          <div class="diorama-standee" data-anim="rise-shake" style="left: 3.5%; bottom: 0; height: 67%; z-index: 18;">
+          <div class="diorama-standee" data-anim="rise-shake" style="left: 3.5%; bottom: 0; height: 83%; z-index: 18;">
             <img src="assets/zxl_crossed_arms_user.png" alt="張學良沉思轉變立場" />
           </div>
         `;
@@ -999,7 +999,7 @@
           </style>
           <!-- 文卡下移拉開與左上主標題距離，日期完全唔會撞入標題尾字 -->
           ${buildCard({
-            posStyle: "left: 290px; bottom: 35px; width: 650px;",
+            posStyle: "left: 310px; top: 165px; width: 650px;",
             cut: "cut-c",
             backing: "backing-ochre",
 
@@ -2744,6 +2744,9 @@
     } else if (animType === "paper-slide-right") {
       gsap.fromTo(el, { opacity: 1, x: 620 },
         { opacity: 1, x: 0, duration: 0.8, ease: "power2.out", overwrite: "auto" });
+    } else if (animType === "paper-delayed-left") {
+      gsap.fromTo(el, { opacity: 1, x: -950 },
+        { opacity: 1, x: 0, delay: 0.85, duration: 0.8, ease: "power2.out", overwrite: "auto" });
     } else if (animType === "paper-slide-left") {
       gsap.fromTo(
         el,
