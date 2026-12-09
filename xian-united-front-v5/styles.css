@@ -2966,3 +2966,13 @@ html, body {
 .s02-head-pointer { left: 222px; top: 150px; }
 .s02-head-hover { position: absolute; left: 180px; top: 160px; width: 120px; height: 140px; z-index: 26; pointer-events: auto; border: 0; background: transparent; cursor: zoom-in; }
 .s02-head-hover:focus-visible, .brain-cutaway:focus-visible { outline: 3px solid #efb92e; outline-offset: 5px; }
+
+.manifesto-lightbox .lightbox-frame { width:1260px; height:790px; box-sizing:border-box; }
+.manifesto-lightbox .lightbox-img { width:100%; height:540px; min-height:0; object-fit:contain; border:0; background:transparent; }
+.manifesto-lightbox .lightbox-caption-bar { font-size:16px; margin-top:5px; }
+.manifesto-excerpt { width:100%; box-sizing:border-box; background:#f5efdf; color:#25221d; padding:12px 22px; margin-top:12px; font-family:var(--font-serif); }
+.manifesto-excerpt[hidden] { display:none; }
+.excerpt-label { font-size:20px; font-weight:700; }
+.excerpt-quote { font-size:42px; font-weight:900; white-space:nowrap; margin:6px 0; }
+.excerpt-quote span { color:#c33321; }
+.excerpt-note { font-size:25px; line-height:1.4; margin:0; }

@@ -775,11 +775,12 @@
             <h2 class="jsh-title">八一宣言</h2>
           </div>
 
+          <img src="assets/long_march_logo.png" alt="長征途中" style="position:absolute;left:440px;top:205px;width:445px;height:135px;object-fit:contain;z-index:20;" data-step="0" />
           ${buildPhotoFlat({
-            src: "assets/hist_81_manifesto.webp",
+            src: "assets/manifesto_user.webp",
             caption: "1935年・中共《抗日救國宣言》（《八一宣言》）原件",
             kind: "doc",
-            contain: true,
+            contain: false,
             posStyle: "right: 68px; top: 94px; width: 495px; height: 655px;",
             rot: 1.3,
             medallion: { big: "8.1", sub: "1935 署期", cls: "ochre" },
@@ -2494,6 +2495,16 @@
 
   // 4. High-Res Historical Photo Lightbox
   function openLightbox(src, cap, kind) {
+    const manifesto = src.endsWith("manifesto_user.webp");
+    lightbox.classList.toggle("manifesto-lightbox", manifesto);
+    let excerpt = lightbox.querySelector(".manifesto-excerpt");
+    if (!excerpt) {
+      excerpt = document.createElement("section");
+      excerpt.className = "manifesto-excerpt";
+      lightbox.querySelector(".lightbox-frame").appendChild(excerpt);
+    }
+    excerpt.hidden = !manifesto;
+    excerpt.innerHTML = manifesto ? '<div class="excerpt-label">原文節錄</div><p class="excerpt-quote">「首先大家都應當<span>停止內戰</span>」</p><p class="excerpt-note">中共呼籲停止內戰，集中力量抗日；這不等於國共當時已達成協議。</p>' : "";
     lightboxImg.src = src;
     lightboxImg.alt = cap || "";
     lightboxCap.textContent = cap || "";
@@ -3205,7 +3216,7 @@
     "assets/hist_yhc_portrait.webp", "assets/hist_yhc_family.webp", "assets/hist_77_lugouqiao.webp", "assets/hist_lushan_speech.webp",
     "assets/hist_8th_soldiers.webp", "assets/hist_manifesto_doc.webp", "assets/hist_mao_manifesto.webp",
     "assets/hist_united_flags.webp", "assets/hist_new4th_yeting.webp", "assets/hist_peace_wall.webp", "assets/hist_wuhan_rally.webp",
-    "assets/hist_81_manifesto.webp", "assets/bg_huaqing_onsen.webp", "assets/hist_huaqing_hall.webp", "assets/hist_lishan_after.webp",
+    "assets/manifesto_user.webp", "assets/bg_huaqing_onsen.webp", "assets/hist_huaqing_hall.webp", "assets/hist_lishan_after.webp",
     "assets/hist_sml_xian.webp", "assets/hist_nanjing_group.webp", "assets/cks_forehead.webp"
   ];
   setTimeout(() => {
