@@ -2960,3 +2960,9 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .is-settled .arrivals-tag { animation: none; }
 }
+
+/* Scene 02, scheme C. */
+.brain-cutaway { left: 330px; top: 188px; width: 410px; pointer-events: auto; transform-origin: 50% 50%; cursor: zoom-in; }
+.s02-head-pointer { left: 222px; top: 150px; }
+.s02-head-hover { position: absolute; left: 180px; top: 160px; width: 120px; height: 140px; z-index: 26; pointer-events: auto; border: 0; background: transparent; cursor: zoom-in; }
+.s02-head-hover:focus-visible, .brain-cutaway:focus-visible { outline: 3px solid #efb92e; outline-offset: 5px; }
