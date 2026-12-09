@@ -3017,3 +3017,10 @@ html, body {
 .video-fuse canvas { display:block;width:580px;height:145px;object-fit:cover;object-position:center; }
 .video-fuse .paper-fuse-dates { position:absolute;bottom:8px;left:18px;right:18px;padding-right:0;font-size:19px; }
 .scene09-character > img { filter:drop-shadow(2px 0 0 #f6efdf) drop-shadow(-2px 0 0 #f6efdf) drop-shadow(0 2px 0 #f6efdf) drop-shadow(0 -2px 0 #f6efdf) drop-shadow(4px 7px 4px rgba(0,0,0,.35)); }
+
+.optimized-fuse {
+  width:580px;height:190px;padding:0;background:transparent;border:0;box-shadow:none;overflow:visible;
+}
+.optimized-fuse > img { position:absolute;left:0;top:-54px;width:580px;height:326px;object-fit:contain;pointer-events:none; }
+.optimized-fuse .paper-fuse-dates { position:absolute;left:16px;right:12px;top:155px;padding:0;color:#fff1d6;text-shadow:1px 1px 3px #1c1711;font-size:19px; }
+.optimized-fuse .paper-fuse-dates .active { color:#ffd575; }

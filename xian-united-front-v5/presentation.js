@@ -56,58 +56,15 @@
   }
 
   // Chapter 3 (Slides 08–12) Burning Fuse Bomb Countdown Timeline
-  let fuseVideo = null;
-  let fuseFrame = 0;
   function fuseTimelineHTML(activeIdx) {
-    const dates = ["10月31日", "12月4日", "12月", "12月9日", "12月11日"];
-    return `<div class="paper-fuse video-fuse" data-index="${activeIdx}">
-      <canvas id="fuse-film" width="640" height="360" aria-label="燃燒引信倒數"></canvas>
-      <div class="paper-fuse-dates">${dates.map((date,i)=>`<span class="${i===activeIdx?"active":""}">${date}</span>`).join("")}</div>
-    </div>`;
+    const dates = ["10月31日","12月4日","12月","12月9日","12月11日"];
+    return `<div class="paper-fuse optimized-fuse"><img id="fuse-animation" src="assets/fuse_loop_${activeIdx}.webp" alt="燃燒引信"><div class="paper-fuse-dates">${dates.map((d,i)=>`<span class="${i===activeIdx?"active":""}">${d}</span>`).join("")}</div></div>`;
   }
   function syncFuseFilm(slide, step) {
-    cancelAnimationFrame(fuseFrame);
-    if (fuseVideo) { fuseVideo.pause(); fuseVideo.removeAttribute("src"); fuseVideo.load(); }
-    const canvas = document.getElementById("fuse-film");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d", { willReadFrequently:true });
-    const video = document.createElement("video");
-    fuseVideo = video;
-    video.muted = true;
-    video.playsInline = true;
-    video.preload = "auto";
-    video.src = "assets/bomb_material.mp4";
-    const index = Math.max(0, Math.min(4, slide.num - 8));
-    const starts = [0.15,1.1,2.25,3.4,4.1];
-    const explode = index === 4 && step >= 1;
-    const start = explode ? 4.65 : starts[index];
-    const end = explode ? 7.8 : Math.min(start + 0.55,4.65);
-    const paint = () => {
-      if (video.readyState >= 2 && !video.seeking) {
-        ctx.drawImage(video,0,0,640,360);
-        const frame = ctx.getImageData(0,0,640,360);
-        const pixels = frame.data;
-        for (let i=0;i<pixels.length;i+=4) {
-          const r=pixels[i], g=pixels[i+1], b=pixels[i+2];
-          const dominance = g-Math.max(r,b);
-          if (dominance > 12 && g > 55) {
-            pixels[i+3] = Math.round(255*(1-Math.min(1,(dominance-12)/32)));
-            pixels[i+1] = Math.min(g,Math.max(r,b)+12);
-          }
-        }
-        ctx.putImageData(frame,0,0);
-        if (video.currentTime >= end) {
-          if (explode) { video.pause(); return; }
-          video.currentTime = start;
-        }
-      }
-      fuseFrame=requestAnimationFrame(paint);
-    };
-    video.onloadedmetadata = () => {
-      video.currentTime=start;
-      video.play().catch(()=>{});
-      paint();
-    };
+    const image = document.getElementById("fuse-animation");
+    if (!image) return;
+    const src = slide.num === 12 && step >= 1 ? "assets/fuse_explosion.webp" : "assets/fuse_loop_" + (slide.num-8) + ".webp";
+    if (!image.getAttribute("src").startsWith(src)) image.src=src;
   }
 
   // Authentic Republic-Era Extra Broadsheet Newspaper Builder (Spin-In for Ch. 7–8)
