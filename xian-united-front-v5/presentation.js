@@ -714,17 +714,15 @@
           </div>
 
           <button id="s02-head-hover" class="s02-head-hover" aria-label="放大蔣介石大腦圖"></button>
-          <svg class="s02-head-pointer" id="s02-head-pointer" viewBox="0 0 240 120" fill="none" aria-hidden="true">
+          <svg class="s02-head-pointer" id="s02-head-pointer" viewBox="0 0 300 120" style="width:300px;" fill="none" aria-hidden="true">
             <circle cx="24" cy="78" r="14" fill="rgba(239, 185, 46, 0.28)" stroke="#efb92e" stroke-width="2.5" />
             <circle cx="24" cy="78" r="6" fill="#efb92e" stroke="#141311" stroke-width="2" />
-            <path id="s02-pointer-path" d="M 32 72 L 92 32 L 198 32" stroke="#141311" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path id="s02-pointer-path-inner" d="M 32 72 L 92 32 L 198 32" stroke="#f7cf47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-            <rect x="114" y="6" width="114" height="34" rx="2" fill="#141311" stroke="#f7cf47" stroke-width="2" />
-            <text x="171" y="29" text-anchor="middle" fill="#f7cf47" font-family="'Noto Serif TC', serif" font-size="18" font-weight="900" letter-spacing="2">先安內構想</text>
+            <path id="s02-pointer-path" d="M 32 78 L 112 96 L 252 96" stroke="#141311" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="s02-pointer-path-inner" d="M 32 78 L 112 96 L 252 96" stroke="#f7cf47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
 
           <!-- 新版大腦圖：局部推近蔣介石頭部後對準同一位置揭示 -->
-          <div class="brain-cutaway" id="s02-brain-cutaway" tabindex="0" aria-label="放大蔣介石大腦圖">
+          <div class="brain-cutaway" id="s02-brain-cutaway" style="left:250px;" tabindex="0" aria-label="放大蔣介石大腦圖">
             <img src="assets/cks_brain_cutaway.png" alt="蔣介石扶額，腦內以安內、剿共等字牌呈現先安內後攘外的政策" />
           </div>
 
