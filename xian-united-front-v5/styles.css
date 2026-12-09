@@ -2976,3 +2976,8 @@ html, body {
 .excerpt-quote { font-size:42px; font-weight:900; white-space:nowrap; margin:6px 0; }
 .excerpt-quote span { color:#c33321; }
 .excerpt-note { font-size:25px; line-height:1.4; margin:0; }
+
+.hanging-date-plaque[style*="--symmetric-cords"] .hdp-cords {
+  box-sizing: border-box;
+  padding-inline: 15%;
+}
