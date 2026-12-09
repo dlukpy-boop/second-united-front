@@ -869,21 +869,22 @@
 
 
             <!-- 右側張學良（收近天秤右側，與天秤構成同一視覺組） -->
-            <div class="diorama-standee" data-anim="rush-right" style="right: 10%; bottom: 4%; height: 70%; z-index: 14;">
-              <img src="assets/zxl_think.webp" alt="張學良沉思" />
-              <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">張學良・東北軍</div>
-            </div>
+
 
             <!-- 中下方四層分層天秤（支柱底座徹底清邊、橫樑旋轉、兩側托盤永遠水平） -->
 
           </div>
         `;
         elNar.innerHTML = `
-            <div class="diorama-standee" data-anim="rush-left" style="left: 35%; bottom: 4%; height: 70%; z-index: 26;">
+            <div class="diorama-standee" data-anim="rush-right" style="right: 10%; bottom: 4%; height: 70%; z-index: 26;">
+              <img src="assets/zxl_think.webp" alt="張學良沉思" />
+              <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">張學良・東北軍</div>
+            </div>
+            <div class="diorama-standee" data-anim="rush-left" style="left: 35%; bottom: 4%; height: 72%; z-index: 26;">
               <img src="assets/yhc_stand.webp" alt="楊虎城" />
               <div class="char-tag-pill" style="font-size:23px;padding:7px 16px;">楊虎城・西北軍</div>
             </div>
-            <div class="dilemma-scale-stage" id="dilemma-scale-stage" style="left:62%;z-index:30;bottom: 14px; width: 580px; height: 390px;">
+            <div class="dilemma-scale-stage" id="dilemma-scale-stage" style="left:66%;z-index:30;bottom: 14px; width: 580px; height: 390px;">
               <div class="scale-layer scale-beam-layer" id="scale-beam">
                 <img class="scale-part" src="assets/scale_beam.webp" alt="天秤橫樑" />
               </div>
@@ -919,13 +920,13 @@
           })}
 
           <!-- 東北軍抗日三因短標（第 1 拍跟左盤東北地圖同步現身） -->
-          <div class="ne-factors-strip" style="width:315px;bottom:145px;" data-step="1" data-anim="rush-left">
-            <div class="ne-factor-chip" style="font-size:23px;padding:10px 14px;border-left:9px solid #c52b20;box-shadow:5px 5px 0 #b68c32;transform:rotate(-1deg);" id="s05-father-trigger" role="button" tabindex="0" aria-expanded="false">張學良有殺父之仇 ＋</div>
+          <div class="ne-factors-strip" style="width:315px;bottom:145px;pointer-events:auto;z-index:35;" data-step="1" data-anim="rush-left">
+            <div class="ne-factor-chip" style="font-size:23px;padding:10px 14px;border-left:9px solid #c52b20;box-shadow:5px 5px 0 #b68c32;transform:rotate(-1deg);pointer-events:auto;cursor:pointer;" id="s05-father-trigger" role="button" tabindex="0" aria-expanded="false">張學良有殺父之仇 ＋</div>
             <div class="ne-factor-chip" style="font-size:23px;padding:10px 14px;border-left:9px solid #c52b20;box-shadow:5px 5px 0 #b68c32;transform:rotate(-1deg);">東北軍減俸兩成</div>
             <div class="ne-factor-chip" style="font-size:23px;padding:10px 14px;border-left:9px solid #c52b20;box-shadow:5px 5px 0 #b68c32;transform:rotate(-1deg);">西安抗日宣傳活躍</div>
           </div>
 
-          <aside id="s05-father-detail" hidden style="position:absolute;left:38px;top:420px;width:365px;z-index:45;pointer-events:auto;background:#f5efdf;border:3px solid #302319;padding:14px;box-shadow:8px 9px 0 rgba(0,0,0,.5);color:#211b15;font-family:var(--font-serif);">
+          <aside id="s05-father-detail" hidden style="position:absolute;left:38px;top:215px;width:365px;z-index:45;pointer-events:auto;background:#f5efdf;border:3px solid #302319;padding:14px;box-shadow:8px 9px 0 rgba(0,0,0,.5);color:#211b15;font-family:var(--font-serif);">
             <button id="s05-father-close" aria-label="關閉皇姑屯補充" style="float:right;font-size:22px;cursor:pointer;">×</button>
             <img src="assets/zhang_zuolin_user.webp" alt="張作霖歷史照片" style="width:100%;height:180px;object-fit:contain;">
             <h3 style="font-size:27px;margin:8px 0;">張作霖與皇姑屯事件</h3>
