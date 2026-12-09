@@ -1141,21 +1141,21 @@
           </div>
         `;
         elNar.innerHTML = `
-            <div class="diorama-standee" data-step="0" data-anim="paper-rise" style="left: 29%; bottom: 3%; height: 64%; z-index: 30;">
-              <img src="assets/yhc_serious.webp" alt="楊虎城" />
+            <div class="diorama-standee" data-step="0" data-anim="paper-rise" style="left: 30%; bottom: 12%; height: 48%; z-index: 30;">
+              <img src="assets/yhc_half_thinking9.png" alt="楊虎城" />
               <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">楊虎城</div>
             </div>
-            <div class="diorama-standee" data-step="0" data-anim="rush-left" style="left: 44%; bottom: 3%; height: 64%; z-index: 31;">
-              <img src="assets/zxl_crossed_arms_user.png" alt="張學良" />
+            <div class="diorama-standee" data-step="0" data-anim="rush-left" style="left: 49%; bottom: 12%; height: 48%; z-index: 31;">
+              <img src="assets/zxl_half_awkward9.png" alt="張學良" />
               <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">張學良</div>
             </div>
-            <div class="diorama-standee" data-step="0" data-anim="paper-slide-right" style="left: 65%; bottom: 3%; height: 69%; z-index: 32;">
-              <img src="assets/cks_angry_full.webp" alt="蔣介石軍裝督師" />
+            <div class="diorama-standee" data-step="0" data-anim="paper-slide-right" style="left: 72%; bottom: 12%; height: 55%; z-index: 32;">
+              <img src="assets/cks_angry9.png" alt="蔣介石軍裝督師" />
               <div class="char-tag-pill" style="left:45%;top:34%;bottom:auto;transform:none;font-size:25px;">蔣介石</div>
             </div>
           ${fuseTimelineHTML(1)}
-          ${hangingPlaqueHTML({date:"1936 年 12 月 4 日",place:"西安",style:"left:52px;top:105px; --symmetric-cords:1;",step:0})}
-          <div class="juice-slide-header pos-tl" style="left:52px;top:62px;">
+          ${hangingPlaqueHTML({date:"1936 年 12 月 4 日",place:"西安",style:"left:52px; --symmetric-cords:1;",step:0})}
+          <div class="juice-slide-header pos-bl" style="left:52px;bottom:24px;">
             <span class="jsh-num">09</span>
             <h2 class="jsh-title">親赴西安</h2>
           </div>
