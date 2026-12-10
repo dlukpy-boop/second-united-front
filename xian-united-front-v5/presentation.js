@@ -57,7 +57,7 @@
 
   // Chapter 3 (Slides 08–12) Burning Fuse Bomb Countdown Timeline
   function fuseTimelineHTML(activeIdx) {
-    const dates=["10月31日","12月4日","12月","12月9日","12月11日"];
+    const dates=["31.10","4.12","12月","9.12","11.12"];
     const progress=[15,32,49,66,81][activeIdx];
     return `<div class="paper-fuse collage-fuse" style="--flame-x:${progress}%;">
       <img class="collage-fuse-base" src="assets/fuse_collage_base.webp" alt="">
@@ -1189,13 +1189,14 @@
               <img class="full-backdrop-img slow-push" src="assets/bg_05_huaqing_d.webp" alt="華清池五間廳日景" />
               <div class="full-backdrop-vignette"></div>
 
-              <div class="diorama-standee" style="right: 3%; bottom: 0; height: 61%; z-index: 12;">
-                <img id="cks-slide10-img" style="filter:drop-shadow(3px 0 0 #fff8e9) drop-shadow(-3px 0 0 #fff8e9) drop-shadow(0 3px 0 #fff8e9) drop-shadow(0 -3px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35));" src="assets/cks_half_forehead.webp" alt="蔣介石拒絕" />
-              </div>
+
             </div>
           </div>
         `;
         elNar.innerHTML = `
+              <div class="diorama-standee" style="right: 3%; bottom: 0; height: 61%; z-index: 12;">
+                <img id="cks-slide10-img" style="filter:drop-shadow(3px 0 0 #fff8e9) drop-shadow(-3px 0 0 #fff8e9) drop-shadow(0 3px 0 #fff8e9) drop-shadow(0 -3px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35));" src="assets/cks_half_forehead.webp" alt="蔣介石拒絕" />
+              </div>
               <div class="diorama-standee" style="right: 32%; bottom: 0; height: 61%; z-index: 35;">
                 <img id="zxl-slide10-img" style="filter:drop-shadow(1.5px 0 0 #fff8e9) drop-shadow(-1.5px 0 0 #fff8e9) drop-shadow(0 1.5px 0 #fff8e9) drop-shadow(0 -1.5px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35));" src="assets/zxl_half_plead.webp" alt="張學良再三勸諫" />
               </div>
@@ -2971,6 +2972,7 @@
       if (cks10) {
         const cksSrc = curStep >= 1 ? "assets/cks_01_03_1_revised.png" : "assets/cks_half_forehead.webp";
         if (!cks10.src.endsWith(cksSrc)) cks10.src = cksSrc;
+        cks10.parentElement.style.zIndex = curStep >= 1 ? "36" : "34";
       }
       if (onsenLayer && hallLayer) {
         onsenLayer.classList.add("is-hidden");
@@ -2980,8 +2982,8 @@
         introCard.style.display = curStep === 0 ? "" : "none";
       }
       if (zxl10) {
-        zxl10.parentElement.style.height = curStep >= 1 ? "69%" : "61%";
-        zxl10.parentElement.style.bottom = "0";
+        zxl10.parentElement.style.height = curStep >= 1 ? "66.24%" : "61%";
+        zxl10.parentElement.style.bottom = curStep >= 1 ? "-0.56%" : "0";
         zxl10.style.filter = curStep >= 1
           ? "drop-shadow(3px 0 0 #fff8e9) drop-shadow(-3px 0 0 #fff8e9) drop-shadow(0 3px 0 #fff8e9) drop-shadow(0 -3px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35))"
           : "drop-shadow(1.5px 0 0 #fff8e9) drop-shadow(-1.5px 0 0 #fff8e9) drop-shadow(0 1.5px 0 #fff8e9) drop-shadow(0 -1.5px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35))";
