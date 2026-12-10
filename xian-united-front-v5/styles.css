@@ -3171,3 +3171,17 @@ canvas.collage-fuse-explosion { left:35px; top:-92px; }
 }
 .arrivals-info-body {font-size:27px;line-height:1.55;}
 .arrivals-info-close {right:10px;top:7px;width:30px;height:30px;line-height:1;font-size:28px;}
+
+/* Fully exclude closed overlays from Safari compositing, including borders. */
+.context-drawer:not(.open),
+.photo-lightbox:not(.open),
+.jump-popover:not(.open),
+.s10-layer.is-hidden {
+  visibility:hidden;
+}
+.context-drawer.open,
+.photo-lightbox.open,
+.jump-popover.open,
+.s10-layer:not(.is-hidden) {
+  visibility:visible;
+}
