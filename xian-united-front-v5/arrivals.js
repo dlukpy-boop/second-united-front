@@ -37,9 +37,11 @@
           <div class="arrivals-person" data-person="${person.id}" hidden
             style="--slot:${person.slot}px; --tag:${person.tag}px; --pin:${person.pin}%; --cycle:${person.cycle}s;">
             <span class="arrivals-socket" aria-hidden="true"></span>
+            <div class="arrivals-figure-window">
             <button type="button" class="arrivals-figure" aria-label="${person.name}人物介紹" disabled>
               <img src="${assetRoot}/${person.id}.png" alt="" decoding="async" />
             </button>
+            </div>
             <div class="arrivals-tag-position">
               <button type="button" class="arrivals-tag" aria-label="${person.name}名牌，${person.day}抵達" disabled>
                 <img src="${assetRoot}/${person.id}-name.png" alt="" decoding="async" />
