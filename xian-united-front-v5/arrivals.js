@@ -57,7 +57,6 @@
         <span class="jsh-num">18</span>
         <h2 class="jsh-title">各方代表抵達西安</h2>
       </div>
-      <p class="arrivals-note">鐵皮玩具演繹 · 降落傘為舞台道具</p>
       <div class="arrivals-controls interactive">
         <button type="button" data-arrivals-replay>重播本幕</button>
         <button type="button" data-arrivals-sound aria-pressed="${soundEnabled}">音效${soundEnabled ? "開" : "關"}</button>
