@@ -1432,8 +1432,8 @@
             backing: "backing-vermilion",
             meta: "1936年12月12日｜華清池 → 驪山",
             paragraphs: [
-              "<span class='hl-red nw'>張學良、楊虎城</span>發動兵諫，蔣介石驚醒<span class='nw'>攀牆</span>、<span class='nw'>赤腳逃往驪山</span>，終被尋獲<span class='nw'>扣留。</span>",
-              "<span data-step='1' style='display:inline;'>二人要求<span class='hl-ochre nw'>停止內戰、一致抗日</span>，這就是<span class='hl-red nw'>西安事變。</span></span>"
+              "<span id='s13-card-copy'><span class='hl-red nw'>張學良、楊虎城</span>發動兵諫，蔣介石驚醒<span class='nw'>攀牆</span>、<span class='nw'>赤腳逃往驪山</span>。</span>",
+              "<span id='s13-card-demand'><span class='hl-red nw'>張學良、楊虎城</span>要求<span class='hl-ochre nw'>停止內戰、一致抗日</span>。</span>"
             ],
             step: 0
           })}
@@ -3042,6 +3042,17 @@
     }
 
     if (slide.hasFlyDrop) {
+      const cardCopy = document.getElementById("s13-card-copy");
+      const cardDemand = document.getElementById("s13-card-demand");
+      if (cardCopy) {
+        cardCopy.innerHTML = curStep >= 1
+          ? "蔣介石在<span class='nw'>驪山</span>被尋獲並<span class='hl-red nw'>扣留</span>。"
+          : "<span class='hl-red nw'>張學良、楊虎城</span>發動兵諫，蔣介石驚醒<span class='nw'>攀牆</span>、<span class='nw'>赤腳逃往驪山</span>。";
+        const card = cardCopy.closest(".collage-card");
+        const meta = card && card.querySelector(".card-meta-line");
+        if (meta) meta.textContent = curStep >= 1 ? "1936年12月12日｜驪山" : "1936年12月12日｜華清池";
+      }
+      if (cardDemand) cardDemand.parentElement.style.display = curStep >= 1 ? "" : "none";
       const flyEl = document.getElementById("slide13-fly-drop");
       const actors = document.getElementById("s13-actors");
       const intro = [document.getElementById("s13-intro-ne"), document.getElementById("s13-intro-cks")].filter(Boolean);
