@@ -3103,3 +3103,6 @@ canvas.collage-fuse-explosion { left:35px; top:-92px; }
 }
 .s14-paper-sheet i { display:block; height:2px; background:#65523b; opacity:.65; }
 .s14-paper-sheet i:last-child { width:65%; }
+
+/* Readable scene 16/17 names placed beside the shoulder or jacket. */
+.char-tag-pill.scene-character-tag { bottom:auto; font-size:24px; line-height:1.2; padding:7px 16px; z-index:40; }
