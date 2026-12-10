@@ -1273,15 +1273,15 @@
         `;
         elNar.innerHTML = `
           ${fuseTimelineHTML(3)}
+          ${hangingPlaqueHTML({date:"1936 年 12 月 9 日",place:"西安",style:"left:52px;top:100px; --symmetric-cords:1;",step:0})}
           <div class="juice-slide-header pos-tl">
             <span class="jsh-num">11</span>
             <h2 class="jsh-title">學生請願</h2>
           </div>
           ${buildCard({
-            posStyle: "right: 298px; top: 204px; width: 622px;",
+            posStyle: "right: 298px; top: 300px; width: 622px;",
             cut: "cut-b",
             backing: "backing-ochre",
-            meta: "1936年12月9日｜西安",
             paragraphs: [
               "一二九運動一周年，西安學生<span class='nw'>上街請願</span>，要求<span class='hl-line nw'>停止內戰、出兵抗日</span>。",
               "<span class='nw'>張學良</span>出面勸阻學生，並表示將以<span class='hl-ochre nw'>實際行動</span>回應訴求。"
@@ -1320,15 +1320,15 @@
         `;
         elNar.innerHTML = `
           ${fuseTimelineHTML(4)}
+          ${hangingPlaqueHTML({date:"1936 年 12 月 11 日",place:"西安",style:"left:52px;top:100px; --symmetric-cords:1;",step:0})}
           <div class="juice-slide-header pos-tl">
             <span class="jsh-num">12</span>
             <h2 class="jsh-title">最後的抉擇</h2>
           </div>
           ${buildCard({
-            posStyle: "left: 52px; top: 204px; width: 760px;",
+            posStyle: "left: 52px; top: 300px; width: 760px;",
             cut: "cut-a",
             backing: "backing-vermilion",
-            meta: "1936年12月11日｜西安",
             paragraphs: [
               "多次勸諫無效，<span class='nw'>張學良</span>與<span class='nw'>楊虎城</span>決定採取<span class='hl-red nw'>軍事行動。</span>"
             ],
