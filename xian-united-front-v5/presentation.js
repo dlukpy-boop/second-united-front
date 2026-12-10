@@ -3349,12 +3349,26 @@
 
   // Touch swipe support
   let touchX = null;
-  stageEl.addEventListener("touchstart", (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  let touchOnPaper = false;
+  stageEl.addEventListener("touchstart", (e) => {
+    // Latch for the whole gesture, including release outside the figure.
+    touchOnPaper = touchOnPaper || Boolean(e.target.closest?.(".neg19-paper"));
+    touchX = touchOnPaper ? null : e.changedTouches[0].clientX;
+  }, { passive: true });
   stageEl.addEventListener("touchend", (e) => {
+    if (touchOnPaper) {
+      touchX = null;
+      if (e.touches.length === 0) touchOnPaper = false;
+      return;
+    }
     if (touchX === null) return;
     const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) > 48) { dx < 0 ? stepNext() : stepPrev(); }
     touchX = null;
+  }, { passive: true });
+  stageEl.addEventListener("touchcancel", () => {
+    touchX = null;
+    touchOnPaper = false;
   }, { passive: true });
 
   // Warm up browser image cache smoothly in the background so classroom slide transitions have 0ms flicker
