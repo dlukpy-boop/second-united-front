@@ -3061,7 +3061,10 @@ html, body {
 .collage-fuse .paper-fuse-dates { left:28px;right:115px;top:85px;font-size:17px;line-height:18px;white-space:nowrap; }
 
 /* Natural shadow follows the existing irregular paper silhouette. */
-.collage-fuse-base { filter:drop-shadow(4px 6px 3px rgba(20,15,10,.5)); }
+.collage-fuse-base { filter:drop-shadow(2px 3px 1px rgba(15,10,7,.6)) drop-shadow(7px 10px 5px rgba(15,10,7,.68)); }
 
 /* Keep the smaller real-photo comparison above all scene 13 illustrations. */
 .s13-location-panel { scale:.85; transform-origin:bottom right; z-index:45; }
+
+/* Align the burst bomb with the existing cut-paper bomb. */
+canvas.collage-fuse-explosion { left:35px; top:-92px; }

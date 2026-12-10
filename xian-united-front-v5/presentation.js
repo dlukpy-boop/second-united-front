@@ -8,6 +8,8 @@
   const R_EARTH = 6378137.0;
   const scene10CryingPose = new Image();
   scene10CryingPose.src = "assets/zxl_tears_revised10.png";
+  const fuseBurstFrames = new Image();
+  fuseBurstFrames.src = "assets/fuse_burst_frames.webp";
 
   // Bespoke Vintage Archival Museum Seal Logo for Real Historical Photos & Primary Documents
   function histBadgeHTML(kind = "photo", posClass = "") {
@@ -65,44 +67,54 @@
       <img class="collage-fuse-base" src="assets/fuse_collage_irregular.webp" alt="">
       <img class="collage-fuse-char" src="assets/fuse_collage_irregular.webp" alt="">
       <div class="collage-fire-position"><img src="assets/fuse_collage_fire.webp" alt="燃燒火頭"></div>
-      <img id="fuse-animation" class="collage-fuse-explosion" hidden alt="爆炸">
+      <canvas id="fuse-animation" class="collage-fuse-explosion" width="580" height="326" hidden role="img" aria-label="爆炸"></canvas>
       <div class="paper-fuse-dates">${dates.map((date,i)=>`<span class="${i===activeIdx?"active":""}">${date}</span>`).join("")}</div>
     </div>`;
   }
   function syncFuseFilm(slide, step) {
-    const image = document.getElementById("fuse-animation");
-    if (!image) return;
-    const wrapper = image.parentElement;
+    const canvas = document.getElementById("fuse-animation");
+    if (!canvas) return;
+    const wrapper = canvas.parentElement;
     const explode = slide.num === 12 && step >= 2;
     if (!explode) {
-      image._explosionToken = (image._explosionToken || 0) + 1;
-      clearTimeout(image._explosionTimer);
-      image.onload = null;
-      image.onerror = null;
-      image.dataset.explosionState = "";
-      image.hidden = true;
+      canvas._burstToken = (canvas._burstToken || 0) + 1;
+      cancelAnimationFrame(canvas._burstRaf);
+      canvas.dataset.explosionState = "";
+      canvas.hidden = true;
       wrapper.classList.remove("has-exploded");
-      image.removeAttribute("src");
       return;
     }
-    if (image.dataset.explosionState) return;
-    image.dataset.explosionState = "loading";
-    const token = image._explosionToken = (image._explosionToken || 0) + 1;
-    image.onload = () => {
-      if (!image.isConnected || image._explosionToken !== token) return;
-      image.dataset.explosionState = "playing";
-      image.hidden = false;
-      // The first two frames show the fuse. Remove the entire backing/date
-      // layer together when the actual burst begins at frame 2 (166 ms).
-      requestAnimationFrame(() => {
-        if (!image.isConnected || image._explosionToken !== token) return;
-        image._explosionTimer = setTimeout(() => {
-          if (image.isConnected && image._explosionToken === token) wrapper.classList.add("has-exploded");
-        }, 166);
-      });
+    if (canvas.dataset.explosionState) return;
+    canvas.dataset.explosionState = "loading";
+    const token = canvas._burstToken = (canvas._burstToken || 0) + 1;
+    const begin = () => {
+      if (!canvas.isConnected || canvas._burstToken !== token) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) { canvas.dataset.explosionState = ""; return; }
+      let start;
+      const paint = (now) => {
+        if (!canvas.isConnected || canvas._burstToken !== token) return;
+        if (start === undefined) start = now;
+        const frame = Math.floor((now - start) / 83);
+        if (frame >= 26) {
+          canvas.hidden = true;
+          canvas.dataset.explosionState = "finished";
+          return;
+        }
+        ctx.clearRect(0, 0, 580, 326);
+        ctx.drawImage(fuseBurstFrames, (frame % 6) * 580, Math.floor(frame / 6) * 326,
+          580, 326, 0, 0, 580, 326);
+        // Draw the first visible burst before removing the bomb, backing and
+        // dates in this same paint. The old fuse-only frames are omitted.
+        canvas.hidden = false;
+        wrapper.classList.add("has-exploded");
+        canvas.dataset.explosionState = "playing";
+        canvas._burstRaf = requestAnimationFrame(paint);
+      };
+      canvas._burstRaf = requestAnimationFrame(paint);
     };
-    image.onerror = () => { image.dataset.explosionState = ""; image.hidden = true; };
-    image.src = "assets/fuse_explosion.webp";
+    if (fuseBurstFrames.complete && fuseBurstFrames.naturalWidth) begin();
+    else fuseBurstFrames.addEventListener("load", begin, { once: true });
   }
 
   // Authentic Republic-Era Extra Broadsheet Newspaper Builder (Spin-In for Ch. 7–8)
