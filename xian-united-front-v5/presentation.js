@@ -62,6 +62,19 @@
     const dates=["31.10","4.12","12月","9.12","11.12"];
     const progress=[15,32,49,66,81][activeIdx];
     return `<div class="paper-fuse collage-fuse" style="--flame-x:${progress}%;">
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+        <defs>
+          <filter id="collage-fuse-white-edge" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="expanded"/>
+            <feTurbulence type="fractalNoise" baseFrequency=".065" numOctaves="2" seed="17" result="paperNoise"/>
+            <feDisplacementMap in="expanded" in2="paperNoise" scale="6" xChannelSelector="R" yChannelSelector="G" result="cutEdge"/>
+            <feFlood flood-color="#fffdf7" result="whitePaper"/>
+            <feComposite in="whitePaper" in2="cutEdge" operator="in" result="whiteBorder"/>
+            <feMerge><feMergeNode in="whiteBorder"/><feMergeNode in="SourceGraphic"/></feMerge>
+            <feDropShadow dx="2" dy="4" stdDeviation="1.5" flood-color="#251c15" flood-opacity=".28"/>
+          </filter>
+        </defs>
+      </svg>
       <img class="collage-fuse-base" src="assets/fuse_collage_irregular.webp" alt="">
       <img class="collage-fuse-char" src="assets/fuse_collage_irregular.webp" alt="">
       <div class="collage-fire-position"><img src="assets/fuse_collage_fire.webp" alt="燃燒火頭"></div>
