@@ -3106,3 +3106,13 @@ canvas.collage-fuse-explosion { left:35px; top:-92px; }
 
 /* Readable scene 16/17 names placed beside the shoulder or jacket. */
 .char-tag-pill.scene-character-tag { bottom:auto; font-size:24px; line-height:1.2; padding:7px 16px; z-index:40; }
+
+/* Larger tin figures insert through the city surface rather than exposing tabs. */
+.arrivals-figure-window {
+  position:absolute; inset:0; z-index:4; pointer-events:none;
+  clip-path:inset(0 0 calc(100% - 525px) 0);
+}
+.arrivals-figure {
+  left:calc(var(--slot) - 82px); top:154px; width:164px; height:410px;
+  transform-origin:var(--pin) 90.5%;
+}
