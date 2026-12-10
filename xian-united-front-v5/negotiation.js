@@ -12,8 +12,8 @@ n.innerHTML=`<section class="neg19-stage" aria-label="西安談判人物教學�
 <div class="neg19-date"><span>1936 年 12 月 24 日</span></div>
 <div class="neg19-players">${people.map(([id,name],i)=>`<button type="button" class="neg19-paper" data-person="${id}" aria-label="${name}，可拖曳" style="--delay:${.65+i*.09}s"><img draggable="false" src="assets/negotiation/${id}.png" alt="${name}獨立人物紙牌"><span>${name}</span></button>`).join("")}</div>
 <div class="juice-slide-header pos-bl"><span class="jsh-num">19</span><h2 class="jsh-title">西安談判</h2></div>
-<div class="neg19-tools"><button type="button" data-neg-reset>重置人物</button><button type="button" data-neg-copy aria-expanded="false">歷史解說 ＋</button></div>
-<article class="neg19-copy" hidden><p>1936年12月24日，周恩來在西安會見蔣介石。經各方斡旋，蔣介石作出<strong>口頭承諾</strong>，同意<span>停止剿共、推動聯共抗日。</span></p><small>人物位置為教學情境示意。</small></article>
+<div class="neg19-tools"><button type="button" data-neg-reset>重置人物</button><button type="button" data-neg-copy aria-expanded="true">收起解說 −</button></div>
+<article class="neg19-copy"><p>1936年12月24日，周恩來在西安會見蔣介石。經各方斡旋，蔣介石作出<strong>口頭承諾</strong>，同意<span>停止剿共、推動聯共抗日。</span></p><small>人物位置為教學情境示意。</small></article>
 </section>`;
 mount(n.querySelector(".neg19-stage"));
 }
