@@ -1402,14 +1402,14 @@
               <img src="assets/cks_climb.webp" alt="蔣介石跳窗攀牆逃走" />
             </div>
           <div id="s13-actors" style="position:absolute;inset:0;z-index:35;visibility:hidden;pointer-events:none;">
-              <div class="diorama-standee" id="s13-ne-search" style="right: 34%; bottom: 11%; height: 52%; z-index: 35;">
-                <img src="assets/crowd_ne_run.webp" alt="東北軍搜山" />
+              <div class="diorama-standee" id="s13-ne-search" style="right: 3%; bottom: 11%; height: 52%; z-index: 35;">
+                <img style="transform:scaleX(-1);" src="assets/crowd_ne_run.webp" alt="東北軍搜山" />
               </div>
-              <div class="diorama-standee" id="s13-cks-barefoot" style="right: 11%; bottom: 11%; height: 65%; z-index: 36;">
-                <img src="assets/cks_barefoot.webp" alt="蔣介石赤腳逃往驪山" />
+              <div class="diorama-standee" id="s13-cks-barefoot" style="left: 50%; bottom: 11%; height: 65%; z-index: 36;">
+                <img style="transform:translateX(-50%);" src="assets/cks_barefoot.webp" alt="蔣介石赤腳逃往驪山" />
               </div>
-              <div class="diorama-standee" id="s13-rocks" style="right: 5%; bottom: 1%; height: 35%; z-index: 37;">
-                <img src="assets/prop_rocks.webp" alt="驪山岩石前景" />
+              <div class="diorama-standee" id="s13-rocks" style="left: 50%; bottom: 1%; height: 35%; z-index: 37;">
+                <img style="transform:translateX(-50%);" src="assets/prop_rocks.webp" alt="驪山岩石前景" />
               </div>
           </div>
           <!-- 實物雙繩木吊牌：同晚保留 1936.12.12，由「凌晨・華清池」原地換成「凌晨・驪山」 -->
@@ -3072,8 +3072,8 @@
               })
               .set(actors, { visibility: "visible" }, "+=0.1");
             const entrances = [
-              ["s13-ne-search", -1500, 40, -5],
-              ["s13-cks-barefoot", 1400, -120, 6],
+              ["s13-ne-search", 1500, 40, 5],
+              ["s13-cks-barefoot", -1400, -120, -6],
               ["s13-rocks", 80, 850, -3]
             ];
             entrances.forEach(([id, x, y, rotation], i) => {
