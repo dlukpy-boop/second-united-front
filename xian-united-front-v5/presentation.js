@@ -1208,7 +1208,7 @@
           </div>
 
 
-          <button id="huaqing-info-open" aria-expanded="false" aria-controls="huaqing-info" style="position:absolute;left:52px;top:490px;z-index:35;pointer-events:auto;background:#f4e8ce;border:2px solid #302319;padding:10px 18px;font:800 25px var(--font-serif);cursor:pointer;">華清池・今昔 ＋</button>
+          <button id="huaqing-info-open" aria-expanded="false" aria-controls="huaqing-info" style="position:absolute;left:785px;top:108px;z-index:35;pointer-events:auto;background:#f4e8ce;border:2px solid #302319;padding:10px 18px;font:800 25px var(--font-serif);cursor:pointer;">華清池・今昔 ＋</button>
           <section id="huaqing-info" hidden role="dialog" aria-modal="true" aria-label="華清池介紹與今昔對照" style="position:absolute;inset:0;z-index:70;pointer-events:auto;transform:scale(.88);transform-origin:center;border:3px solid #3c3023;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.5);overflow:hidden;background:#f2e7cf;">
             <img src="assets/huaqing_intro_updated.png" alt="華清池景觀" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
             <button id="huaqing-info-close" style="position:absolute;right:35px;top:30px;z-index:3;font:800 24px var(--font-serif);padding:8px 16px;cursor:pointer;">關閉 ×</button>
@@ -1230,7 +1230,7 @@
           </section>
           <!-- 第 1–2 拍主文卡 -->
           ${buildCard({
-            posStyle: "left: 52px; top: 225px; width: 750px;",
+            posStyle: "left: 52px; top: 190px; width: 750px;",
             cut: "cut-d",
             backing: "backing-slate",
             paragraphs: [
@@ -1240,7 +1240,7 @@
             step: 0
           })}
 
-          <div class="giant-stamp-card" data-step="1" data-anim="stamp" style="left: 52px; top: 565px;">
+          <div class="giant-stamp-card" data-step="1" data-anim="stamp" style="left: 52px; top: 450px;">
             <div class="giant-word-box">哭諫</div>
             <div class="giant-sub-strip">以情相求，仍遭拒絕。</div>
           </div>
