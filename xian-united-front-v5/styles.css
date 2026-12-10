@@ -3116,3 +3116,16 @@ canvas.collage-fuse-explosion { left:35px; top:-92px; }
   left:calc(var(--slot) - 82px); top:154px; width:164px; height:410px;
   transform-origin:var(--pin) 90.5%;
 }
+
+.arrivals-socket { opacity:0; left:calc(var(--slot) - 14px); top:521px; width:28px; height:8px; }
+.arrivals-info-card {
+  position:absolute; top:177px; width:300px; min-height:340px; box-sizing:border-box;
+  z-index:45; padding:30px 23px 24px; background:rgba(255,248,229,.88);
+  border:2px solid #795b36; box-shadow:6px 8px 0 rgba(48,32,19,.28);
+  color:#30251b; pointer-events:auto; backdrop-filter:blur(2px);
+}
+.arrivals-info-card[hidden] { display:none; }
+.arrivals-info-card h3 { font-size:36px; margin:15px 0; }
+.arrivals-info-date { font-size:21px; margin:0; font-weight:700; color:#8f3020; }
+.arrivals-info-body { font-size:25px; line-height:1.55; margin:0; }
+.arrivals-info-close { position:absolute;right:8px;top:5px;background:none;border:0;font-size:30px;color:#30251b;cursor:pointer; }
