@@ -1619,15 +1619,15 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img slow-push" src="assets/bg_08_nanjing.webp" alt="南京國民政府辦公室" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee" data-anim="lunge" style="left: 9%; bottom: 2%; height: 64%; z-index: 12;">
+            <div class="diorama-standee" data-anim="lunge" style="left: 9%; bottom: 0; height: 64%; z-index: 12;">
               <img src="assets/hyq_cmd.webp" alt="何應欽" />
               <div class="char-tag-pill scene-character-tag" style="left:76%;top:35%;">何應欽</div>
             </div>
             <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 24%; bottom: 2%; height: 63%; z-index: 12;">
               <img src="assets/szw_mediate.webp" alt="宋子文" />
-              <div class="char-tag-pill scene-character-tag" style="left:23%;top:64%;">宋子文</div>
+              <div class="char-tag-pill scene-character-tag" style="left:88%;top:57%;">宋子文</div>
             </div>
-            <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 4%; bottom: 2%; height: 65%; z-index: 14;">
+            <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 4%; bottom: 0; height: 65%; z-index: 14;">
               <img src="assets/sml_phone.webp" alt="宋美齡" />
               <div class="char-tag-pill scene-character-tag" style="left:55%;top:43%;">宋美齡</div>
             </div>
