@@ -57,6 +57,10 @@
         <span class="jsh-num">18</span>
         <h2 class="jsh-title">各方代表抵達西安</h2>
       </div>
+      <section class="arrivals-info-card interactive" hidden role="dialog" aria-label="人物介紹">
+        <button type="button" class="arrivals-info-close" aria-label="關閉人物介紹">×</button>
+        <p class="arrivals-info-date"></p><h3></h3><p class="arrivals-info-body"></p>
+      </section>
       <div class="arrivals-controls interactive">
         <button type="button" data-arrivals-replay>重播本幕</button>
         <button type="button" data-arrivals-sound aria-pressed="${soundEnabled}">音效${soundEnabled ? "開" : "關"}</button>
@@ -102,10 +106,23 @@
   }
 
   function bind(callbacks) {
+    const info = document.querySelector(".arrivals-info-card");
+    const closeInfo = () => { info.hidden = true; };
+    info.querySelector(".arrivals-info-close").onclick = closeInfo;
+    info.onkeydown = (event) => { if (event.key === "Escape") closeInfo(); };
     for (const person of people) {
       const item = stage.querySelector(`[data-person="${person.id}"]`);
       for (const button of item.querySelectorAll("button")) {
-        button.addEventListener("click", () => callbacks.showPerson(person));
+        button.addEventListener("click", () => {
+          const same = !info.hidden && info.dataset.person === person.id;
+          info.hidden = same;
+          if (same) return;
+          info.dataset.person = person.id;
+          info.style.left = (person.slot - 150) + "px";
+          info.querySelector(".arrivals-info-date").textContent = person.date;
+          info.querySelector("h3").textContent = person.name;
+          info.querySelector(".arrivals-info-body").textContent = person.role;
+        });
       }
     }
     const narrative = document.getElementById("narrative-stage");
@@ -160,6 +177,7 @@
       .set(date, { autoAlpha: 0 }, 0)
       .fromTo(socket, { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, start)
       .to(figure, { y: 0, rotation: person.tilt, duration: person.fall, ease: "power2.in" }, start)
+      .set(socket, { opacity: 0 }, land)
       .call(() => sound("click"), [], land)
       .to(toy, { keyframes: [{ y: 3, duration: 0.045 }, { y: -2, duration: 0.045 }, { y: 0, duration: 0.065 }], ease: "none" }, land)
       .call(() => sound("spring"), [], land + 0.08)
@@ -203,7 +221,9 @@
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     items.forEach((item, index) => setPerson(item, index <= beat));
     gsap.set(toy, { y: 0 });
-    gsap.set(stage.querySelectorAll(".arrivals-socket"), { clearProps: "opacity" });
+    gsap.set(stage.querySelectorAll(".arrivals-socket"), { opacity: 0 });
+    const info = document.querySelector(".arrivals-info-card");
+    if (info) info.hidden = true;
     cue = gsap.timeline();
 
     const opening = entry && beat === 0;
