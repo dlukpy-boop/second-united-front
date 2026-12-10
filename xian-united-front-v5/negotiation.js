@@ -1,13 +1,14 @@
 (() => {
 "use strict";
 const people=[
-["zxl","張學良",230,500],["yhc","楊虎城",420,500],
-["zel","周恩來",760,500],["szw","宋子文",950,500],
-["sml","宋美齡",1140,500],["cks","蔣介石",1390,500]];
+["zxl","張學良",230,610],["yhc","楊虎城",420,610],
+["zel","周恩來",760,610],["szw","宋子文",950,610],
+["sml","宋美齡",1140,610],["cks","蔣介石",1390,610]];
 function render(v,n){
 v.innerHTML="";
 n.innerHTML=`<section class="neg19-stage" aria-label="西安談判人物教學舞台">
-<img class="neg19-backdrop" src="assets/negotiation/bg.png" alt="張學良公館及高桂滋公館剪紙舞台，人物位置為教學示意">
+<img class="neg19-backdrop" src="assets/negotiation/bg-confirmed.png" alt="張學良公館及高桂滋公館剪紙舞台，人物位置為教學示意">
+<div class="neg19-building neg19-building-left">張學良公館</div><div class="neg19-building neg19-building-right">高桂滋公館</div>
 <div class="neg19-date"><span>1936 年 12 月 24 日</span></div>
 <div class="neg19-players">${people.map(([id,name],i)=>`<button type="button" class="neg19-paper" data-person="${id}" aria-label="${name}，可拖曳" style="--delay:${.65+i*.09}s"><img draggable="false" src="assets/negotiation/${id}.png" alt="${name}獨立人物紙牌"><span>${name}</span></button>`).join("")}</div>
 <div class="juice-slide-header pos-bl"><span class="jsh-num">19</span><h2 class="jsh-title">西安談判</h2></div>
