@@ -3068,3 +3068,38 @@ html, body {
 
 /* Align the burst bomb with the existing cut-paper bomb. */
 canvas.collage-fuse-explosion { left:35px; top:-92px; }
+
+/* Scene 14: give the demands breathing room and group dispatch props nearby. */
+#s14-eight-board { top:188px; }
+.s14-demand-banner { left:auto; right:48px; transform:rotate(-1deg); }
+.s14-dispatch-scene {
+  position:absolute; left:60px; bottom:24px; width:640px; height:238px;
+  z-index:26; pointer-events:none;
+}
+.s14-person { position:absolute; bottom:0; height:232px; }
+.s14-person img {
+  display:block; width:auto; height:100%;
+  filter:drop-shadow(2px 0 0 #fff8e9) drop-shadow(-2px 0 0 #fff8e9)
+    drop-shadow(0 2px 0 #fff8e9) drop-shadow(0 -2px 0 #fff8e9)
+    drop-shadow(5px 7px 3px rgba(25,20,12,.38));
+}
+.s14-zhang { left:0; z-index:2; }
+.s14-yang { left:205px; z-index:3; }
+.s14-telephone,.s14-telegraph {
+  position:absolute; width:auto; object-fit:contain;
+  filter:drop-shadow(4px 6px 3px rgba(20,15,10,.4));
+}
+.s14-telephone { left:440px; bottom:0; height:102px; z-index:5; }
+.s14-telegraph { left:535px; bottom:5px; height:105px; z-index:6; }
+.s14-dispatch-papers {
+  position:absolute; left:465px; bottom:83px; width:113px; height:123px;
+  background:#e6d7b5; border:1.5px solid #65523b;
+  rotate:9deg; z-index:1; box-shadow:4px 5px 0 rgba(24,18,10,.25);
+}
+.s14-paper-sheet {
+  position:absolute; inset:-5px 5px 5px -5px; background:#fff4da;
+  border:1.5px solid #65523b; rotate:-15deg; padding:20px 12px 10px;
+  display:flex; flex-direction:column; gap:9px;
+}
+.s14-paper-sheet i { display:block; height:2px; background:#65523b; opacity:.65; }
+.s14-paper-sheet i:last-child { width:65%; }

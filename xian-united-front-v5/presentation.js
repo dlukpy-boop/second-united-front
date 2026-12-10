@@ -1530,19 +1530,21 @@
             step: 0
           })}
 
-          <!-- 張學良、楊虎城頭像 ＋ 民國電話／電報通電裝飾 -->
-          <div class="slide14-duo-strip">
-            <div class="slide14-heads">
-              <div class="slide14-head-badge"><img src="assets/zxl_half_firm.webp" alt="張學良" /></div>
-              <div class="slide14-head-badge"><img src="assets/yhc_half_serious.webp" alt="楊虎城" /></div>
+          <div class="s14-dispatch-scene">
+            <div class="s14-person s14-zhang" data-step="0" data-anim="paper-slide-right">
+              <img src="assets/s14_zxl_read_letter.webp" alt="張學良閱讀通電文件" />
             </div>
-            <div class="slide14-props-row">
-              <img src="assets/prop_phone.webp" alt="民國電話" />
-              <img src="assets/prop_telegraph.webp" alt="民國通電電報" />
+            <div class="s14-person s14-yang" data-step="0" data-anim="paper-rise">
+              <img src="assets/s14_yhc_direct.webp" alt="楊虎城發出指示" />
             </div>
+            <div class="s14-dispatch-papers" role="img" aria-label="通電文件">
+              <span class="s14-paper-sheet"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <img class="s14-telephone" src="assets/prop_phone.webp" alt="民國電話" />
+            <img class="s14-telegraph" src="assets/prop_telegraph.webp" alt="民國電報機" />
           </div>
 
-          <div class="core-demand-stamp" data-step="1" data-anim="stamp">停止內戰，一致抗日。</div>
+          <div class="core-demand-stamp s14-demand-banner" data-step="1" data-anim="stamp">停止內戰，一致抗日。</div>
         `;
       }
     },
