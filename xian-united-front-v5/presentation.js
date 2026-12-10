@@ -1384,30 +1384,34 @@
             <!-- 第一幕：華清池夜襲（底層佈景） -->
             <img class="full-backdrop-img" src="assets/bg_06_huaqing_n.webp" alt="華清池五間廳夜景兵諫" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee" data-anim="rush-fast" style="right: 30%; bottom: 6%; height: 56%; z-index: 11;">
-              <img src="assets/crowd_ne_run.webp" alt="東北軍突入華清池" />
-            </div>
-            <div class="diorama-standee" data-anim="rush-right" style="right: 7%; bottom: 5%; height: 65%; z-index: 13;">
-              <img src="assets/cks_climb.webp" alt="蔣介石跳窗攀牆逃走" />
-            </div>
+
 
             <!-- 第二幕：驪山佈景板「由上而下」吊景落台（Step 1 無閃切垂降！） -->
             <div class="fly-drop-scenery" id="slide13-fly-drop" style="transform: translateY(-112%);">
               <img class="full-backdrop-img settled" src="assets/bg_07_lishan.webp" alt="驪山冬夜紙板佈景" />
               <div class="full-backdrop-vignette"></div>
-              <div class="diorama-standee" id="s13-ne-search" style="right: 34%; bottom: 11%; height: 52%; z-index: 10;">
-                <img src="assets/crowd_ne_run.webp" alt="東北軍搜山" />
-              </div>
-              <div class="diorama-standee" id="s13-cks-barefoot" style="right: 11%; bottom: 11%; height: 65%; z-index: 12;">
-                <img src="assets/cks_barefoot.webp" alt="蔣介石赤腳逃往驪山" />
-              </div>
-              <div class="diorama-standee" id="s13-rocks" style="right: 5%; bottom: 1%; height: 35%; z-index: 16;">
-                <img src="assets/prop_rocks.webp" alt="驪山岩石前景" />
-              </div>
+
             </div>
           </div>
         `;
         elNar.innerHTML = `
+            <div id="s13-intro-ne" class="diorama-standee" data-step="0" data-anim="rush-fast" style="right: 30%; bottom: 6%; height: 56%; z-index: 35;">
+              <img src="assets/crowd_ne_run.webp" alt="東北軍突入華清池" />
+            </div>
+            <div id="s13-intro-cks" class="diorama-standee" data-step="0" data-anim="rush-right" style="right: 7%; bottom: 5%; height: 65%; z-index: 36;">
+              <img src="assets/cks_climb.webp" alt="蔣介石跳窗攀牆逃走" />
+            </div>
+          <div id="s13-actors" style="position:absolute;inset:0;z-index:35;visibility:hidden;pointer-events:none;">
+              <div class="diorama-standee" id="s13-ne-search" style="right: 34%; bottom: 11%; height: 52%; z-index: 35;">
+                <img src="assets/crowd_ne_run.webp" alt="東北軍搜山" />
+              </div>
+              <div class="diorama-standee" id="s13-cks-barefoot" style="right: 11%; bottom: 11%; height: 65%; z-index: 36;">
+                <img src="assets/cks_barefoot.webp" alt="蔣介石赤腳逃往驪山" />
+              </div>
+              <div class="diorama-standee" id="s13-rocks" style="right: 5%; bottom: 1%; height: 35%; z-index: 37;">
+                <img src="assets/prop_rocks.webp" alt="驪山岩石前景" />
+              </div>
+          </div>
           <!-- 實物雙繩木吊牌：同晚保留 1936.12.12，由「凌晨・華清池」原地換成「凌晨・驪山」 -->
           <div class="hanging-date-plaque" data-step="0" data-anim="drop-plaque" style="right: 48px;">
             <div class="hdp-cords" aria-hidden="true"><span></span><span></span></div>
@@ -2808,6 +2812,9 @@
     const slide = SLIDES[curIdx];
     const keepDomInPlace = Boolean(slide.inPlaceStep && !animateScene);
     if (slide.num !== 18) window.XianArrivals.leave();
+    if (window._s13Tl && (slide.num !== 13 || curStep === 0 || !keepDomInPlace)) {
+      window._s13Tl.kill(); window._s13Tl = null;
+    }
 
     // Stage mood class (Slide 27 step 2 switches smoothly to mood-dark over full-bleed archival flags photo!)
     const activeMood = (slide.num === 27 && curStep >= 2) ? "mood-dark" : (slide.mood || "mood-dark");
@@ -3036,31 +3043,43 @@
 
     if (slide.hasFlyDrop) {
       const flyEl = document.getElementById("slide13-fly-drop");
+      const actors = document.getElementById("s13-actors");
+      const intro = [document.getElementById("s13-intro-ne"), document.getElementById("s13-intro-cks")].filter(Boolean);
       const placeEl = document.getElementById("s13-plaque-place");
-      if (placeEl) {
-        const nextPlace = curStep >= 1 ? "凌晨・驪山" : "凌晨・華清池";
-        if (placeEl.textContent !== nextPlace) {
-          placeEl.textContent = nextPlace;
-          gsap.fromTo(placeEl, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.32 });
-        }
-      }
-      if (flyEl) {
+      if (placeEl) placeEl.textContent = curStep >= 1 ? "凌晨・驪山" : "凌晨・華清池";
+      if (flyEl && actors) {
         if (curStep >= 1) {
           if (flyEl.dataset.dropped !== "1") {
             flyEl.dataset.dropped = "1";
-            gsap.to(flyEl, {
-              yPercent: 0,
-              y: 0,
-              duration: 0.85,
-              ease: "bounce.out",
-              onComplete: () => stageMicroShake(6)
+            gsap.killTweensOf(intro);
+            gsap.set(actors, { visibility: "hidden" });
+            window._s13Tl = gsap.timeline()
+              .set(intro, { visibility: "hidden" })
+              .fromTo(flyEl, { yPercent: -112, y: 0 }, {
+                yPercent: 0, y: 0, duration: 0.85, ease: "bounce.out",
+                onComplete: () => stageMicroShake(6)
+              })
+              .set(actors, { visibility: "visible" }, "+=0.1");
+            const entrances = [
+              ["s13-ne-search", -1500, 40, -5],
+              ["s13-cks-barefoot", 1400, -120, 6],
+              ["s13-rocks", 80, 850, -3]
+            ];
+            entrances.forEach(([id, x, y, rotation], i) => {
+              const actor = document.getElementById(id);
+              if (actor) window._s13Tl.fromTo(actor,
+                { x, y, rotation, opacity: 1 },
+                { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.65,
+                  ease: "back.out(1.15)", immediateRender: true },
+                0.95 + i * 0.1);
             });
-          } else {
-            gsap.set(flyEl, { yPercent: 0, y: 0 });
           }
         } else {
           flyEl.dataset.dropped = "0";
-          gsap.set(flyEl, { yPercent: -112 });
+          gsap.killTweensOf(flyEl);
+          gsap.set(flyEl, { yPercent: -112, y: 0 });
+          gsap.set(actors, { visibility: "hidden" });
+          gsap.set(intro, { visibility: "visible" });
         }
       }
     }
@@ -3144,6 +3163,12 @@
       const req = Number(el.dataset.step || 0);
       const visible = curStep >= req;
       el.style.display = visible ? "" : "none";
+      if (slide.num === 13 && req === 1 && curStep === 1 && window._s13Tl && window._s13Tl.isActive()) {
+        el.style.visibility = "hidden";
+        window._s13Tl.set(el, { visibility: "visible" }, 0.95);
+        window._s13Tl.call(() => runElementAnim(el, el.dataset.anim || ""), [], 0.95);
+        return;
+      }
       if (visible && (animateScene || req === curStep)) {
         runElementAnim(el, el.dataset.anim || "");
       }
