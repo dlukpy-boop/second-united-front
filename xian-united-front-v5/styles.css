@@ -3055,3 +3055,5 @@ html, body {
 
 .collage-fuse::before { display:none; }
 .collage-fuse .paper-fuse-dates { left:22px;right:105px;top:91px;font-size:18px;line-height:1; }
+
+.collage-fuse.has-exploded .paper-fuse-dates { visibility:hidden; }
