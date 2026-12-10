@@ -3060,5 +3060,8 @@ html, body {
 
 .collage-fuse .paper-fuse-dates { left:28px;right:115px;top:85px;font-size:17px;line-height:18px;white-space:nowrap; }
 
-/* White cut-paper edge belongs to the bomb image and shares its explosion visibility. */
-.collage-fuse-base { filter:url("#collage-fuse-white-edge"); }
+/* Natural shadow follows the existing irregular paper silhouette. */
+.collage-fuse-base { filter:drop-shadow(4px 6px 3px rgba(20,15,10,.5)); }
+
+/* Keep the smaller real-photo comparison above all scene 13 illustrations. */
+.s13-location-panel { scale:.85; transform-origin:bottom right; z-index:45; }
