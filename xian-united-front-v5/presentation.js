@@ -60,8 +60,8 @@
     const dates=["31.10","4.12","12月","9.12","11.12"];
     const progress=[15,32,49,66,81][activeIdx];
     return `<div class="paper-fuse collage-fuse" style="--flame-x:${progress}%;">
-      <img class="collage-fuse-base" src="assets/fuse_collage_base.webp" alt="">
-      <img class="collage-fuse-char" src="assets/fuse_collage_base.webp" alt="">
+      <img class="collage-fuse-base" src="assets/fuse_collage_rim.webp" alt="">
+      <img class="collage-fuse-char" src="assets/fuse_collage_rim.webp" alt="">
       <div class="collage-fire-position"><img src="assets/fuse_collage_fire.webp" alt="燃燒火頭"></div>
       <img id="fuse-animation" class="collage-fuse-explosion" hidden alt="爆炸">
       <div class="paper-fuse-dates">${dates.map((date,i)=>`<span class="${i===activeIdx?"active":""}">${date}</span>`).join("")}</div>
