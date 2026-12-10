@@ -4,14 +4,17 @@
   const assetRoot = "assets/arrivals";
   const people = [
     { id: "zel", name: "周恩來", day: "12 月 17 日", date: "1936 年 12 月 17 日",
+      photo: "assets/arrivals/zel-history.jpg",
       role: "中共代表。應邀赴西安，參與調停，促成以談判和平解決事變。",
       slot: 454, tag: 335, pin: 49.8, tilt: -5, sway: -1, fall: 0.48, drift: 1.92, cycle: 3.4 },
     { id: "szw", name: "宋子文", day: "12 月 20 日", date: "1936 年 12 月 20 日",
+      photo: "assets/arrivals/szw-history.jpg",
       role: "國民政府前財政部長。20 日先赴西安了解情況，22 日陪同宋美齡再到西安，參與談判。",
       slot: 751, tag: 872, pin: 50, tilt: 4.5, sway: 1, fall: 0.53, drift: 2.18, cycle: 3.9 },
     { id: "sml", name: "宋美齡", day: "12 月 22 日", date: "1936 年 12 月 22 日",
+      photo: "assets/hist_sml_xian.webp",
       role: "蔣介石夫人。親赴西安與各方斡旋，協助以談判方式促成蔣介石獲釋。",
-      slot: 1049, tag: 1185, pin: 49.5, tilt: -4, sway: -1, fall: 0.5, drift: 2.38, cycle: 3.65 }
+      slot: 1009, tag: 1145, pin: 49.5, tilt: -4, sway: -1, fall: 0.5, drift: 2.38, cycle: 3.65 }
   ];
   const assets = [
     `${assetRoot}/xian.png`,
@@ -59,7 +62,8 @@
       </div>
       <section class="arrivals-info-card interactive" hidden role="dialog" aria-label="人物介紹">
         <button type="button" class="arrivals-info-close" aria-label="關閉人物介紹">×</button>
-        <p class="arrivals-info-date"></p><h3></h3><p class="arrivals-info-body"></p>
+        <img class="arrivals-info-photo" alt="" />
+        <div class="arrivals-info-copy"><p class="arrivals-info-date"></p><h3></h3><p class="arrivals-info-body"></p></div>
       </section>
       <div class="arrivals-controls interactive">
         <button type="button" data-arrivals-replay>重播本幕</button>
@@ -118,7 +122,12 @@
           info.hidden = same;
           if (same) return;
           info.dataset.person = person.id;
-          info.style.left = (person.slot - 150) + "px";
+          info.style.left = "300px";
+          const toyImage = stage.querySelector(".arrivals-toy img");
+          if (toyImage.naturalWidth) info.style.height = (900 * toyImage.naturalHeight / toyImage.naturalWidth) + "px";
+          const photo = info.querySelector(".arrivals-info-photo");
+          photo.src = person.photo;
+          photo.alt = person.name + "歷史照片";
           info.querySelector(".arrivals-info-date").textContent = person.date;
           info.querySelector("h3").textContent = person.name;
           info.querySelector(".arrivals-info-body").textContent = person.role;

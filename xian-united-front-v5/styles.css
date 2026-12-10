@@ -3129,3 +3129,15 @@ canvas.collage-fuse-explosion { left:35px; top:-92px; }
 .arrivals-info-date { font-size:21px; margin:0; font-weight:700; color:#8f3020; }
 .arrivals-info-body { font-size:25px; line-height:1.55; margin:0; }
 .arrivals-info-close { position:absolute;right:8px;top:5px;background:none;border:0;font-size:30px;color:#30251b;cursor:pointer; }
+
+/* Introductions overlay the Xi'an toy, matching its full footprint. */
+.arrivals-info-card {
+  left:300px; top:325px; width:900px; height:430px; min-height:0;
+  display:grid; grid-template-columns:300px 1fr; gap:30px; padding:25px 32px;
+  background:rgba(255,248,229,.88); overflow:auto;
+}
+.arrivals-info-card[hidden] {display:none;}
+.arrivals-info-photo {width:100%;height:100%;min-height:0;object-fit:contain;align-self:stretch;}
+.arrivals-info-copy {align-self:center;}
+.arrivals-info-card h3 {font-size:40px;margin:12px 0 18px;}
+.arrivals-info-body {font-size:28px;line-height:1.55;}
