@@ -1749,22 +1749,25 @@
       title: "蔣介石獲釋",
       mood: "mood-vermilion",
       wings: [
-        { style: "left: 5%; top: 10%; width: 52%; height: 74%; background: #f2efe3; clip-path: polygon(1% 3%, 99% 0%, 96% 98%, 3% 95%); opacity: 0.16;" },
-        { style: "right: 7%; bottom: 8%; width: 18%; height: 46%; background: #ebb931; clip-path: polygon(10% 0%, 100% 5%, 88% 100%, 0% 94%);" }
+        { style: "left: 5%; top: 10%; width: 52%; height: 74%; background: #f2efe3; clip-path: polygon(1% 3%, 99% 0%, 96% 98%, 3% 95%); opacity: 0.16;" }
       ],
       steps: 2,
       inPlaceStep: true,
       render(elVis, elNar) {
-        elVis.innerHTML = "";
+        elVis.innerHTML = `
+          <div class="diorama-standee" data-anim="rush-right" style="right:3%;bottom:0;height:72%;z-index:12;">
+            <img src="assets/duo_cover_cloak.webp" alt="張學良陪同蔣介石離開西安，情境插畫" />
+          </div>
+        `;
         elNar.innerHTML = `
           ${hangingPlaqueHTML({ date: "1936.12.25", place: "西安・獲釋", style: "right: 52px;", step: 0 })}
           <div class="juice-slide-header pos-tl">
             <span class="jsh-num">20</span>
             <h2 class="jsh-title">蔣介石獲釋</h2>
           </div>
-          <!-- 撤走事變前三人合影，改以日期吊牌、獲釋主文與「和平解決」巨印作結 -->
+          <!-- 獲釋主文與雙人情境插畫 -->
           ${buildCard({
-            posStyle: "left: 110px; top: 230px; width: 880px;",
+            posStyle: "left: 80px; top: 230px; width: 820px;",
             cut: "cut-d",
             backing: "backing-ochre",
             meta: "1936年12月25日｜西安",
@@ -1773,8 +1776,8 @@
             ],
             step: 0
           })}
-          <div class="giant-stamp-card" data-step="1" data-anim="stamp" style="right: 110px; bottom: 88px;">
-            <div class="giant-word-box ochre" style="font-size:102px; padding:18px 54px;">和平解決</div>
+          <div class="giant-stamp-card" data-step="1" data-anim="stamp" style="left: 90px; bottom: 105px;">
+            <div class="giant-word-box ochre" style="font-size:86px; padding:18px 42px;">和平解決</div>
           </div>
         `;
       }
