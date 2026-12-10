@@ -65,6 +65,7 @@
         <img class="arrivals-info-photo" alt="" />
         <div class="arrivals-info-copy"><p class="arrivals-info-date"></p><h3></h3><p class="arrivals-info-body"></p></div>
       </section>
+      <div class="arrivals-main-copy" style="position:absolute;left:48px;top:155px;width:430px;padding:16px 20px;background:#f5efdf;color:#28231d;font-size:26px;line-height:1.5;z-index:25;pointer-events:none;"></div>
       <div class="arrivals-controls interactive">
         <button type="button" data-arrivals-replay>重播本幕</button>
         <button type="button" data-arrivals-sound aria-pressed="${soundEnabled}">音效${soundEnabled ? "開" : "關"}</button>
@@ -224,6 +225,8 @@
       bind(callbacks);
     }
     activeBeat = beat;
+    const mainCopy = document.querySelector(".arrivals-main-copy");
+    if (mainCopy) mainCopy.textContent = people[beat].day + "，" + people[beat].name + "：" + people[beat].role;
 
     const items = [...stage.querySelectorAll(".arrivals-person")];
     const toy = stage.querySelector(".arrivals-toy");
