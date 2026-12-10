@@ -1266,14 +1266,15 @@
               <img src="assets/crowd_students_full.webp" alt="西安請願學生" />
             </div>
             <!-- 第 1 拍：張學良與右上文卡同步出場，避開學生臉孔與主橫額 -->
-            <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 3%; bottom: 2%; height: 67%; z-index: 14;">
-              <img src="assets/zxl_salute.webp" alt="張學良勸阻學生" />
-            </div>
+
           </div>
         `;
         elNar.innerHTML = `
+            <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 3%; bottom: 2%; height: 73.7%; z-index: 35;">
+              <img src="assets/zxl_salute.webp" alt="張學良勸阻學生" />
+            </div>
           ${fuseTimelineHTML(3)}
-          ${hangingPlaqueHTML({date:"1936 年 12 月 9 日",place:"西安",style:"left:52px;top:100px; --symmetric-cords:1;",step:0})}
+          ${hangingPlaqueHTML({date:"1936 年 12 月 9 日",place:"西安",style:"left:50%;top:0;transform:translateX(-50%); --symmetric-cords:1;",step:0})}
           <div class="juice-slide-header pos-tl">
             <span class="jsh-num">11</span>
             <h2 class="jsh-title">學生請願</h2>
@@ -1320,7 +1321,7 @@
         `;
         elNar.innerHTML = `
           ${fuseTimelineHTML(4)}
-          ${hangingPlaqueHTML({date:"1936 年 12 月 11 日",place:"西安",style:"left:52px;top:100px; --symmetric-cords:1;",step:0})}
+          ${hangingPlaqueHTML({date:"1936 年 12 月 11 日",place:"西安",style:"left:50%;top:0;transform:translateX(-50%); --symmetric-cords:1;",step:0})}
           <div class="juice-slide-header pos-tl">
             <span class="jsh-num">12</span>
             <h2 class="jsh-title">最後的抉擇</h2>
