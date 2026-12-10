@@ -4,15 +4,15 @@
   const assetRoot = "assets/arrivals";
   const people = [
     { id: "zel", name: "周恩來", day: "12 月 17 日", date: "1936 年 12 月 17 日",
-      photo: "assets/arrivals/zel-history.jpg",
+      photo: "assets/arrivals/zel-user-portrait.webp",
       role: "中共代表。應邀赴西安，參與調停，促成以談判和平解決事變。",
       slot: 454, tag: 335, pin: 49.8, tilt: -5, sway: -1, fall: 0.48, drift: 1.92, cycle: 3.4 },
     { id: "szw", name: "宋子文", day: "12 月 20 日", date: "1936 年 12 月 20 日",
-      photo: "assets/arrivals/szw-history.jpg",
+      photo: "assets/arrivals/szw-user-portrait.webp",
       role: "國民政府前財政部長。20 日先赴西安了解情況，22 日陪同宋美齡再到西安，參與談判。",
       slot: 751, tag: 872, pin: 50, tilt: 4.5, sway: 1, fall: 0.53, drift: 2.18, cycle: 3.9 },
     { id: "sml", name: "宋美齡", day: "12 月 22 日", date: "1936 年 12 月 22 日",
-      photo: "assets/hist_sml_xian.webp",
+      photo: "assets/arrivals/sml-user-portrait.webp",
       role: "蔣介石夫人。親赴西安與各方斡旋，協助以談判方式促成蔣介石獲釋。",
       slot: 1009, tag: 1145, pin: 49.5, tilt: -4, sway: -1, fall: 0.5, drift: 2.38, cycle: 3.65 }
   ];
@@ -122,9 +122,9 @@
           info.hidden = same;
           if (same) return;
           info.dataset.person = person.id;
-          info.style.left = "300px";
+          info.style.left = "360px";
           const toyImage = stage.querySelector(".arrivals-toy img");
-          if (toyImage.naturalWidth) info.style.height = (900 * toyImage.naturalHeight / toyImage.naturalWidth) + "px";
+          info.style.height = "350px";
           const photo = info.querySelector(".arrivals-info-photo");
           photo.src = person.photo;
           photo.alt = person.name + "歷史照片";

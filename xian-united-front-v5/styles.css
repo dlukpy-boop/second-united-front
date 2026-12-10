@@ -3141,3 +3141,33 @@ canvas.collage-fuse-explosion { left:35px; top:-92px; }
 .arrivals-info-copy {align-self:center;}
 .arrivals-info-card h3 {font-size:40px;margin:12px 0 18px;}
 .arrivals-info-body {font-size:28px;line-height:1.55;}
+
+/* Scene 18 portrait card: compact cut-paper composition in the marked lower area. */
+.arrivals-info-card {
+  left:360px;top:460px;width:870px;height:350px;min-height:0;
+  grid-template-columns:225px 1fr;gap:30px;padding:26px 38px 26px 28px;
+  background:rgba(255,249,233,.93);border:0;overflow:visible;
+  backdrop-filter:none;isolation:isolate;box-shadow:7px 9px 5px rgba(44,29,16,.3);
+}
+.arrivals-info-card::before {
+  content:"";position:absolute;inset:7px -7px -8px 8px;z-index:-2;
+  background:rgba(179,133,53,.6);
+  clip-path:polygon(0 0,98% 1%,100% 93%,97% 100%,1% 98%);
+}
+.arrivals-info-card::after {
+  content:"";position:absolute;left:271px;top:27px;bottom:27px;width:3px;
+  background:#b13b2b;opacity:.8;
+}
+.arrivals-info-photo {
+  width:225px;height:294px;object-fit:contain;background:#f2e8d2;
+  border:6px solid #fffaf0;box-sizing:border-box;rotate:-1.5deg;
+  box-shadow:3px 4px 0 rgba(51,38,24,.23);
+}
+.arrivals-info-copy {align-self:center;}
+.arrivals-info-date {font-size:22px;letter-spacing:.04em;color:#a63225;}
+.arrivals-info-card h3 {
+  display:table;font-size:40px;line-height:1.25;margin:12px 0 18px;
+  padding:0 7px 3px 0;border-bottom:5px solid #e5b63c;
+}
+.arrivals-info-body {font-size:27px;line-height:1.55;}
+.arrivals-info-close {right:10px;top:7px;width:30px;height:30px;line-height:1;font-size:28px;}
