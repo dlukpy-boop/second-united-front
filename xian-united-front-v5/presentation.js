@@ -536,7 +536,7 @@
     { label: "12.12 西安事變",  slide: 13, endSlide: 18 },
     { label: "12.25 和平解決",  slide: 19, endSlide: 23 },
     { label: "1937.7 七七事變", slide: 24, endSlide: 25, pivotal77: true },
-    { label: "1937.9 國共合作", slide: 26, endSlide: 29 }
+    { label: "1937.9 國共合作", slide: 26, endSlide: 28 }
   ];
 
   // =========================================================================
@@ -1772,6 +1772,7 @@
             backing: "backing-ochre",
             meta: "1936年12月25日｜西安",
             paragraphs: [
+              "經各方談判，蔣介石同意停止內戰、聯共抗日。",
               "<span class='nw'>12月25日</span>，<span class='nw'>蔣介石</span>獲釋，<span class='hl-red nw'>張學良親自陪同</span><span class='nw'>離開西安。</span>"
             ],
             step: 0
@@ -2226,57 +2227,7 @@
       num: 28,
       code: "28",
       chapter: "第八章　歷史意義",
-      title: "結束對峙",
-      mood: "mood-dark",
-      steps: 2,
-      inPlaceStep: true,
-      render(elVis, elNar) {
-        elVis.innerHTML = `
-          <div class="full-backdrop-wrap" data-zoom-src="assets/hist_peace_wall.webp" data-zoom-cap="「停止內戰・團結禦侮・和平統一」歷史原照" data-zoom-kind="photo" style="cursor:zoom-in;">
-            <img class="full-backdrop-img bw-archival" src="assets/hist_peace_wall.webp" alt="停止內戰團結禦侮城門標語歷史原照" />
-            <div class="full-backdrop-vignette"></div>
-            ${histBadgeHTML("photo", "pos-tl")}
-          </div>
-        `;
-        elNar.innerHTML = `
-          <div class="juice-slide-header pos-bl">
-            <span class="jsh-num">28</span>
-            <h2 class="jsh-title">結束對峙</h2>
-          </div>
-
-          ${republicBroadsheetHTML({
-            paperName: "和平統一特刊",
-            extraLabel: "號外",
-            dateStamp: "1924 — 1937",
-            verticalTitle: "結束十年對峙",
-            redTitle: true,
-            bodyHTML: `
-              <p class="card-body-p" style="font-size:34px;"><span class='hl-red nw'>西安事變和平解決</span>，促使國共由<span class='hl-line nw'>武裝對立</span><span class='nw'>走向${hlCircle("合作")}。</span></p>
-              <div class="coop-timeline-strip">
-                <span class="cts-node is-coop">1924–1927 第一次合作</span>
-                <span class="cts-arrow">➔</span>
-                <span class="cts-node">1927 國共分裂</span>
-                <span class="cts-arrow">➔</span>
-                <span class="cts-node is-xian">1936 西安事變和平解決</span>
-                <span class="cts-arrow">➔</span>
-                <span class="cts-node is-final">1937 第二次合作</span>
-              </div>
-            `,
-            footerLeft: "國共分合時序・第壹頁",
-            footerRight: "停止內戰・團結禦侮",
-            posStyle: "position:absolute; left:48px; top:140px; width:960px; z-index:25;",
-            rot: -1.0,
-            step: 1
-          })}
-        `;
-      }
-    },
-
-    {
-      num: 29,
-      code: "29",
-      chapter: "第八章　歷史意義",
-      title: "一致抗日",
+      title: "對政局的影響",
       mood: "mood-vermilion",
       wings: [
         { style: "right: 5%; top: 9%; width: 46%; height: 78%; background: #f2efe3; clip-path: polygon(2% 1%, 99% 0%, 100% 97%, 0% 99%);" },
@@ -2288,8 +2239,8 @@
         elVis.innerHTML = "";
         elNar.innerHTML = `
           <div class="juice-slide-header pos-tl">
-            <span class="jsh-num">29</span>
-            <h2 class="jsh-title">一致抗日</h2>
+            <span class="jsh-num">28</span>
+            <h2 class="jsh-title">對政局的影響</h2>
           </div>
 
           ${buildPhotoFlat({
@@ -2306,11 +2257,11 @@
             paperName: "全民族抗戰序幕",
             extraLabel: "號外",
             dateStamp: "民國廿六年・終章",
-            verticalTitle: "一致對外抗日",
+            verticalTitle: "由內戰走向抗戰",
             redTitle: true,
             bodyHTML: `
-              <p class="card-body-p" style="font-size:32px;"><span class='hl-red nw'>國共合作</span>壯大了中國的抗日力量，日本企圖阻止中國抗日力量進一步壯大。</p>
-              <p class="card-body-p" data-step="2" style="font-size:32px;">兩黨一致抗日，<span class='hl-ochre nw'>振奮全國士氣、動員全民抗敵</span>，為${hlCircle("抗戰勝利")}奠定基礎。</p>
+              <p class="card-body-p" style="font-size:29px;">西安事變和平解決，促使國共結束近十年的武裝對峙，為第二次國共合作奠定基礎。</p>
+              <p class="card-body-p" data-step="2" style="font-size:29px;">國共再度合作，壯大抗日力量，<span class='hl-ochre nw'>振奮全國士氣、動員全民抗敵</span>，為${hlCircle("抗戰勝利")}奠定基礎。日本軍國主義勢力則企圖阻止中國抗日力量壯大。</p>
             `,
             footerLeft: "抗日民族統一戰線",
             footerRight: "全民族抗戰開端",
@@ -3246,8 +3197,8 @@
     }
 
     // Update Bottom Timeline & Quick Jump State
-    sitNum.textContent = slide.num === 0 ? "序幕" : `${slide.code} / 29`;
-    const pct = slide.num === 0 ? 0 : ((slide.num - 1) / 28) * 100;
+    sitNum.textContent = slide.num === 0 ? "序幕" : `${slide.code} / 28`;
+    const pct = slide.num === 0 ? 0 : ((slide.num - 1) / 27) * 100;
     timelineRailFill.style.width = `${pct}%`;
 
     const msBtns = timelineNodesEl.querySelectorAll(".tl-ms-btn");
