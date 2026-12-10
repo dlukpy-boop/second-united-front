@@ -1619,14 +1619,17 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img slow-push" src="assets/bg_08_nanjing.webp" alt="南京國民政府辦公室" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee" data-anim="lunge" style="left: 9%; bottom: 2%; height: 57%; z-index: 12;">
+            <div class="diorama-standee" data-anim="lunge" style="left: 9%; bottom: 2%; height: 64%; z-index: 12;">
               <img src="assets/hyq_cmd.webp" alt="何應欽" />
+              <div class="char-tag-pill scene-character-tag" style="left:76%;top:35%;">何應欽</div>
             </div>
             <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 24%; bottom: 2%; height: 63%; z-index: 12;">
               <img src="assets/szw_mediate.webp" alt="宋子文" />
+              <div class="char-tag-pill scene-character-tag" style="left:23%;top:64%;">宋子文</div>
             </div>
-            <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 4%; bottom: 2%; height: 58%; z-index: 14;">
+            <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 4%; bottom: 2%; height: 65%; z-index: 14;">
               <img src="assets/sml_phone.webp" alt="宋美齡" />
+              <div class="char-tag-pill scene-character-tag" style="left:55%;top:43%;">宋美齡</div>
             </div>
           </div>
         `;
@@ -1677,11 +1680,13 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img slow-push" src="assets/bg_09_cave.webp" alt="陝北保安窯洞" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee" style="left: 5%; bottom: 3%; height: 69%; z-index: 12;">
+            <div class="diorama-standee" style="left: 4%; bottom: 3%; height: 78%; z-index: 12;">
               <img src="assets/mao_explain.webp" alt="毛澤東" />
+              <div class="char-tag-pill scene-character-tag" style="left:68%;top:33%;">毛澤東</div>
             </div>
-            <div class="diorama-standee" style="left: 25%; bottom: 3%; height: 69%; z-index: 13;">
+            <div class="diorama-standee" style="left: 24%; bottom: 3%; height: 78%; z-index: 13;">
               <img src="assets/zel_coat.webp" alt="周恩來" />
+              <div class="char-tag-pill scene-character-tag" style="left:74%;top:48%;">周恩來</div>
             </div>
           </div>
         `;
