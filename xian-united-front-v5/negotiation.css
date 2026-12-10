@@ -1,0 +1,22 @@
+.neg19-stage{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#d4cfc5;pointer-events:auto;color:#231f19}
+.neg19-backdrop{position:absolute;left:24px;top:57px;width:calc(100% - 48px);height:calc(100% - 65px);object-fit:contain;filter:saturate(.32) contrast(.96);pointer-events:none}
+.neg19-date{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2000;padding-top:48px;pointer-events:none}
+.neg19-date:before,.neg19-date:after{content:"";position:absolute;top:0;height:50px;width:3px;background:#776343}
+.neg19-date:before{left:32px}.neg19-date:after{right:32px}
+.neg19-date span{display:block;background:#24231f;color:#f1d283;border:2px solid #bf9c58;padding:10px 30px;font-size:28px;font-weight:800;box-shadow:4px 5px 0 #554738}
+.neg19-players{position:absolute;inset:105px 20px 98px;pointer-events:none}
+.neg19-paper{position:absolute;width:180px;height:250px;padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none;pointer-events:auto;animation:neg19-enter .45s cubic-bezier(.2,.7,.3,1) var(--delay) backwards}
+.neg19-paper img{display:block;width:180px;height:220px;object-fit:contain;filter:drop-shadow(2px 4px 2px rgba(20,18,15,.35));pointer-events:none;transition:filter .15s,transform .15s}
+.neg19-paper:before{content:"";position:absolute;left:40px;right:40px;top:212px;height:9px;border-radius:50%;background:rgba(25,20,15,.24);filter:blur(3px);z-index:-1}
+.neg19-paper span{display:table;margin:5px auto 0;background:#f7edd9;color:#30251c;border:1px solid #746044;padding:2px 12px;font:800 19px/1.2 var(--font-serif);box-shadow:2px 3px 0 #65543d}
+.neg19-paper.is-held{cursor:grabbing;animation:none}
+.neg19-paper.is-held img{transform:translateY(-8px) rotate(-.8deg);filter:drop-shadow(6px 12px 5px rgba(20,18,15,.5))}
+.neg19-paper:focus-visible{outline:3px solid #efc555;outline-offset:3px}
+.neg19-stage .juice-slide-header{z-index:2100;pointer-events:none}
+.neg19-stage .jsh-title{color:#fff5dd;text-shadow:2px 3px 3px #25231e}
+.neg19-tools{position:absolute;right:32px;bottom:18px;z-index:2200;display:flex;gap:12px}
+.neg19-tools button{font:800 21px var(--font-serif);padding:8px 16px;background:#f5ead3;border:1px solid #61513d;color:#30271d;box-shadow:3px 3px 0 #76634b;cursor:pointer}
+.neg19-copy{position:absolute;left:510px;right:32px;bottom:75px;z-index:2150;padding:18px 24px;background:rgba(255,248,229,.97);border-left:7px solid #b53625;box-shadow:6px 7px 0 rgba(35,28,19,.4)}
+.neg19-copy[hidden]{display:none}.neg19-copy p{margin:0;font-size:26px;line-height:1.5;font-weight:700}.neg19-copy strong{color:#ab3020}.neg19-copy span{background:#efd15b}.neg19-copy small{display:block;margin-top:6px;font-size:16px;color:#655b4c}
+@keyframes neg19-enter{from{translate:0 65px}to{translate:0 0}}
+@media(prefers-reduced-motion:reduce){.neg19-paper{animation:none}.neg19-paper img{transition:none}}

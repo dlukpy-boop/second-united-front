@@ -1738,45 +1738,7 @@
         body: "12月24日晚周恩來面見蔣介石，蔣以人格擔保作出口頭承諾：停止剿共、聯紅抗日，不簽書面字據。"
       },
       render(elVis, elNar) {
-        elVis.innerHTML = `
-          <div class="full-backdrop-wrap">
-            <img class="full-backdrop-img slow-push" src="assets/bg_10_parlor.webp" alt="西安談判會客室" />
-            <div class="full-backdrop-vignette"></div>
-            <!-- 談判桌前焦點：蔣介石與周恩來會晤，宋美齡及張學良陪同斡旋 -->
-            <div class="diorama-standee" style="right: 35.5%; bottom: 16%; height: 57%; z-index: 11;">
-              <img src="assets/zxl_think.webp" alt="張學良" />
-            </div>
-            <div class="diorama-standee" style="right: 25.5%; bottom: 16%; height: 59%; z-index: 12;">
-              <img src="assets/zel_forward.webp" alt="周恩來" />
-            </div>
-            <div class="diorama-standee" style="right: 13.5%; bottom: 16%; height: 62%; z-index: 14;">
-              <img src="assets/cks_forehead.webp" alt="蔣介石作出口頭承諾" />
-            </div>
-            <div class="diorama-standee" style="right: 2.5%; bottom: 16%; height: 57%; z-index: 12;">
-              <img src="assets/sml_stride.webp" alt="宋美齡" />
-            </div>
-            <div class="diorama-standee" style="right: 3%; bottom: 2%; height: 29%; z-index: 16;">
-              <img src="assets/prop_long_tbl.webp" alt="談判長桌" />
-            </div>
-          </div>
-        `;
-        elNar.innerHTML = `
-          <div class="juice-slide-header pos-bl">
-            <span class="jsh-num">19</span>
-            <h2 class="jsh-title">西安談判</h2>
-          </div>
-          <article class="collage-card cut-a interactive" style="left: 44px; top: 112px; width: 675px;" data-step="1">
-            <div class="card-stack">
-              <div class="card-shadow" aria-hidden="true"></div>
-              <div class="card-backing backing-ochre" aria-hidden="true"></div>
-              <div class="card-face">
-                <div class="card-meta-line">1936年12月24日｜西安</div>
-                <p class="card-body-p"><span class='nw'>12月24日</span>，<span class='hl-red nw'>周恩來</span>在西安會見<span class='nw'>蔣介石。</span></p>
-                <p class="card-body-p" data-step="2">經各方斡旋，蔣介石作出<span class='nw'>${hlCircle("口頭承諾")}，</span>同意<span class='hl-ochre nw'>停止剿共</span>、推動<span class='hl-line nw'>聯共抗日。</span></p>
-              </div>
-            </div>
-          </article>
-        `;
+        window.XianNegotiation.render(elVis, elNar);
       }
     },
 
