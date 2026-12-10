@@ -1730,7 +1730,7 @@
       chapter: "第六章　和平解決",
       title: "西安談判",
       mood: "mood-dark",
-      steps: 3,
+      steps: 1,
       inPlaceStep: true,
       ccp: {
         year: "1936.12.24",
