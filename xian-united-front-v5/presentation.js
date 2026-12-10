@@ -6,6 +6,8 @@
 (() => {
   const GIS = window.ROC_GIS_DATA;
   const R_EARTH = 6378137.0;
+  const scene10CryingPose = new Image();
+  scene10CryingPose.src = "assets/zxl_tears_revised10.png";
 
   // Bespoke Vintage Archival Museum Seal Logo for Real Historical Photos & Primary Documents
   function histBadgeHTML(kind = "photo", posClass = "") {
@@ -2983,16 +2985,26 @@
         introCard.style.display = curStep === 0 ? "" : "none";
       }
       if (zxl10) {
-        zxl10.parentElement.style.height = curStep >= 1 ? "66.24%" : "61%";
-        zxl10.parentElement.style.bottom = curStep >= 1 ? "-0.56%" : "0";
-        zxl10.style.filter = curStep >= 1
-          ? "drop-shadow(3px 0 0 #fff8e9) drop-shadow(-3px 0 0 #fff8e9) drop-shadow(0 3px 0 #fff8e9) drop-shadow(0 -3px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35))"
-          : "drop-shadow(1.5px 0 0 #fff8e9) drop-shadow(-1.5px 0 0 #fff8e9) drop-shadow(0 1.5px 0 #fff8e9) drop-shadow(0 -1.5px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35))";
-        const targetSrc = curStep >= 1 ? "assets/zxl_tears_revised10.png" : "assets/zxl_half_plead.webp";
-        if (!zxl10.src.endsWith(targetSrc)) {
-          zxl10.src = targetSrc;
-          gsap.fromTo(zxl10, { scale: 0.96 }, { scale: 1, duration: 0.32, ease: "power2.out" });
-        }
+        const crying = curStep >= 1;
+        const targetSrc = crying ? "assets/zxl_tears_revised10.png" : "assets/zxl_half_plead.webp";
+        zxl10.dataset.pose = targetSrc;
+        const applyPose = () => {
+          if (!zxl10.isConnected || zxl10.dataset.pose !== targetSrc) return;
+          gsap.killTweensOf(zxl10);
+          gsap.set(zxl10, { clearProps: "transform" });
+          zxl10.parentElement.style.height = crying ? "66.24%" : "61%";
+          // The crying PNG's opaque lower edge is y=1164 of 1199.
+          // Move its transparent bottom margin below the stage.
+          zxl10.parentElement.style.bottom = crying ? "-1.94%" : "0";
+          zxl10.style.filter = crying
+            ? "drop-shadow(3px 0 0 #fff8e9) drop-shadow(-3px 0 0 #fff8e9) drop-shadow(0 3px 0 #fff8e9) drop-shadow(0 -3px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35))"
+            : "drop-shadow(1.5px 0 0 #fff8e9) drop-shadow(-1.5px 0 0 #fff8e9) drop-shadow(0 1.5px 0 #fff8e9) drop-shadow(0 -1.5px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35))";
+        };
+        // Swap the loaded pose and its geometry in the same frame.
+        // Keep Step 0 at its original size while Step 1 loads.
+        zxl10.onload = applyPose;
+        if (!zxl10.src.endsWith(targetSrc)) zxl10.src = targetSrc;
+        if (zxl10.complete && zxl10.naturalWidth) applyPose();
       }
     }
 
