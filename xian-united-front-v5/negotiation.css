@@ -20,3 +20,5 @@
 .neg19-copy[hidden]{display:none}.neg19-copy p{margin:0;font-size:26px;line-height:1.5;font-weight:700}.neg19-copy strong{color:#ab3020}.neg19-copy span{background:#efd15b}.neg19-copy small{display:block;margin-top:6px;font-size:16px;color:#655b4c}
 @keyframes neg19-enter{from{translate:0 65px}to{translate:0 0}}
 @media(prefers-reduced-motion:reduce){.neg19-paper{animation:none}.neg19-paper img{transition:none}}
+
+.neg19-copy{padding:14px 22px}.neg19-copy p{font-size:24px;line-height:1.45}
