@@ -3059,3 +3059,6 @@ html, body {
 .collage-fuse.has-exploded .paper-fuse-dates { visibility:hidden; }
 
 .collage-fuse .paper-fuse-dates { left:28px;right:115px;top:85px;font-size:17px;line-height:18px;white-space:nowrap; }
+
+/* White cut-paper edge belongs to the bomb image and shares its explosion visibility. */
+.collage-fuse-base { filter:url("#collage-fuse-white-edge"); }
