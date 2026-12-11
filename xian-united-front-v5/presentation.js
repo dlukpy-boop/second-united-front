@@ -1619,7 +1619,7 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img slow-push" src="assets/bg_08_nanjing.webp" alt="南京國民政府辦公室" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee" data-anim="lunge" style="left: 9%; bottom: 0; height: 64%; z-index: 12;">
+            <div class="diorama-standee" data-anim="lunge" style="left: 9%; bottom: 0; height: 72%; z-index: 12;">
               <img src="assets/hyq_cmd.webp" alt="何應欽" />
               <div class="char-tag-pill scene-character-tag" style="left:76%;top:35%;">何應欽</div>
             </div>
@@ -1627,13 +1627,14 @@
               <img src="assets/szw_mediate.webp" alt="宋子文" />
               <div class="char-tag-pill scene-character-tag" style="left:88%;top:57%;">宋子文</div>
             </div>
-            <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 4%; bottom: 0; height: 65%; z-index: 14;">
-              <img src="assets/sml_phone.webp" alt="宋美齡" />
-              <div class="char-tag-pill scene-character-tag" style="left:55%;top:43%;">宋美齡</div>
-            </div>
+
           </div>
         `;
         elNar.innerHTML = `
+            <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 0; bottom: 0; height: 74%; z-index: 36;">
+              <img src="assets/sml_phone.webp" alt="宋美齡" />
+              <div class="char-tag-pill scene-character-tag" style="left:55%;top:43%;">宋美齡</div>
+            </div>
           <div class="juice-slide-header pos-bl">
             <span class="jsh-num">16</span>
             <h2 class="jsh-title">南京政府的分歧</h2>
@@ -1642,9 +1643,9 @@
             posStyle: "left: 48px; top: 70px; width: 655px;",
             cut: "cut-a",
             backing: "backing-vermilion",
-            meta: "1936年12月｜南京　【武力討伐】",
+            meta: "1936年12月｜南京 <strong style='font-size:34px;letter-spacing:.04em;color:var(--ink);'>武力鎮壓</strong>",
             paragraphs: [
-              "<span class='hl-red nw'>何應欽</span>主張以<span class='hl-line nw'>軍事行動</span><span class='nw'>討伐張、楊。</span>"
+              "<span style='white-space:nowrap;font-size:34px;letter-spacing:0;'><span class='hl-red'>何應欽</span>主張以武力討伐張、楊。</span>"
             ],
             step: 0
           })}
@@ -1652,9 +1653,9 @@
             posStyle: "right: 48px; top: 70px; width: 735px;",
             cut: "cut-b",
             backing: "backing-slate",
-            meta: "1936年12月｜南京　【和平營救】",
+            meta: "1936年12月｜南京 <strong style='font-size:34px;letter-spacing:.04em;color:var(--ink);'>和平營救</strong>",
             paragraphs: [
-              "<span class='hl-ochre nw'>宋美齡、宋子文</span>主張透過談判營救<span class='nw'>蔣介石</span>，避免內戰擴大。"
+              "<span style='display:block;max-width:490px;'><span class='hl-ochre nw'>宋美齡、宋子文</span>主張透過談判營救<span class='nw'>蔣介石</span>，避免內戰擴大。</span>"
             ],
             step: 1
           })}
@@ -2940,24 +2941,34 @@
       const introCard = document.getElementById("s10-intro-card");
       const zxl10 = document.getElementById("zxl-slide10-img");
       const cks10 = document.getElementById("cks-slide10-img");
-      if (cks10) {
-        const cksSrc = curStep >= 1 ? "assets/cks_01_03_1_revised.png" : "assets/cks_half_forehead.webp";
-        if (!cks10.src.endsWith(cksSrc)) cks10.src = cksSrc;
-        cks10.parentElement.style.zIndex = curStep >= 1 ? "36" : "34";
-      }
       if (onsenLayer && hallLayer) {
         onsenLayer.classList.add("is-hidden");
         hallLayer.classList.remove("is-hidden");
       }
-      if (introCard) {
-        introCard.style.display = curStep === 0 ? "" : "none";
-      }
-      if (zxl10) {
+      if (introCard) introCard.style.display = curStep === 0 ? "" : "none";
+      if (zxl10 && cks10) {
         const crying = curStep >= 1;
         const targetSrc = crying ? "assets/zxl_tears_revised10.png" : "assets/zxl_half_plead.webp";
-        zxl10.dataset.pose = targetSrc;
-        const applyPose = () => {
-          if (!zxl10.isConnected || zxl10.dataset.pose !== targetSrc) return;
+        const cksSrc = crying ? "assets/cks_scold_confirmed10.webp" : "assets/cks_half_forehead.webp";
+        const pairKey = targetSrc + "|" + cksSrc;
+        zxl10.dataset.posePair = pairKey;
+        // Decode both poses before committing either change; cold-cache loads stay synchronous visually.
+        const loadPose = (src) => new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => img.decode ? img.decode().then(() => resolve(src), reject) : resolve(src);
+          img.onerror = reject;
+          img.src = src;
+        });
+        if (!crying) {
+          ["assets/zxl_tears_revised10.png", "assets/cks_scold_confirmed10.webp"].forEach((src) => {
+            const preload = new Image(); preload.src = src;
+          });
+        }
+        Promise.all([loadPose(targetSrc), loadPose(cksSrc)]).then(() => {
+          if (!zxl10.isConnected || !cks10.isConnected || zxl10.dataset.posePair !== pairKey) return;
+          zxl10.src = targetSrc;
+          cks10.src = cksSrc;
+          cks10.parentElement.style.zIndex = crying ? "36" : "34";
           gsap.killTweensOf(zxl10);
           gsap.set(zxl10, { clearProps: "transform" });
           zxl10.parentElement.style.height = crying ? "66.24%" : "61%";
@@ -2967,12 +2978,7 @@
           zxl10.style.filter = crying
             ? "drop-shadow(3px 0 0 #fff8e9) drop-shadow(-3px 0 0 #fff8e9) drop-shadow(0 3px 0 #fff8e9) drop-shadow(0 -3px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35))"
             : "drop-shadow(1.5px 0 0 #fff8e9) drop-shadow(-1.5px 0 0 #fff8e9) drop-shadow(0 1.5px 0 #fff8e9) drop-shadow(0 -1.5px 0 #fff8e9) drop-shadow(4px 7px 4px rgba(0,0,0,.35))";
-        };
-        // Swap the loaded pose and its geometry in the same frame.
-        // Keep Step 0 at its original size while Step 1 loads.
-        zxl10.onload = applyPose;
-        if (!zxl10.src.endsWith(targetSrc)) zxl10.src = targetSrc;
-        if (zxl10.complete && zxl10.naturalWidth) applyPose();
+        }).catch((error) => console.warn("Scene 10 pose images could not load", error));
       }
     }
 
