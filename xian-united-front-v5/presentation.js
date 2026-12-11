@@ -1619,7 +1619,7 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img slow-push" src="assets/bg_08_nanjing.webp" alt="南京國民政府辦公室" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee" data-anim="lunge" style="left: 9%; bottom: 0; height: 72%; z-index: 12;">
+            <div class="diorama-standee" data-anim="lunge" style="left: 9%; bottom: 0; height: 70%; z-index: 12;">
               <img src="assets/hyq_cmd.webp" alt="何應欽" />
               <div class="char-tag-pill scene-character-tag" style="left:76%;top:35%;">何應欽</div>
             </div>
@@ -1640,7 +1640,7 @@
             <h2 class="jsh-title">南京政府的分歧</h2>
           </div>
           ${buildCard({
-            posStyle: "left: 48px; top: 70px; width: 655px;",
+            posStyle: "left: 48px; top: 58px; width: 655px;",
             cut: "cut-a",
             backing: "backing-vermilion",
             meta: "1936年12月｜南京 <strong style='font-size:34px;letter-spacing:.04em;color:var(--ink);'>武力鎮壓</strong>",
@@ -1655,7 +1655,7 @@
             backing: "backing-slate",
             meta: "1936年12月｜南京 <strong style='font-size:34px;letter-spacing:.04em;color:var(--ink);'>和平營救</strong>",
             paragraphs: [
-              "<span style='display:block;max-width:490px;'><span class='hl-ochre nw'>宋美齡、宋子文</span>主張透過談判營救<span class='nw'>蔣介石</span>，避免內戰擴大。</span>"
+              "<span style='display:block;max-width:490px;'><span class='hl-ochre nw'>宋美齡、宋子文</span>主張談判營救<span class='nw'>蔣介石</span>，避免內戰擴大。</span>"
             ],
             step: 1
           })}
