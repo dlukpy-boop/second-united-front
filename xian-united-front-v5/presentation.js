@@ -1352,7 +1352,7 @@
             <img class="full-backdrop-img slow-push" src="assets/bg_03_study.webp" alt="張楊密議書房" />
             <div class="full-backdrop-vignette"></div>
             <div class="diorama-standee" style="right: 25%; bottom: 13%; height: 63%; z-index: 12;">
-              <img src="assets/zxl_firm.webp" alt="張學良堅定決策" />
+              <img src="assets/zxl_firm_clean12.webp" alt="張學良堅定決策" />
             </div>
             <div class="diorama-standee" style="right: 6%; bottom: 13%; height: 62%; z-index: 13;">
               <img src="assets/yhc_serious.webp" alt="楊虎城密議" />
@@ -1531,7 +1531,7 @@
           })}
 
           <div class="s14-dispatch-scene">
-            <div class="s14-person s14-zhang" data-step="0" data-anim="paper-slide-right">
+            <div class="s14-person s14-zhang" style="height:260px;left:-18px;" data-step="0" data-anim="paper-slide-right">
               <img src="assets/s14_zxl_read_letter.webp" alt="張學良閱讀通電文件" />
             </div>
             <div class="s14-person s14-yang" data-step="0" data-anim="paper-rise">
@@ -1623,15 +1623,16 @@
               <img src="assets/hyq_cmd.webp" alt="何應欽" />
               <div class="char-tag-pill scene-character-tag" style="left:76%;top:35%;">何應欽</div>
             </div>
-            <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 24%; bottom: 2%; height: 63%; z-index: 12;">
-              <img src="assets/szw_mediate.webp" alt="宋子文" />
-              <div class="char-tag-pill scene-character-tag" style="left:88%;top:57%;">宋子文</div>
-            </div>
+
 
           </div>
         `;
         elNar.innerHTML = `
-            <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 0; bottom: 0; height: 74%; z-index: 36;">
+            <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: 24%; bottom: 2%; height: 63%; z-index: 35;">
+              <img src="assets/szw_mediate.webp" alt="宋子文" />
+              <div class="char-tag-pill scene-character-tag" style="left:88%;top:57%;">宋子文</div>
+            </div>
+            <div class="diorama-standee" data-step="1" data-anim="rush-right" style="right: -1%; bottom: 0; height: 84%; z-index: 36;">
               <img src="assets/sml_phone.webp" alt="宋美齡" />
               <div class="char-tag-pill scene-character-tag" style="left:55%;top:43%;">宋美齡</div>
             </div>
@@ -1681,11 +1682,11 @@
           <div class="full-backdrop-wrap">
             <img class="full-backdrop-img slow-push" src="assets/bg_09_cave.webp" alt="陝北保安窯洞" />
             <div class="full-backdrop-vignette"></div>
-            <div class="diorama-standee" style="left: 4%; bottom: 3%; height: 78%; z-index: 12;">
+            <div class="diorama-standee" style="left: 1%; bottom: 0; height: 89%; z-index: 12;">
               <img src="assets/mao_explain.webp" alt="毛澤東" />
               <div class="char-tag-pill scene-character-tag" style="left:68%;top:33%;">毛澤東</div>
             </div>
-            <div class="diorama-standee" style="left: 24%; bottom: 3%; height: 78%; z-index: 13;">
+            <div class="diorama-standee" style="left: 24%; bottom: 0; height: 89%; z-index: 13;">
               <img src="assets/zel_coat.webp" alt="周恩來" />
               <div class="char-tag-pill scene-character-tag" style="left:74%;top:48%;">周恩來</div>
             </div>
@@ -3051,7 +3052,7 @@
 
     if (slide.num === 14) {
       const board = document.getElementById("s14-eight-board");
-      if (board) board.classList.toggle("focus-core", curStep >= 1);
+      if (board) board.classList.remove("focus-core");
     }
 
     if (slide.num === 15) {
