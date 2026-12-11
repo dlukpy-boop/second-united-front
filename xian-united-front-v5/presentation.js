@@ -1636,7 +1636,7 @@
               <img src="assets/sml_phone.webp" alt="宋美齡" />
               <div class="char-tag-pill scene-character-tag" style="left:55%;top:43%;">宋美齡</div>
             </div>
-          <div class="juice-slide-header pos-bl">
+          <div class="juice-slide-header pos-bl" style="z-index:40;">
             <span class="jsh-num">16</span>
             <h2 class="jsh-title">南京政府的分歧</h2>
           </div>
