@@ -1782,7 +1782,7 @@ html, body {
   transition: opacity 200ms ease, transform 220ms var(--ease-paper);
 }
 
-.jump-popover:not([hidden]) {
+.jump-popover.open {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
@@ -3175,7 +3175,7 @@ canvas.collage-fuse-explosion { left:35px; top:-92px; }
 /* Fully exclude closed overlays from Safari compositing, including borders. */
 .context-drawer:not(.open),
 .photo-lightbox:not(.open),
-.jump-popover[hidden],
+.jump-popover:not(.open),
 .s10-layer.is-hidden {
   visibility:hidden;
 }
