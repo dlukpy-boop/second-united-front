@@ -1,5 +1,5 @@
 .neg19-stage{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#d4cfc5;pointer-events:auto;color:#231f19}
-.neg19-backdrop{position:absolute;left:24px;top:57px;width:calc(100% - 48px);height:calc(100% - 65px);object-fit:contain;filter:saturate(.32) contrast(.96);pointer-events:none}
+.neg19-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.32) contrast(.96);pointer-events:none}
 .neg19-date{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2000;padding-top:48px;pointer-events:none}
 .neg19-date:before,.neg19-date:after{content:"";position:absolute;top:0;height:50px;width:3px;background:#776343}
 .neg19-date:before{left:32px}.neg19-date:after{right:32px}
