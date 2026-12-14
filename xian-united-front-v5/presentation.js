@@ -812,7 +812,7 @@
 
           <img src="assets/long_march_logo.png" alt="長征途中" data-anim="march-logo-enter" style="position:absolute;left:440px;top:205px;width:445px;height:135px;object-fit:contain;filter:drop-shadow(5px 7px 3px rgba(43,31,20,0.28));z-index:20;" data-step="0" />
           ${buildPhotoFlat({
-            src: "assets/manifesto_user.webp",
+            src: "assets/classroom-media/manifesto.jpg",
             caption: "1935年・中共《抗日救國宣言》（《八一宣言》）原件",
             kind: "doc",
             contain: false,
@@ -982,6 +982,8 @@
               </div>
             </div>
           </article>
+          ${window.XianMedia.button("biography", "張學良生平", "left:38px;top:410px;width:300px;", 0)}
+          ${window.XianMedia.button("extra", "人物花絮", "left:38px;top:469px;font-size:21px;padding:7px 14px;", 0)}
         `;
       }
     },
@@ -1191,8 +1193,8 @@
             <h2 class="jsh-title">親赴西安</h2>
           </div>
           ${buildPhotoFlat({
-            src: "assets/hist_xian_trio.webp",
-            caption: "西安事變前，張學良、楊虎城與蔣介石合影（左至右）",
+            src: "assets/classroom-media/trio.jpg",
+            caption: "事變前合影",
             kind: "photo",
             imgClass: "face-top",
             posStyle: "left: 52px; top: 345px; width: 350px; height: 220px;",
@@ -1329,6 +1331,7 @@
             ],
             step: 1
           })}
+          ${window.XianMedia.button("students", "學生請願・節目配圖", "left:52px;top:200px;", 1)}
         `;
       }
     },
@@ -1474,12 +1477,12 @@
               <span style="font-size:13px; opacity:0.8;">點擊原照放大檢視 ⊕</span>
             </div>
             <div class="s13-loc-grid">
-              <div class="s13-loc-card" data-zoom-src="assets/hist_huaqing_hall.webp" data-zoom-cap="事發地點｜華清池五間廳（蔣介石行轅）" data-zoom-kind="photo">
-                <img src="assets/hist_huaqing_hall.webp" alt="華清池五間廳" />
+              <div class="s13-loc-card" data-zoom-src="assets/classroom-media/hall.jpg" data-zoom-cap="事發地點｜華清池五間廳（蔣介石行轅）" data-zoom-kind="photo">
+                <img src="assets/classroom-media/hall.jpg" alt="華清池五間廳" />
                 <div class="s13-loc-cap"><span>華清池五間廳</span><span>歷史原照</span></div>
               </div>
-              <div class="s13-loc-card" data-zoom-src="assets/hist_lishan_after.webp" data-zoom-cap="驪山虎斑石一帶（事後留影）" data-zoom-kind="photo">
-                <img src="assets/hist_lishan_after.webp" alt="驪山事後留影" />
+              <div class="s13-loc-card" data-zoom-src="assets/classroom-media/hill.jpg" data-zoom-cap="驪山虎斑石一帶（事後留影）" data-zoom-kind="photo">
+                <img src="assets/classroom-media/hill.jpg" alt="驪山事後留影" />
                 <div class="s13-loc-cap"><span>驪山藏身處</span><span>事後留影</span></div>
               </div>
             </div>
@@ -1805,11 +1808,13 @@
               kmt: ["jiangsu"],
               labels: ["shaanxi", "henan", "anhui", "jiangsu", "hubei"],
               arrows: [
-                { pts: [[108.94, 34.26], [118.78, 32.06]], curveY: -45, color: "#1d4d8c", width: 5.2 }
+                { pts: [[108.94, 34.26], [112.45, 34.62]], curveY: -12, color: "#1d4d8c", width: 5.2 },
+                { pts: [[112.45, 34.62], [118.78, 32.06]], curveY: -24, color: "#1d4d8c", width: 5.2 }
               ],
               pins: [
-                { lon: 108.94, lat: 34.26, kind: "incident", tag: "12.25", label: "離開西安", dx: -12, dy: -24 },
-                { lon: 118.78, lat: 32.06, kind: "city", tag: "12.26", label: "抵達南京", pulse: true, dx: 58, dy: 14 }
+                { lon: 108.94, lat: 34.26, kind: "incident", tag: "12月25日", label: "離開西安", dx: -12, dy: -34 },
+                { lon: 112.45, lat: 34.62, kind: "city", tag: "12月25日", label: "抵洛陽", dx: 35, dy: -48 },
+                { lon: 118.78, lat: 32.06, kind: "city", tag: "12月26日", label: "抵南京", pulse: true, dx: 58, dy: 14 }
               ]
             })}
           </div>
@@ -1817,8 +1822,8 @@
           <!-- 第 1–2 拍：相片 22（900×568 接機照，置中按原比例呈現，兩側深色舞台承托） -->
           <div class="s10-layer is-hidden" id="s21-photo-layer">
             <div class="s21-photo-stage">
-              <div class="s21-photo-frame" data-zoom-src="assets/hist_return_nanjing.webp" data-zoom-cap="西安事變後，蔣介石與宋美齡返抵南京（林森等人迎接）" data-zoom-kind="photo">
-                <img src="assets/hist_return_nanjing.webp" alt="西安事變後，蔣介石與宋美齡返抵南京" />
+              <div class="s21-photo-frame" data-zoom-src="assets/classroom-media/arrival.jpg" data-zoom-cap="1936年12月26日・蔣介石與宋美齡返抵南京（林森等人迎接）" data-zoom-kind="photo">
+                <img src="assets/classroom-media/arrival.jpg" alt="西安事變後，蔣介石與宋美齡返抵南京" />
                 ${histBadgeHTML("photo")}
               </div>
             </div>
@@ -1830,7 +1835,7 @@
             <div class="hdp-cords" aria-hidden="true"><span></span><span></span></div>
             <div class="hdp-board">
               <span class="hdp-date" id="s21-plaque-date">1936.12.25</span>
-              <span class="hdp-place" id="s21-plaque-place">西安 ➔ 南京</span>
+              <span class="hdp-place" id="s21-plaque-place">西安 ➔ 洛陽 ➔ 南京</span>
             </div>
           </div>
 
@@ -1841,8 +1846,8 @@
 
           <!-- 第 2 拍：主文卡 ＋ 可放大高解析相片 24（隨行軍政人員合影） -->
           ${buildPhotoFlat({
-            src: "assets/hist_nanjing_group.webp",
-            caption: "返抵南京後軍政人員正式合影",
+            src: "assets/classroom-media/group.jpg",
+            caption: "返抵南京後軍政人員合影（點擊看完整合影）",
             kind: "photo",
             imgClass: "face-top",
             posStyle: "left: 24px; top: 88px; width: 308px; height: 196px;",
@@ -1856,11 +1861,13 @@
             backing: "backing-ochre",
             meta: "1936年12月26日｜南京　西安事變後，蔣介石與宋美齡返抵南京",
             paragraphs: [
-              "<span class='nw'>蔣介石</span>與<span class='nw'>張學良</span>抵達南京。",
+              "12月26日，<span class='nw'>蔣介石</span>返抵南京；<span class='nw'>張學良</span>亦於同日抵達。",
               "西安事變告一段落，<span class='hl-red nw'>張學良</span>的命運卻<span class='nw'>從此改變。</span>"
             ],
             step: 2
           })}
+          ${window.XianMedia.button("reuters", "歷史影片・12月26日", "right:48px;top:176px;", 1)}
+          <div class="s21-route-note" data-step="0" style="position:absolute;left:48px;top:92px;color:#25221d;background:#f8eed8;border:2px solid #25221d;padding:12px 18px;font:800 25px/1.5 var(--font-serif);z-index:25;">12月25日｜離開西安、抵洛陽<br>12月26日｜抵南京</div>
         `;
       }
     },
@@ -2479,7 +2486,8 @@
 
   // 4. High-Res Historical Photo Lightbox
   function openLightbox(src, cap, kind) {
-    const manifesto = src.endsWith("manifesto_user.webp");
+    const manifesto = src.endsWith("manifesto_user.webp") || src.endsWith("classroom-media/manifesto.jpg");
+    lightbox.classList.toggle("pardon-lightbox", src.endsWith("hist_pardon_doc.webp"));
     lightbox.classList.toggle("manifesto-lightbox", manifesto);
     let excerpt = lightbox.querySelector(".manifesto-excerpt");
     if (!excerpt) {
@@ -2488,10 +2496,10 @@
       lightbox.querySelector(".lightbox-frame").appendChild(excerpt);
     }
     excerpt.hidden = !manifesto;
-    excerpt.innerHTML = manifesto ? '<div class="excerpt-label">原文節錄</div><p class="excerpt-quote">「首先大家都應當<span>停止內戰</span>」</p><p class="excerpt-note">中共呼籲停止內戰，集中力量抗日；這不等於國共當時已達成協議。</p>' : "";
+    excerpt.innerHTML = manifesto ? '<div class="excerpt-label">原文節錄</div><p class="excerpt-quote">「首先大家都應當<span>停止內戰</span>」</p><p class="excerpt-note">這是中共的呼籲，並非國共已達成協議。</p>' : "";
     lightboxImg.src = src;
     lightboxImg.alt = cap || "";
-    lightboxCap.textContent = cap || "";
+    lightboxCap.textContent = src.endsWith("classroom-media/trio.jpg") ? "事變前合影｜左至右：張學良、楊虎城、蔣介石" : (cap || "");
     lightboxBadge.innerHTML = histBadgeHTML(kind || "photo");
     const badgeEl = lightboxBadge.querySelector(".hist-photo-badge");
     if (badgeEl) badgeEl.style.position = "static";
@@ -3069,6 +3077,8 @@
     }
 
     if (slide.num === 21) {
+      const routeNote = document.querySelector(".s21-route-note");
+      if (routeNote) routeNote.hidden = curStep > 0;
       const mapLayer = document.getElementById("s21-map-layer");
       const photoLayer = document.getElementById("s21-photo-layer");
       const pDate = document.getElementById("s21-plaque-date");
@@ -3080,7 +3090,7 @@
       }
       if (pDate && pPlace) {
         const nextDate = isArrived ? "1936.12.26" : "1936.12.25";
-        const nextPlace = isArrived ? "南京" : "西安 ➔ 南京";
+        const nextPlace = isArrived ? "南京" : "西安 ➔ 洛陽 ➔ 南京";
         if (pDate.textContent !== nextDate) {
           pDate.textContent = nextDate;
           pPlace.textContent = nextPlace;
@@ -3259,6 +3269,7 @@
   }
 
   function stepNext() {
+    if (window.XianMedia?.isOpen()) return;
     const slide = SLIDES[curIdx];
     if (curStep < slide.steps - 1) {
       curStep += 1;
@@ -3269,6 +3280,7 @@
   }
 
   function stepPrev() {
+    if (window.XianMedia?.isOpen()) return;
     if (curStep > 0) {
       curStep -= 1;
       renderCurrent(false);
@@ -3313,7 +3325,7 @@
   let touchOnPaper = false;
   stageEl.addEventListener("touchstart", (e) => {
     // Latch for the whole gesture, including release outside the figure.
-    touchOnPaper = touchOnPaper || Boolean(e.target.closest?.(".neg19-paper"));
+    touchOnPaper = touchOnPaper || Boolean(e.target.closest?.(".neg19-paper, [data-media], .classroom-media-modal"));
     touchX = touchOnPaper ? null : e.changedTouches[0].clientX;
   }, { passive: true });
   stageEl.addEventListener("touchend", (e) => {

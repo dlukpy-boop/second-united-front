@@ -132,6 +132,8 @@
           info.querySelector(".arrivals-info-date").textContent = person.date;
           info.querySelector("h3").textContent = person.name;
           info.querySelector(".arrivals-info-body").textContent = person.role;
+          info.querySelector('[data-media]')?.remove();
+          if (person.id === 'sml') info.querySelector('.arrivals-info-copy').insertAdjacentHTML('beforeend',window.XianMedia.button('soong','民視節目影像・約10秒'));
         });
       }
     }
